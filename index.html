@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Children Eat First | Feeding children with love</title>
-<meta name="description" content="Children Eat First feeds children with love and nourishes body and heart. £5 buys milk and bread, £20 a nutritious meal, £80 a therapy session for a child who suffered trauma through hunger.">
+<meta name="description" content="Children Eat First, founded by Liliana DaCruz, feeds children with love and nourishes body and heart. £5 buys milk and bread, £20 a nutritious meal, £80 a therapy session for a child who suffered trauma through hunger.">
 <meta property="og:title" content="Children Eat First">
 <meta property="og:description" content="We feed children with love, and we nourish body and heart.">
 <meta property="og:image" content="https://childreneatfirst.co.uk/unnamed%203.jpg">
@@ -12,9 +12,10 @@
 <meta name="theme-color" content="#F8EFEA">
 <meta name="color-scheme" content="light only">
 <link rel="canonical" href="https://childreneatfirst.co.uk/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Children Eat First","url":"https://childreneatfirst.co.uk/","logo":"https://childreneatfirst.co.uk/unnamed%203.jpg","slogan":"Feeding children with love, nourishing body and heart"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Children Eat First","founder":{"@type":"Person","name":"Liliana DaCruz"},"url":"https://childreneatfirst.co.uk/","logo":"https://childreneatfirst.co.uk/unnamed%203.jpg","slogan":"Feeding children with love, nourishing body and heart"}</script>
 <link rel="icon" href="unnamed%203.jpg">
 <link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://videos.pexels.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
@@ -85,6 +86,26 @@
   .faq details p{margin-top:.8rem}
   footer .credits{display:block;margin-top:.8rem;opacity:.55;font-size:.75rem}
   footer .credits a{text-decoration:underline}
+  .raised{margin:1.6rem auto 0;max-width:420px;font-size:.95rem;color:var(--cocoa-soft)}
+  .bar{height:8px;border-radius:99px;background:rgba(199,155,142,.25);overflow:hidden;margin:.5rem 0 .35rem}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose-deep),var(--gold));border-radius:99px}
+  .progress{max-width:640px;margin:3.2rem auto 0;background:var(--cream);border-radius:28px;padding:2rem 2.2rem;box-shadow:var(--shadow);border:1px solid rgba(221,189,179,.5);text-align:left}
+  .progress .top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+  .progress .amt2{font-family:"Cormorant Garamond",serif;font-size:2.4rem;font-weight:500;line-height:1}
+  .progress .bar{height:12px;margin:1rem 0 .6rem}
+  .progress small{color:var(--cocoa-soft)}
+  .progress .btn{margin-top:1.2rem}
+  .film{position:relative;min-height:78vh;display:grid;place-items:center;overflow:hidden;text-align:center;color:var(--cream)}
+  .film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(107,87,80,.35),rgba(80,60,55,.6));z-index:1}
+  .film .wrap{position:relative;z-index:2;padding:5rem 0}
+  .film p.big{font-family:"Great Vibes",cursive;font-size:clamp(2.6rem,6.4vw,5rem);line-height:1.15;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+  .film p.sub{font-family:"Cormorant Garamond",serif;font-size:clamp(1.2rem,2.4vw,1.6rem);font-style:italic;margin-top:1rem;opacity:.95}
+  .film .btn{margin-top:2rem;background:var(--cream);color:var(--cocoa)}
+  .film .credit{position:absolute;right:1rem;bottom:.7rem;z-index:2;font-size:.7rem;opacity:.6}
+  .simple{display:flex;gap:.6rem;flex-wrap:wrap;margin:.4rem 0 1.1rem}
+  .simple span{border:1px solid var(--rose);border-radius:999px;padding:.25rem .9rem;font-family:"Cormorant Garamond",serif;font-size:1.05rem}
+  .soon{opacity:.7;cursor:default}
   .divider{display:flex;align-items:center;justify-content:center;gap:1rem;color:var(--gold);margin:0 auto}
   .divider::before,.divider::after{content:"";height:1px;width:90px;background:linear-gradient(90deg,transparent,var(--rose-deep),transparent)}
 
@@ -216,6 +237,10 @@
         <a class="btn btn-primary js-donate" href="#donate">Donate <span class="heart">&#9829;</span></a>
         <a class="btn btn-soft js-shop" href="#shop">Shop</a>
       </div>
+      <div class="raised">
+        <div class="bar"><i style="width:26%"></i></div>
+        <span>&pound;410 raised of &pound;1,600 &middot; 19 donations so far</span>
+      </div>
     </div>
   </section>
 
@@ -233,15 +258,19 @@
     <div class="wrap story">
       <div class="portrait reveal">
         <div class="ring"></div>
-        <img src="unnamed%202.jpg" alt="The founder of Children Eat First, smiling, wearing a sage Children Eat First t-shirt">
+        <img src="unnamed%202.jpg" alt="Liliana DaCruz, founder of Children Eat First, smiling, wearing a sage Children Eat First t-shirt">
       </div>
       <div class="story-text reveal">
         <p class="eyebrow">My story</p>
         <h2>Who I am, and why I began</h2>
+        <p>Hi, my name is Liliana.</p>
         <p class="lead">&ldquo;I live quietly in the poorest town in Cornwall, tending an inner orchard where children eat first.&rdquo;</p>
         <p>&ldquo;For years I stayed silent. But in 2026 the veil lifted fully for me.&rdquo;</p>
         <blockquote>&ldquo;We are here to feed the innocents, not the illusions.&rdquo;</blockquote>
         <p>&ldquo;I know poverty. I was raised in poverty but never spoke about it. Alone I can&rsquo;t change the world, but with collaboration I can.&rdquo;</p>
+        <div class="simple"><span>No brand</span><span>No courses</span><span>No noise</span></div>
+        <p>&ldquo;Every pound goes straight to children who need it most: food in empty bowls, and therapies for bodies that hurt.&rdquo;</p>
+        <p class="signature">With Infinite Love, Liliana</p>
       </div>
     </div>
   </section>
@@ -284,6 +313,19 @@
     </div>
   </section>
 
+  <!-- FILM -->
+  <section class="film" aria-label="The children are waiting">
+    <video autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1777458480883-506383822bb2?auto=format&fit=crop&w=1400&q=60" aria-hidden="true">
+      <source src="https://videos.pexels.com/video-files/20729438/20729438-hd_1280_720_24fps.mp4" type="video/mp4">
+    </video>
+    <div class="wrap reveal">
+      <p class="big">The children are waiting.</p>
+      <p class="sub">&ldquo;If this calls you, give what feels true. If not, walk past in peace.&rdquo;</p>
+      <a class="btn js-donate" href="#donate">Give what feels true <span class="heart">&#9829;</span></a>
+    </div>
+    <span class="credit">Film: Nicky Pe, Pexels</span>
+  </section>
+
   <!-- DONATE -->
   <section id="donate">
     <div class="wrap center">
@@ -314,6 +356,13 @@
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8h32v48l-6-4-5 4-5-4-5 4-5-4-6 4z"/><path d="M24 22h16M24 30h16M24 38h10"/></svg>
         <p>&ldquo;I will post every receipt. Real names (with permission). Real faces. Real change.&rdquo;</p>
       </div>
+
+      <div class="progress reveal">
+        <div class="top"><span class="amt2">&pound;410 <small style="font-size:1.1rem">raised</small></span><small>of &pound;1,600 goal &middot; 19 donations</small></div>
+        <div class="bar"><i style="width:26%"></i></div>
+        <small>Figures as of 20 December 2026. The live total is on GoFundMe, where every donation is processed securely.</small><br>
+        <a class="btn btn-primary js-donate" href="#donate">Donate on GoFundMe <span class="heart">&#9829;</span></a>
+      </div>
     </div>
   </section>
 
@@ -326,7 +375,7 @@
         <div class="step reveal">
           <div class="dot">i</div>
           <h3>Begin at home</h3>
-          <p>Feeding children close to home, one table, one family, one receipt at a time.</p>
+          <p>&ldquo;Local families first, then wherever the orchard calls.&rdquo; One table, one family, one receipt at a time.</p>
         </div>
         <div class="step reveal">
           <div class="dot">ii</div>
@@ -419,7 +468,7 @@
         <h2>The shop</h2>
         <p>Soft sage t-shirts with the golden Children Eat First script. Every piece you wear carries the message, and every purchase helps feed a child.</p>
         <div class="cta" style="justify-content:flex-start">
-          <a class="btn btn-primary js-shop" href="#shop">Visit the shop</a>
+          <a class="btn btn-primary js-shop soon" href="#shop" aria-disabled="true">Shop opening soon</a>
           <a class="btn btn-soft js-donate" href="#donate">Donate instead</a>
         </div>
       </div>
@@ -436,14 +485,15 @@
       <a href="#receipts">Receipts</a><a class="js-shop" href="#shop">Shop</a><a class="js-donate" href="#donate">Donate</a>
     </nav>
     <small>&copy; <span id="yr">2026</span> Children Eat First &middot; childreneatfirst.co.uk</small>
-    <small class="credits">Photos on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> by Pascal Debrunner, Bettina Kunz, Ruth Georgiev and Nikolai Artamonov</small>
+    <small class="credits">Photos on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> by Pascal Debrunner, Bettina Kunz, Ruth Georgiev and Nikolai Artamonov &middot; Film on <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> by Nicky Pe &middot; Donations via <a href="https://www.gofundme.com/f/children-eat-first" target="_blank" rel="noopener">GoFundMe</a></small>
   </div>
 </footer>
 
 <script>
-  // Paste the fundraising page and shop links here when ready; until then the buttons scroll to their sections.
-  const DONATE_URL = "";
+  // Donate buttons open the GoFundMe page. Add the shop link to SHOP_URL when it exists.
+  const DONATE_URL = "https://www.gofundme.com/f/children-eat-first";
   const SHOP_URL = "";
+  if(SHOP_URL){ document.querySelectorAll('.soon').forEach(a=>{a.classList.remove('soon');a.removeAttribute('aria-disabled');a.textContent='Visit the shop';}); }
   function wire(sel, url){ if(!url) return; document.querySelectorAll(sel).forEach(a=>{a.href=url;a.target="_blank";a.rel="noopener";}); }
   wire(".js-donate", DONATE_URL); wire(".js-shop", SHOP_URL);
   document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('open')));

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal | Children Eat First</title>
+<meta name="description" content="Stories, letters and receipts from Children Eat First.">
+<meta name="theme-color" content="#F8EFEA"><meta name="color-scheme" content="light only">
+<link rel="icon" href="unnamed%203.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+<script src="cef.js" defer></script>
+</head>
+<body data-page="journal">
+<div id="site-header"></div>
+<main id="view"><div class="wrap" style="padding:5rem 0"><div class="skeleton" style="height:300px"></div></div></main>
+<div id="site-footer"></div>
+
+<script>
+document.addEventListener("cef:ready", () => {
+  const { sb, esc, fmtDate, md, qs, ago, initials, safeUrl, toast } = CEF;
+  const view = document.getElementById("view");
+  const slug = qs("p");
+  if (slug) renderPost(slug); else renderList();
+
+  async function renderList() {
+    document.title = "Journal | Children Eat First";
+    const { data: posts } = await sb.from("posts").select("slug,title,excerpt,cover_url,category,published_at,views").eq("status", "published").order("published_at", { ascending: false });
+    const s = await CEF.loadSettings();
+    const cats = ["All", ...new Set((posts || []).map(p => p.category || "Journal"))];
+    view.innerHTML = `<section class="page-hero"><div class="wrap"><p class="eyebrow">From the orchard</p><h2>Journal</h2>
+      <p class="lead2">Letters, stories and receipts from Children Eat First. Real names (with permission). Real faces. Real change.</p></div></section>
+      <section style="padding-top:3rem"><div class="wrap">
+      <div class="toolbar"><div class="tabs" id="cats">${cats.map((c, i) => `<button type="button" class="${i ? "" : "on"}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+      <input type="search" id="q" placeholder="Search the journal" aria-label="Search the journal"></div>
+      <div class="grid3" id="grid"></div></div></section>`;
+    let cat = "All", q = "";
+    const draw = () => {
+      const list = (posts || []).filter(p => (cat === "All" || (p.category || "Journal") === cat) && (!q || (p.title + " " + (p.excerpt || "")).toLowerCase().includes(q)));
+      document.getElementById("grid").innerHTML = list.map(p => `<a class="card reveal" href="journal.html?p=${encodeURIComponent(p.slug)}">
+        <div class="cover" style="background-image:url('${esc(safeUrl(p.cover_url) || s.hero_image)}')"></div>
+        <div class="body"><span class="pill">${esc(p.category || "Journal")}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt || "")}</p>
+        <span class="meta">${fmtDate(p.published_at)} &middot; ${p.views || 0} reads</span></div></a>`).join("") || `<div class="empty" style="grid-column:1/-1">No stories found.</div>`;
+      CEF.reveal();
+    };
+    document.getElementById("cats").onclick = e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c; document.querySelectorAll("#cats button").forEach(x => x.classList.toggle("on", x === b)); draw(); };
+    document.getElementById("q").oninput = e => { q = e.target.value.toLowerCase().trim(); draw(); };
+    draw();
+  }
+
+  async function renderPost(slug) {
+    const { data: p } = await sb.from("posts").select("id,slug,title,excerpt,body,cover_url,category,published_at,views,status").eq("slug", slug).maybeSingle();
+    if (!p) { view.innerHTML = `<div class="wrap" style="padding:6rem 0"><div class="empty">This story could not be found. <a href="journal.html">Back to the journal</a></div></div>`; return; }
+    document.title = p.title + " | Children Eat First";
+    sb.rpc("count_view", { p_slug: slug });
+    const s = await CEF.loadSettings();
+    view.innerHTML = `<section style="padding:4rem 0 5rem"><div class="wrap"><article class="article">
+      <a href="journal.html" class="meta">&larr; All stories</a>
+      <p style="margin-top:1.4rem"><span class="pill">${esc(p.category || "Journal")}</span>${p.status === "draft" ? ' <span class="pill gold">Draft preview</span>' : ""}</p>
+      <h1 class="serif" style="font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.15;font-weight:500;margin:.8rem 0">${esc(p.title)}</h1>
+      <p class="meta">${fmtDate(p.published_at || new Date())}</p>
+      ${safeUrl(p.cover_url) ? `<div class="cover" style="background-image:url('${esc(p.cover_url)}')"></div>` : '<div style="height:2rem"></div>'}
+      <div class="prose">${md(p.body || "")}</div>
+      <div class="promise" style="margin-top:2.5rem"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M32 52S10 39 10 24a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 15-22 28-22 28z"/></svg>
+        <div><p>If this calls you, give what feels true.</p><a class="btn btn-primary btn-sm" href="${esc(safeUrl(s.donate_url) || "index.html#donate")}" target="_blank" rel="noopener" style="margin-top:.8rem">Donate</a></div></div>
+      <div class="comments"><h3 class="serif" style="font-size:1.8rem;font-weight:600">Conversation <span class="meta" id="ccount"></span></h3>
+        <div id="compose"></div><div id="clist"></div></div>
+    </article></div></section>`;
+    loadComments(p.id);
+    document.addEventListener("cef:auth", () => drawCompose(p.id));
+    drawCompose(p.id);
+  }
+
+  function drawCompose(postId, parentId, mount) {
+    const box = mount || document.getElementById("compose");
+    if (!box) return;
+    const user = CEF.current().user;
+    if (!user) { box.innerHTML = `<div class="compose"><p>Join the conversation. <a href="#" data-j>Sign in or create a free account</a> to comment.</p></div>`; box.querySelector("[data-j]").onclick = e => { e.preventDefault(); CEF.openAuth("signin"); }; return; }
+    box.innerHTML = `<form class="compose"><textarea name="body" maxlength="4000" placeholder="${parentId ? "Write a reply…" : "Share your thoughts with kindness…"}" required></textarea>
+      <div class="row"><span class="meta">Posting as ${esc(CEF.current().profile?.full_name || user.email)}</span><button class="btn btn-primary btn-sm" type="submit">${parentId ? "Reply" : "Post comment"}</button></div></form>`;
+    box.querySelector("form").onsubmit = async e => {
+      e.preventDefault(); const body = e.target.body.value.trim(); if (!body) return;
+      const btn = e.target.querySelector("button"); btn.disabled = true;
+      const { error } = await sb.from("comments").insert({ post_id: postId, parent_id: parentId || null, body });
+      btn.disabled = false;
+      if (error) { toast("Could not post. Please try again.", "err"); return; }
+      toast("Thank you for sharing"); loadComments(postId); if (!parentId) e.target.reset();
+    };
+  }
+
+  async function loadComments(postId) {
+    const { data } = await sb.from("comments").select("id,body,created_at,parent_id,hidden,user_id,profiles(full_name,role)").eq("post_id", postId).order("created_at");
+    const list = (data || []);
+    document.getElementById("ccount").textContent = list.length ? `(${list.length})` : "";
+    const roots = list.filter(c => !c.parent_id);
+    const me = CEF.current().user?.id;
+    const item = (c, reply) => `<div class="c-item ${reply ? "reply" : ""}" data-id="${c.id}">
+      <span class="avatar">${esc(initials(c.profiles?.full_name))}</span>
+      <div><span class="c-name">${esc(c.profiles?.full_name || "Friend")}</span>${c.profiles?.role === "admin" ? '<span class="founder-badge">Founder</span>' : ""}
+      <span class="meta"> &middot; ${ago(c.created_at)}</span>${c.hidden ? ' <span class="pill">Hidden</span>' : ""}
+      <div>${CEF.nl2br(c.body)}</div>
+      <div class="c-actions">${!reply ? `<button type="button" data-reply="${c.id}">Reply</button>` : ""}${c.user_id === me || CEF.isAdmin() ? `<button type="button" data-del="${c.id}">Delete</button>` : ""}</div>
+      <div class="reply-box"></div></div></div>`;
+    document.getElementById("clist").innerHTML = roots.map(r => item(r) + list.filter(c => c.parent_id === r.id).map(c => item(c, true)).join("")).join("") ||
+      `<p class="meta" style="padding:1rem 0">Be the first to leave a kind word.</p>`;
+    document.querySelectorAll("[data-reply]").forEach(b => b.onclick = () => {
+      if (!CEF.current().user) { CEF.openAuth("signin"); return; }
+      drawCompose(postId, b.dataset.reply, b.closest(".c-item").querySelector(".reply-box"));
+    });
+    document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+      if (!confirm("Delete this comment?")) return;
+      await sb.from("comments").delete().eq("id", b.dataset.del); loadComments(postId);
+    });
+  }
+});
+</script>
+</body>
+</html>

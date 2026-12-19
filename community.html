@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community | Children Eat First</title>
+<meta name="description" content="Meet the Friends of Children Eat First. Ask, share and talk together.">
+<meta name="theme-color" content="#F8EFEA"><meta name="color-scheme" content="light only">
+<link rel="icon" href="unnamed%203.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cef.js" defer></script>
+</head>
+<body data-page="community">
+<div id="site-header"></div>
+<main id="view"><div class="wrap" style="padding:5rem 0"><div class="skeleton" style="height:300px"></div></div></main>
+<div id="site-footer"></div>
+<script>
+document.addEventListener("cef:ready", () => {
+  const { sb, esc, nl2br, ago, qs, initials, toast } = CEF;
+  const view = document.getElementById("view");
+  const tid = qs("t");
+  tid ? renderThread(tid) : renderList();
+  document.addEventListener("cef:auth", () => tid ? renderThread(tid) : renderList());
+
+  async function renderList() {
+    const { data } = await sb.from("threads").select("id,title,body,pinned,locked,created_at,last_activity_at,profiles(full_name,role),thread_replies(count)")
+      .order("pinned", { ascending: false }).order("last_activity_at", { ascending: false });
+    const user = CEF.current().user;
+    view.innerHTML = `<section class="page-hero"><div class="wrap"><p class="eyebrow">Friends of Children Eat First</p><h2>Community</h2>
+      <p class="lead2">A gentle place to ask, share ideas and meet the people helping children eat first.</p></div></section>
+      <section style="padding-top:3rem"><div class="wrap" style="max-width:900px">
+      <div class="toolbar"><input type="search" id="q" placeholder="Search conversations" aria-label="Search conversations">
+      <button class="btn btn-primary btn-sm" id="new" type="button">Start a conversation</button></div>
+      <div id="newbox"></div><div class="thread-list" id="list"></div></div></section>`;
+    const draw = q => document.getElementById("list").innerHTML = (data || []).filter(t => !q || (t.title + t.body).toLowerCase().includes(q)).map(t => `
+      <a class="thread-row reveal" href="community.html?t=${t.id}"><div>
+        ${t.pinned ? '<span class="pill gold">Pinned</span> ' : ""}${t.locked ? '<span class="pill">Locked</span>' : ""}
+        <h3>${esc(t.title)}</h3><p class="meta">by ${esc(t.profiles?.full_name || "Friend")}${t.profiles?.role === "admin" ? ' <span class="founder-badge">Founder</span>' : ""} &middot; active ${ago(t.last_activity_at)}</p></div>
+        <div class="count">${t.thread_replies?.[0]?.count || 0}<small>replies</small></div></a>`).join("") || `<div class="empty">No conversations yet. Start the first one.</div>`;
+    draw(""); CEF.reveal();
+    document.getElementById("q").oninput = e => draw(e.target.value.toLowerCase().trim());
+    document.getElementById("new").onclick = () => {
+      if (!CEF.current().user) { CEF.openAuth("signup"); return; }
+      const box = document.getElementById("newbox");
+      box.innerHTML = `<form class="compose"><input name="title" maxlength="200" placeholder="Title" required><textarea name="body" maxlength="8000" placeholder="What would you like to share?" required></textarea>
+        <div class="row"><span class="meta">Be kind. No photos or names of children without permission.</span><button class="btn btn-primary btn-sm">Post</button></div></form>`;
+      box.querySelector("form").onsubmit = async e => {
+        e.preventDefault(); const title = e.target.title.value.trim(), body = e.target.body.value.trim();
+        if (title.length < 3) { toast("Please add a longer title", "err"); return; }
+        const { data: t, error } = await sb.from("threads").insert({ title, body }).select("id").single();
+        if (error) { toast("Could not post. Please try again.", "err"); return; }
+        location.href = "community.html?t=" + t.id;
+      };
+    };
+  }
+
+  async function renderThread(id) {
+    const { data: t } = await sb.from("threads").select("id,title,body,pinned,locked,created_at,user_id,profiles(full_name,role)").eq("id", id).maybeSingle();
+    if (!t) { view.innerHTML = `<div class="wrap" style="padding:6rem 0"><div class="empty">This conversation could not be found. <a href="community.html">Back</a></div></div>`; return; }
+    document.title = t.title + " | Community";
+    const { data: replies } = await sb.from("thread_replies").select("id,body,created_at,user_id,hidden,profiles(full_name,role)").eq("thread_id", id).order("created_at");
+    const me = CEF.current().user?.id;
+    const who = p => `<span class="c-name">${esc(p?.full_name || "Friend")}</span>${p?.role === "admin" ? '<span class="founder-badge">Founder</span>' : ""}`;
+    view.innerHTML = `<section style="padding:4rem 0 5rem"><div class="wrap" style="max-width:820px">
+      <a href="community.html" class="meta">&larr; All conversations</a>
+      <h1 class="serif" style="font-size:clamp(2rem,4.5vw,3rem);font-weight:500;line-height:1.2;margin:1rem 0 .4rem">${esc(t.title)}</h1>
+      <div class="c-item" style="border:0"><span class="avatar">${esc(initials(t.profiles?.full_name))}</span><div>${who(t.profiles)} <span class="meta">&middot; ${ago(t.created_at)}</span><div class="prose" style="margin-top:.6rem">${nl2br(t.body)}</div></div></div>
+      <h3 class="serif" style="font-size:1.6rem;font-weight:600;margin-top:2rem">${(replies || []).length} replies</h3>
+      <div id="replies">${(replies || []).map(r => `<div class="c-item"><span class="avatar">${esc(initials(r.profiles?.full_name))}</span><div>${who(r.profiles)} <span class="meta">&middot; ${ago(r.created_at)}</span>${r.hidden ? ' <span class="pill">Hidden</span>' : ""}<div>${nl2br(r.body)}</div>
+        ${r.user_id === me || CEF.isAdmin() ? `<div class="c-actions"><button type="button" data-del="${r.id}">Delete</button></div>` : ""}</div></div>`).join("")}</div>
+      <div id="reply"></div></div></section>`;
+    const box = document.getElementById("reply");
+    if (t.locked && !CEF.isAdmin()) box.innerHTML = `<div class="compose"><p>This conversation is closed to new replies.</p></div>`;
+    else if (!CEF.current().user) { box.innerHTML = `<div class="compose"><p><a href="#" data-j>Sign in or create a free account</a> to reply.</p></div>`; box.querySelector("[data-j]").onclick = e => { e.preventDefault(); CEF.openAuth("signin"); }; }
+    else {
+      box.innerHTML = `<form class="compose"><textarea name="body" maxlength="4000" placeholder="Write a reply…" required></textarea><div class="row"><span class="meta">Posting as ${esc(CEF.current().profile?.full_name || "")}</span><button class="btn btn-primary btn-sm">Reply</button></div></form>`;
+      box.querySelector("form").onsubmit = async e => {
+        e.preventDefault(); const body = e.target.body.value.trim(); if (!body) return;
+        const { error } = await sb.from("thread_replies").insert({ thread_id: id, body });
+        if (error) { toast(error.message.includes("locked") ? "This thread is locked" : "Could not reply", "err"); return; }
+        renderThread(id);
+      };
+    }
+    document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { if (confirm("Delete this reply?")) { await sb.from("thread_replies").delete().eq("id", b.dataset.del); renderThread(id); } });
+  }
+});
+</script>
+</body>
+</html>

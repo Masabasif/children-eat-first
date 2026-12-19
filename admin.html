@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Children Eat First</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F8EFEA"><meta name="color-scheme" content="light only">
+<link rel="icon" href="unnamed%203.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+<script src="cef.js" defer></script>
+<style>
+body{font-size:15px;background:#FBF5F2}
+.adm{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:var(--cream);border-right:1px solid var(--blush-2);padding:1.4rem 1rem;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:.2rem}
+.side .brand{display:flex;align-items:center;gap:.7rem;padding:.2rem .6rem 1.2rem}
+.side .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.side .brand b{font-family:"Cormorant Garamond",serif;font-size:1.25rem;line-height:1.1}
+.side button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.62rem .9rem;border-radius:12px;color:var(--cocoa);font-weight:600;font-size:.93rem}
+.side button:hover{background:var(--blush)}
+.side button.on{background:var(--cocoa);color:var(--cream)}
+.side .badge{background:var(--rose-deep);color:#fff;border-radius:99px;font-size:.72rem;padding:.05rem .5rem}
+.side .sep{height:1px;background:var(--blush-2);margin:.8rem .4rem}
+.side a.ext{font-size:.85rem;padding:.5rem .9rem;color:var(--cocoa-soft);text-decoration:none}
+.main{padding:2rem clamp(1rem,3vw,2.6rem) 4rem;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.6rem;flex-wrap:wrap}
+.top h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:2.2rem;line-height:1.1}
+.top p{color:var(--cocoa-soft);font-size:.92rem}
+.panel{background:#fff;border:1px solid var(--blush-2);border-radius:20px;padding:1.4rem;box-shadow:0 10px 30px -22px rgba(107,87,80,.35);margin-bottom:1.3rem}
+.panel h3{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:600;margin-bottom:.8rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:1.3rem}
+.kpi{background:#fff;border:1px solid var(--blush-2);border-radius:18px;padding:1.1rem 1.2rem}
+.kpi small{color:var(--cocoa-soft);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.kpi b{display:block;font-family:"Cormorant Garamond",serif;font-size:2.3rem;font-weight:600;line-height:1.1;margin-top:.3rem}
+.kpi span{font-size:.8rem;color:var(--sage)}
+table.t{width:100%;border-collapse:collapse;font-size:.9rem}
+table.t th{text-align:left;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cocoa-soft);padding:.6rem .5rem;border-bottom:1px solid var(--blush-2)}
+table.t td{padding:.7rem .5rem;border-bottom:1px solid #F6EDE9;vertical-align:top}
+table.t tr:hover td{background:#FDF9F7}
+.acts{display:flex;gap:.35rem;flex-wrap:wrap}
+.acts button,.mini{all:unset;cursor:pointer;font-size:.78rem;font-weight:600;padding:.28rem .7rem;border-radius:99px;background:var(--blush);color:var(--cocoa)}
+.acts button:hover,.mini:hover{background:var(--rose)}
+.acts .danger{background:#F7E1DC;color:#9b4a3a}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.1rem}
+.fgrid .full{grid-column:1/-1}
+.f label{display:block;font-size:.8rem;font-weight:600;color:var(--cocoa-soft);margin-bottom:.3rem}
+.f input,.f textarea,.f select{width:100%;font:inherit;font-size:.93rem;padding:.65rem .8rem;border:1px solid var(--rose);border-radius:12px;background:#FFFCFA;color:var(--cocoa)}
+.f textarea{min-height:90px;resize:vertical}
+.f input:focus,.f textarea:focus,.f select:focus{outline:2px solid var(--rose-deep);outline-offset:1px}
+.imgrow{display:flex;gap:.6rem;align-items:center}
+.imgrow img{width:54px;height:54px;border-radius:10px;object-fit:cover;background:var(--blush)}
+.imgrow input[type=url],.imgrow input[type=text]{flex:1}
+.up{all:unset;cursor:pointer;font-size:.8rem;font-weight:600;padding:.55rem .8rem;border-radius:10px;background:var(--blush);white-space:nowrap}
+.acc{border:1px solid var(--blush-2);border-radius:16px;margin-bottom:.8rem;background:#fff;overflow:hidden}
+.acc summary{cursor:pointer;padding:1rem 1.2rem;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+.acc summary::after{content:"+";font-weight:400;font-size:1.3rem;line-height:1}
+.acc[open] summary::after{content:"–"}
+.acc .in{padding:0 1.2rem 1.3rem}
+.savebar{position:sticky;bottom:1rem;display:flex;justify-content:flex-end;gap:.6rem;margin-top:1rem}
+.editor{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.mdtools{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.4rem}
+.mdtools button{all:unset;cursor:pointer;padding:.25rem .6rem;border-radius:8px;background:var(--blush);font-size:.8rem;font-weight:700}
+.preview{border:1px dashed var(--rose);border-radius:12px;padding:1rem 1.2rem;max-height:560px;overflow:auto;background:#FFFCFA}
+#body-md{min-height:420px;font-family:ui-monospace,Menlo,monospace;font-size:.86rem}
+.feed div{padding:.55rem 0;border-bottom:1px solid #F6EDE9;font-size:.9rem}
+.status{font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;background:var(--blush)}
+.status.pub{background:#E5EBDD;color:#55634a}
+.status.hid{background:#F7E1DC;color:#9b4a3a}
+.gate{min-height:100vh;display:grid;place-items:center;padding:2rem}
+.gate .card{max-width:440px;background:#fff;border-radius:24px;padding:2.4rem;text-align:center;box-shadow:var(--shadow)}
+.gate img{width:120px;margin:0 auto 1rem;border-radius:50%}
+.searchbox{max-width:260px}
+.burger{display:none}
+@media(max-width:900px){.adm{grid-template-columns:1fr}.side{position:fixed;z-index:50;left:0;top:0;width:260px;transform:translateX(-105%);transition:.25s;box-shadow:var(--shadow)}.side.open{transform:none}.burger{display:inline-flex}.fgrid,.editor{grid-template-columns:1fr}.hide-m{display:none}}
+</style>
+</head>
+<body data-page="admin">
+<div id="app"><div class="gate"><div class="skeleton" style="width:320px;height:200px"></div></div></div>
+
+<script>
+document.addEventListener("cef:ready", () => {
+const { sb, esc, fmtDate, ago, toast, md, safeUrl } = CEF;
+const app = document.getElementById("app");
+const NAV = [
+  ["overview", "Overview"], ["content", "Website content"], ["journal", "Journal & blog"], ["comments", "Comments"],
+  ["community", "Community threads"], ["wishes", "Wish list"], ["receipts", "Receipts"], ["members", "Members"],
+  ["inbox", "Inbox & subscribers"], ["team", "Admins & help"]];
+let view = (location.hash.slice(1) || "overview").split("/")[0], counts = {};
+
+function gate() {
+  const u = CEF.current().user;
+  if (!u) {
+    app.innerHTML = `<div class="gate"><div class="card"><img src="unnamed%203.jpg" alt="Children Eat First"><h2 class="serif" style="font-size:2rem">Admin sign in</h2>
+      <p class="meta" style="margin:.6rem 0 1.4rem">Sign in with your admin email to manage the website.</p>
+      <button class="btn btn-primary" id="si" type="button">Sign in</button>
+      <p class="meta" style="margin-top:1rem;font-size:.85rem">First time? <a href="#" id="su">Create your account</a> with the admin email.</p></div></div>`;
+    document.getElementById("si").onclick = () => CEF.openAuth("signin");
+    document.getElementById("su").onclick = e => { e.preventDefault(); CEF.openAuth("signup"); };
+    return;
+  }
+  if (!CEF.isAdmin()) {
+    app.innerHTML = `<div class="gate"><div class="card"><img src="unnamed%203.jpg" alt=""><h2 class="serif" style="font-size:2rem">No admin access</h2>
+      <p class="meta" style="margin:.6rem 0 1.4rem">You are signed in as ${esc(u.email)}, which is not an admin account. Ask the site owner to add your email under Admins.</p>
+      <a class="btn btn-soft" href="index.html">Back to the website</a></div></div>`;
+    return;
+  }
+  shell();
+}
+
+function shell() {
+  app.innerHTML = `<div class="adm"><aside class="side" id="side">
+    <div class="brand"><img src="unnamed%203.jpg" alt=""><div><b>Children Eat First</b><div class="meta" style="font-size:.78rem">Admin dashboard</div></div></div>
+    ${NAV.map(([k, l]) => `<button type="button" data-v="${k}">${l}<span class="badge" data-c="${k}" hidden></span></button>`).join("")}
+    <div class="sep"></div>
+    <a class="ext" href="index.html" target="_blank">View website &#8599;</a>
+    <a class="ext" href="account.html">My account</a>
+    <a class="ext" href="#" id="lo">Sign out</a>
+    </aside><main class="main"><div class="top"><div><button class="mini burger" id="bg" type="button">&#9776; Menu</button><h1 id="ttl"></h1><p id="sub"></p></div><div id="tact"></div></div><div id="pane"></div></main></div>`;
+  app.querySelectorAll("[data-v]").forEach(b => b.onclick = () => go(b.dataset.v));
+  document.getElementById("lo").onclick = async e => { e.preventDefault(); await sb.auth.signOut(); location.href = "index.html"; };
+  document.getElementById("bg").onclick = () => document.getElementById("side").classList.toggle("open");
+  refreshCounts(); go(view);
+}
+async function refreshCounts() {
+  const [m, c] = await Promise.all([
+    sb.from("messages").select("id", { count: "exact", head: true }).eq("is_read", false),
+    sb.from("comments").select("id", { count: "exact", head: true }).gte("created_at", new Date(Date.now() - 7 * 864e5).toISOString())]);
+  counts = { inbox: m.count || 0, comments: c.count || 0 };
+  for (const [k, v] of Object.entries(counts)) { const el = document.querySelector(`[data-c="${k}"]`); if (el) { el.hidden = !v; el.textContent = v; } }
+}
+function go(v) {
+  view = v; history.replaceState(null, "", "#" + v);
+  document.querySelectorAll("[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  document.getElementById("side").classList.remove("open");
+  const [, label] = NAV.find(n => n[0] === v) || NAV[0];
+  head(label, ""); document.getElementById("pane").innerHTML = `<div class="skeleton" style="height:260px"></div>`;
+  (VIEWS[v] || VIEWS.overview)();
+  window.scrollTo(0, 0);
+}
+const head = (t, s, actions = "") => { document.getElementById("ttl").textContent = t; document.getElementById("sub").textContent = s; document.getElementById("tact").innerHTML = actions; };
+const pane = h => document.getElementById("pane").innerHTML = h;
+const money = n => n == null || n === "" ? "" : "£" + Number(n).toLocaleString("en-GB");
+const slugify = s => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-").replace(/-+/g, "-").slice(0, 80);
+const csv = (name, rows) => {
+  if (!rows.length) { toast("Nothing to export"); return; }
+  const keys = Object.keys(rows[0]), q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const blob = new Blob([[keys.join(","), ...rows.map(r => keys.map(k => q(r[k])).join(","))].join("\n")], { type: "text/csv" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name + "-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
+};
+async function upload(file) {
+  if (!file) return null;
+  if (file.size > 8e6) { toast("Please use an image under 8 MB", "err"); return null; }
+  const path = `${new Date().toISOString().slice(0, 7)}/${Date.now()}-${file.name.replace(/[^\w.-]/g, "_")}`;
+  toast("Uploading…");
+  const { error } = await sb.storage.from("media").upload(path, file, { upsert: false, contentType: file.type });
+  if (error) { toast("Upload failed: " + error.message, "err"); return null; }
+  return sb.storage.from("media").getPublicUrl(path).data.publicUrl;
+}
+const imgField = (name, val, label) => `<div class="f"><label>${label}</label><div class="imgrow"><img src="${esc(safeUrl(val) || "")}" alt="" onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'">
+  <input type="text" name="${name}" value="${esc(val || "")}" placeholder="Paste an image link or upload"><label class="up">Upload<input type="file" accept="image/*" hidden data-up="${name}"></label></div></div>`;
+function wireUploads(root) {
+  root.querySelectorAll("[data-up]").forEach(inp => inp.onchange = async () => {
+    const url = await upload(inp.files[0]); if (!url) return;
+    const t = root.querySelector(`[name="${inp.dataset.up}"]`); t.value = url; t.dispatchEvent(new Event("input"));
+    const img = inp.closest(".imgrow").querySelector("img"); img.src = url; toast("Image uploaded");
+  });
+  root.querySelectorAll(".imgrow input[type=text]").forEach(t => t.oninput = () => { t.closest(".imgrow").querySelector("img").src = t.value; });
+}
+function modal(title, inner, onSave, wide) {
+  const m = document.createElement("div"); m.className = "modal open";
+  m.innerHTML = `<div class="modal-card" style="--mw:${wide ? 940 : 640}px;text-align:left"><button class="modal-x" type="button" aria-label="Close">&times;</button>
+    <h3 class="serif" style="font-size:1.8rem;font-weight:600;margin-bottom:1rem">${title}</h3><form>${inner}<div class="savebar" style="position:static"><button type="button" class="btn btn-soft btn-sm" data-x>Cancel</button><button class="btn btn-primary btn-sm">Save</button></div></form></div>`;
+  document.body.appendChild(m);
+  const close = () => m.remove();
+  m.querySelector(".modal-x").onclick = close; m.querySelector("[data-x]").onclick = close;
+  m.onclick = e => { if (e.target === m) close(); };
+  wireUploads(m);
+  m.querySelector("form").onsubmit = async e => { e.preventDefault(); const b = e.submitter; b.disabled = true; const ok = await onSave(new FormData(e.target), m); b.disabled = false; if (ok !== false) close(); };
+  return m;
+}
+const f = (name, label, val = "", type = "text", extra = "") => `<div class="f ${extra}"><label>${label}</label>${type === "textarea" ? `<textarea name="${name}">${esc(val ?? "")}</textarea>` : `<input type="${type}" name="${name}" value="${esc(val ?? "")}" ${type === "number" ? 'step="any"' : ""}>`}</div>`;
+
+const VIEWS = {
+  async overview() {
+    head("Overview", "Welcome back. Here is everything happening on Children Eat First.", `<a class="btn btn-primary btn-sm" href="#journal" onclick="return false" id="np">New journal post</a>`);
+    document.getElementById("np").onclick = () => { go("journal"); setTimeout(() => editPost(null), 300); };
+    const c = t => sb.from(t).select("*", { count: "exact", head: true });
+    const [mem, pos, com, thr, wl, sub, msg, rec] = await Promise.all([c("profiles"), c("posts"), c("comments"), c("threads"), c("wishlist_items"), c("subscribers"), c("messages"), c("receipts")]);
+    const s = await CEF.loadSettings();
+    const [{ data: rc }, { data: rt }, { data: rm }, { data: top }] = await Promise.all([
+      sb.from("comments").select("body,created_at,profiles(full_name),posts(title,slug)").order("created_at", { ascending: false }).limit(6),
+      sb.from("threads").select("id,title,created_at,profiles(full_name)").order("created_at", { ascending: false }).limit(5),
+      sb.from("messages").select("name,body,created_at,is_read").order("created_at", { ascending: false }).limit(5),
+      sb.from("posts").select("title,slug,views").eq("status", "published").order("views", { ascending: false }).limit(5)]);
+    const pct = Math.round((+s.raised_amount || 0) / (+s.goal_amount || 1) * 100);
+    pane(`<div class="kpis">
+      <div class="kpi"><small>Raised</small><b>${money(s.raised_amount)}</b><span>${pct}% of ${money(s.goal_amount)}</span></div>
+      <div class="kpi"><small>Friends (members)</small><b>${mem.count ?? 0}</b><span>accounts created</span></div>
+      <div class="kpi"><small>Subscribers</small><b>${sub.count ?? 0}</b><span>newsletter list</span></div>
+      <div class="kpi"><small>Wishes saved</small><b>${wl.count ?? 0}</b><span>across all members</span></div>
+      <div class="kpi"><small>Comments</small><b>${com.count ?? 0}</b><span>${counts.comments || 0} this week</span></div>
+      <div class="kpi"><small>Threads</small><b>${thr.count ?? 0}</b><span>community conversations</span></div>
+      <div class="kpi"><small>Journal posts</small><b>${pos.count ?? 0}</b><span>${rec.count ?? 0} receipts posted</span></div>
+      <div class="kpi"><small>Messages</small><b>${msg.count ?? 0}</b><span>${counts.inbox || 0} unread</span></div></div>
+      <div class="fgrid">
+      <div class="panel"><h3>Latest comments</h3><div class="feed">${(rc || []).map(x => `<div><b>${esc(x.profiles?.full_name || "Friend")}</b> on <a href="journal.html?p=${encodeURIComponent(x.posts?.slug || "")}" target="_blank">${esc(x.posts?.title || "")}</a> <span class="meta">&middot; ${ago(x.created_at)}</span><br>${esc(x.body.slice(0, 120))}</div>`).join("") || '<p class="meta">No comments yet.</p>'}</div></div>
+      <div class="panel"><h3>Inbox</h3><div class="feed">${(rm || []).map(x => `<div>${x.is_read ? "" : '<span class="status hid">New</span> '}<b>${esc(x.name || "Visitor")}</b> <span class="meta">&middot; ${ago(x.created_at)}</span><br>${esc(x.body.slice(0, 120))}</div>`).join("") || '<p class="meta">No messages yet.</p>'}</div></div>
+      <div class="panel"><h3>New in the community</h3><div class="feed">${(rt || []).map(x => `<div><a href="community.html?t=${x.id}" target="_blank">${esc(x.title)}</a> <span class="meta">by ${esc(x.profiles?.full_name || "Friend")} &middot; ${ago(x.created_at)}</span></div>`).join("") || '<p class="meta">No threads yet.</p>'}</div></div>
+      <div class="panel"><h3>Most read stories</h3><div class="feed">${(top || []).map(x => `<div><a href="journal.html?p=${encodeURIComponent(x.slug)}" target="_blank">${esc(x.title)}</a> <span class="meta">&middot; ${x.views} reads</span></div>`).join("") || '<p class="meta">No stories yet.</p>'}</div></div>
+      </div>
+      <div class="panel"><h3>Quick update: fundraising figures</h3><form id="qf" class="fgrid" style="grid-template-columns:repeat(4,1fr)">
+      ${f("raised_amount", "Raised (£)", s.raised_amount)}${f("goal_amount", "Goal (£)", s.goal_amount)}${f("donation_count", "Donations", s.donation_count)}${f("figures_date", "As of date", s.figures_date)}
+      <div class="full"><button class="btn btn-primary btn-sm">Update figures on the website</button></div></form></div>`);
+    document.getElementById("qf").onsubmit = async e => { e.preventDefault(); await saveSettings(Object.fromEntries(new FormData(e.target))); VIEWS.overview(); };
+  },
+
+  async content() {
+    head("Website content", "Edit every word, image, link and amount on the website. Changes go live as soon as you save.",
+      `<a class="btn btn-soft btn-sm" href="index.html" target="_blank">Open website &#8599;</a>`);
+    const s = await CEF.loadSettings();
+    pane(`<form id="cf">${CEF.SETTINGS.map((g, i) => `<details class="acc" ${i === 0 ? "open" : ""}><summary>${esc(g.group)}</summary><div class="in"><div class="fgrid">
+      ${g.items.map(([k, label, type]) => type === "image" ? `<div class="full">${imgField(k, s[k], label)}</div>`
+        : f(k, label, s[k], type === "textarea" ? "textarea" : "text", type === "textarea" ? "full" : "")).join("")}
+      </div></div></details>`).join("")}
+      <div class="savebar"><button type="button" class="btn btn-soft btn-sm" id="rs">Restore defaults…</button><button class="btn btn-primary">Save all changes</button></div></form>`);
+    const form = document.getElementById("cf"); wireUploads(form);
+    form.onsubmit = async e => { e.preventDefault(); await saveSettings(Object.fromEntries(new FormData(form))); };
+    document.getElementById("rs").onclick = async () => {
+      if (!confirm("Reset ALL website text and images to the original version? Your edits will be lost.")) return;
+      await sb.from("site_settings").delete().neq("key", ""); CEF.resetSettingsCache(); toast("Restored to the original"); VIEWS.content();
+    };
+  },
+
+  async journal() {
+    head("Journal & blog", "Write stories, updates and receipts posts. Use Draft to save privately, Published to show on the website.",
+      `<button class="btn btn-primary btn-sm" id="np" type="button">+ New post</button>`);
+    document.getElementById("np").onclick = () => editPost(null);
+    const { data } = await sb.from("posts").select("id,slug,title,category,status,published_at,views,updated_at,comments(count)").order("created_at", { ascending: false });
+    pane(`<div class="panel"><table class="t"><thead><tr><th>Title</th><th class="hide-m">Category</th><th>Status</th><th class="hide-m">Reads</th><th class="hide-m">Comments</th><th></th></tr></thead><tbody>
+      ${(data || []).map(p => `<tr><td><b>${esc(p.title)}</b><div class="meta" style="font-size:.8rem">${p.published_at ? fmtDate(p.published_at) : "Not published"}</div></td><td class="hide-m">${esc(p.category || "")}</td>
+      <td><span class="status ${p.status === "published" ? "pub" : ""}">${p.status}</span></td><td class="hide-m">${p.views}</td><td class="hide-m">${p.comments?.[0]?.count || 0}</td>
+      <td><div class="acts"><button data-e="${p.id}" type="button">Edit</button><a class="mini" href="journal.html?p=${encodeURIComponent(p.slug)}" target="_blank">View</a><button data-t="${p.id}" data-s="${p.status}" type="button">${p.status === "published" ? "Unpublish" : "Publish"}</button><button class="danger" data-d="${p.id}" type="button">Delete</button></div></td></tr>`).join("")
+      || '<tr><td colspan="6" class="meta">No posts yet. Click “New post” to write your first story.</td></tr>'}</tbody></table></div>`);
+    const P = document.getElementById("pane");
+    P.querySelectorAll("[data-e]").forEach(b => b.onclick = () => editPost(b.dataset.e));
+    P.querySelectorAll("[data-t]").forEach(b => b.onclick = async () => {
+      const pub = b.dataset.s !== "published";
+      await sb.from("posts").update({ status: pub ? "published" : "draft", ...(pub ? { published_at: new Date().toISOString() } : {}) }).eq("id", b.dataset.t);
+      toast(pub ? "Published" : "Moved to drafts"); VIEWS.journal();
+    });
+    P.querySelectorAll("[data-d]").forEach(b => b.onclick = async () => { if (!confirm("Delete this post and its comments? This cannot be undone.")) return; await sb.from("posts").delete().eq("id", b.dataset.d); toast("Deleted"); VIEWS.journal(); });
+  },
+
+  async comments() {
+    head("Comments", "Reply to readers, hide anything unkind, or delete. Your replies show a Founder badge.");
+    const { data } = await sb.from("comments").select("id,body,created_at,hidden,parent_id,post_id,profiles(full_name,role),posts(title,slug)").order("created_at", { ascending: false }).limit(200);
+    pane(`<div class="panel"><table class="t"><thead><tr><th>Comment</th><th class="hide-m">Story</th><th>Status</th><th></th></tr></thead><tbody>
+      ${(data || []).map(c => `<tr><td><b>${esc(c.profiles?.full_name || "Friend")}</b>${c.profiles?.role === "admin" ? ' <span class="founder-badge">Founder</span>' : ""} <span class="meta">&middot; ${ago(c.created_at)}${c.parent_id ? " &middot; reply" : ""}</span><div>${esc(c.body)}</div></td>
+      <td class="hide-m"><a href="journal.html?p=${encodeURIComponent(c.posts?.slug || "")}" target="_blank">${esc(c.posts?.title || "")}</a></td>
+      <td><span class="status ${c.hidden ? "hid" : "pub"}">${c.hidden ? "Hidden" : "Visible"}</span></td>
+      <td><div class="acts"><button data-r="${c.id}" data-p="${c.post_id}" data-root="${c.parent_id || c.id}" type="button">Reply</button><button data-h="${c.id}" data-v="${c.hidden}" type="button">${c.hidden ? "Show" : "Hide"}</button><button class="danger" data-d="${c.id}" type="button">Delete</button></div></td></tr>`).join("")
+      || '<tr><td colspan="4" class="meta">No comments yet.</td></tr>'}</tbody></table></div>`);
+    const P = document.getElementById("pane");
+    P.querySelectorAll("[data-r]").forEach(b => b.onclick = () => modal("Reply as Founder", f("body", "Your reply", "", "textarea"), async fd => {
+      const body = fd.get("body").trim(); if (!body) return false;
+      const { error } = await sb.from("comments").insert({ post_id: b.dataset.p, parent_id: b.dataset.root, body });
+      if (error) { toast(error.message, "err"); return false; } toast("Reply posted"); VIEWS.comments();
+    }));
+    P.querySelectorAll("[data-h]").forEach(b => b.onclick = async () => { await sb.from("comments").update({ hidden: b.dataset.v !== "true" }).eq("id", b.dataset.h); VIEWS.comments(); });
+    P.querySelectorAll("[data-d]").forEach(b => b.onclick = async () => { if (!confirm("Delete this comment and its replies?")) return; await sb.from("comments").delete().eq("id", b.dataset.d); toast("Deleted"); VIEWS.comments(); refreshCounts(); });
+  },
+
+  async community() {
+    head("Community threads", "Start conversations, reply, pin important ones to the top, lock or hide threads.",
+      `<button class="btn btn-primary btn-sm" id="nt" type="button">+ New thread</button>`);
+    document.getElementById("nt").onclick = () => modal("Start a conversation", f("title", "Title") + f("body", "Message", "", "textarea") + `<label style="display:flex;gap:.5rem;align-items:center;margin-top:.6rem"><input type="checkbox" name="pinned" style="width:auto"> Pin to the top</label>`, async fd => {
+      const { error } = await sb.from("threads").insert({ title: fd.get("title").trim(), body: fd.get("body").trim(), pinned: !!fd.get("pinned") });
+      if (error) { toast(error.message, "err"); return false; } toast("Thread started"); VIEWS.community();
+    });
+    const { data } = await sb.from("threads").select("id,title,body,pinned,locked,hidden,created_at,last_activity_at,profiles(full_name),thread_replies(count)").order("pinned", { ascending: false }).order("last_activity_at", { ascending: false });
+    pane(`<div class="panel"><table class="t"><thead><tr><th>Thread</th><th class="hide-m">Replies</th><th>Status</th><th></th></tr></thead><tbody>
+      ${(data || []).map(t => `<tr><td><a href="community.html?t=${t.id}" target="_blank"><b>${esc(t.title)}</b></a><div class="meta" style="font-size:.8rem">by ${esc(t.profiles?.full_name || "Friend")} &middot; active ${ago(t.last_activity_at)}</div></td>
+      <td class="hide-m">${t.thread_replies?.[0]?.count || 0}</td>
+      <td>${t.pinned ? '<span class="status pub">Pinned</span> ' : ""}${t.locked ? '<span class="status">Locked</span> ' : ""}${t.hidden ? '<span class="status hid">Hidden</span>' : ""}</td>
+      <td><div class="acts"><button data-r="${t.id}" type="button">Reply</button><button data-x="pinned" data-id="${t.id}" data-v="${t.pinned}" type="button">${t.pinned ? "Unpin" : "Pin"}</button>
+      <button data-x="locked" data-id="${t.id}" data-v="${t.locked}" type="button">${t.locked ? "Unlock" : "Lock"}</button><button data-x="hidden" data-id="${t.id}" data-v="${t.hidden}" type="button">${t.hidden ? "Show" : "Hide"}</button><button class="danger" data-d="${t.id}" type="button">Delete</button></div></td></tr>`).join("")
+      || '<tr><td colspan="4" class="meta">No threads yet. Start the first conversation for your Friends.</td></tr>'}</tbody></table></div>`);
+    const P = document.getElementById("pane");
+    P.querySelectorAll("[data-x]").forEach(b => b.onclick = async () => { await sb.from("threads").update({ [b.dataset.x]: b.dataset.v !== "true" }).eq("id", b.dataset.id); VIEWS.community(); });
+    P.querySelectorAll("[data-r]").forEach(b => b.onclick = () => modal("Reply as Founder", f("body", "Your reply", "", "textarea"), async fd => {
+      const { error } = await sb.from("thread_replies").insert({ thread_id: b.dataset.r, body: fd.get("body").trim() });
+      if (error) { toast(error.message, "err"); return false; } toast("Reply posted"); VIEWS.community();
+    }));
+    P.querySelectorAll("[data-d]").forEach(b => b.onclick = async () => { if (!confirm("Delete this thread and all replies?")) return; await sb.from("threads").delete().eq("id", b.dataset.d); VIEWS.community(); });
+  },
+
+  async wishes() {
+    head("Wish list", "The wishes Friends can save and give towards. Update how many have been given as donations come in.",
+      `<button class="btn btn-primary btn-sm" id="nw" type="button">+ New wish</button>`);
+    document.getElementById("nw").onclick = () => editWish(null);
+    const [{ data }, { data: c }] = await Promise.all([sb.from("wishes").select("*").order("sort"), sb.rpc("wish_counts")]);
+    const sv = Object.fromEntries((c || []).map(x => [x.wish_id, x.savers]));
+    window.__wishes = data || [];
+    pane(`<div class="panel"><table class="t"><thead><tr><th>Wish</th><th>Price</th><th>Given</th><th class="hide-m">Saved by</th><th>Status</th><th></th></tr></thead><tbody>
+      ${(data || []).map(w => `<tr><td><b>${esc(w.title)}</b><div class="meta" style="font-size:.8rem">${esc((w.description || "").slice(0, 90))}</div></td><td>${money(w.price)}</td>
+      <td>${w.funded_qty} / ${w.goal_qty} <span class="acts" style="display:inline-flex"><button data-plus="${w.id}" type="button">+1</button></span></td><td class="hide-m">${sv[w.id] || 0}</td>
+      <td><span class="status ${w.active ? "pub" : ""}">${w.active ? "Live" : "Hidden"}</span></td>
+      <td><div class="acts"><button data-e="${w.id}" type="button">Edit</button><button class="danger" data-d="${w.id}" type="button">Delete</button></div></td></tr>`).join("")
+      || '<tr><td colspan="6" class="meta">No wishes yet.</td></tr>'}</tbody></table></div>`);
+    const P = document.getElementById("pane");
+    P.querySelectorAll("[data-e]").forEach(b => b.onclick = () => editWish(b.dataset.e));
+    P.querySelectorAll("[data-plus]").forEach(b => b.onclick = async () => { const w = window.__wishes.find(x => x.id === b.dataset.plus); await sb.from("wishes").update({ funded_qty: w.funded_qty + 1 }).eq("id", w.id); toast("Updated"); VIEWS.wishes(); });
+    P.querySelectorAll("[data-d]").forEach(b => b.onclick = async () => { if (!confirm("Delete this wish?")) return; await sb.from("wishes").delete().eq("id", b.dataset.d); VIEWS.wishes(); });
+  },
+
+  async receipts() {
+    head("Receipts", "“I will post every receipt.” Add what was bought, the amount, and a photo of the receipt.",
+      `<button class="btn btn-primary btn-sm" id="nr" type="button">+ Add receipt</button>`);
+    document.getElementById("nr").onclick = () => editReceipt(null);
+    const { data } = await sb.from("receipts").select("*").order("spent_on", { ascending: false });
+    window.__receipts = data || [];
+    const total = (data || []).reduce((a, r) => a + (+r.amount || 0), 0);
+    pane(`<div class="kpis"><div class="kpi"><small>Receipts posted</small><b>${(data || []).length}</b></div><div class="kpi"><small>Total spent on children</small><b>${money(total)}</b></div></div>
+      <div class="panel"><table class="t"><thead><tr><th>What</th><th>Amount</th><th>Date</th><th class="hide-m">Photo</th><th></th></tr></thead><tbody>
+      ${(data || []).map(r => `<tr><td><b>${esc(r.title)}</b><div class="meta" style="font-size:.8rem">${esc(r.note || "")}</div></td><td>${money(r.amount)}</td><td>${fmtDate(r.spent_on)}</td>
+      <td class="hide-m">${safeUrl(r.image_url) ? `<a href="${esc(r.image_url)}" target="_blank">View</a>` : ""}</td>
+      <td><div class="acts"><button data-e="${r.id}" type="button">Edit</button><button class="danger" data-d="${r.id}" type="button">Delete</button></div></td></tr>`).join("")
+      || '<tr><td colspan="5" class="meta">No receipts yet. When you spend donations, add each receipt here and it appears on the website.</td></tr>'}</tbody></table></div>`);
+    const P = document.getElementById("pane");
+    P.querySelectorAll("[data-e]").forEach(b => b.onclick = () => editReceipt(b.dataset.e));
+    P.querySelectorAll("[data-d]").forEach(b => b.onclick = async () => { if (!confirm("Delete this receipt?")) return; await sb.from("receipts").delete().eq("id", b.dataset.d); VIEWS.receipts(); });
+  },
+
+  async members() {
+    head("Members", "Everyone who created a Friend account.", `<button class="btn btn-soft btn-sm" id="ex" type="button">Export CSV</button>`);
+    const { data, error } = await sb.rpc("admin_members");
+    const rows = data || [];
+    document.getElementById("ex").onclick = () => csv("members", rows);
+    pane(`<div class="panel"><div class="toolbar" style="margin:0 0 1rem"><input class="searchbox" type="search" id="q" placeholder="Search name or email"><span class="meta">${rows.length} members</span></div>
+      <table class="t"><thead><tr><th>Name</th><th>Email</th><th class="hide-m">Joined</th><th class="hide-m">Wishes</th><th class="hide-m">Comments</th><th>Role</th></tr></thead><tbody id="mb"></tbody></table>${error ? `<p class="meta">${esc(error.message)}</p>` : ""}</div>`);
+    const draw = q => document.getElementById("mb").innerHTML = rows.filter(r => !q || ((r.full_name || "") + r.email).toLowerCase().includes(q)).map(r => `<tr><td><b>${esc(r.full_name || "")}</b></td><td>${esc(r.email || "")}</td>
+      <td class="hide-m">${fmtDate(r.created_at)}</td><td class="hide-m">${r.wishlist_count}</td><td class="hide-m">${r.comment_count}</td>
+      <td><span class="status ${r.role === "admin" ? "pub" : ""}">${r.role}</span></td></tr>`).join("") || '<tr><td colspan="6" class="meta">No members yet.</td></tr>';
+    draw(""); document.getElementById("q").oninput = e => draw(e.target.value.toLowerCase());
+  },
+
+  async inbox() {
+    head("Inbox & subscribers", "Messages sent through “Write to Liliana”, and everyone on the newsletter list.",
+      `<button class="btn btn-soft btn-sm" id="es" type="button">Export subscribers</button>`);
+    const [{ data: msgs }, { data: subs }] = await Promise.all([sb.from("messages").select("*").order("created_at", { ascending: false }), sb.from("subscribers").select("email,created_at").order("created_at", { ascending: false })]);
+    document.getElementById("es").onclick = () => csv("subscribers", subs || []);
+    pane(`<div class="panel"><h3>Messages</h3><table class="t"><tbody>
+      ${(msgs || []).map(m => `<tr><td>${m.is_read ? "" : '<span class="status hid">New</span> '}<b>${esc(m.name || "")}</b> &lt;${esc(m.email || "")}&gt; <span class="meta">&middot; ${fmtDate(m.created_at)}</span><div style="white-space:pre-wrap;margin-top:.3rem">${esc(m.body)}</div></td>
+      <td style="width:1%"><div class="acts"><a class="mini" href="mailto:${encodeURIComponent(m.email || "")}?subject=${encodeURIComponent("Children Eat First")}">Reply by email</a><button data-rd="${m.id}" data-v="${m.is_read}" type="button">${m.is_read ? "Mark unread" : "Mark read"}</button><button class="danger" data-d="${m.id}" type="button">Delete</button></div></td></tr>`).join("")
+      || '<tr><td class="meta">No messages yet.</td></tr>'}</tbody></table></div>
+      <div class="panel"><h3>Newsletter subscribers (${(subs || []).length})</h3><table class="t"><tbody>
+      ${(subs || []).map(s => `<tr><td>${esc(s.email)}</td><td class="meta">${fmtDate(s.created_at)}</td><td style="width:1%"><div class="acts"><button class="danger" data-us="${esc(s.email)}" type="button">Remove</button></div></td></tr>`).join("") || '<tr><td class="meta">No subscribers yet.</td></tr>'}</tbody></table></div>`);
+    const P = document.getElementById("pane");
+    P.querySelectorAll("[data-rd]").forEach(b => b.onclick = async () => { await sb.from("messages").update({ is_read: b.dataset.v !== "true" }).eq("id", b.dataset.rd); VIEWS.inbox(); refreshCounts(); });
+    P.querySelectorAll("[data-d]").forEach(b => b.onclick = async () => { if (!confirm("Delete this message?")) return; await sb.from("messages").delete().eq("id", b.dataset.d); VIEWS.inbox(); refreshCounts(); });
+    P.querySelectorAll("[data-us]").forEach(b => b.onclick = async () => { if (!confirm("Remove this subscriber?")) return; await sb.from("subscribers").delete().eq("email", b.dataset.us); VIEWS.inbox(); });
+  },
+
+  async team() {
+    head("Admins & help", "Who can open this dashboard, and how to use it.");
+    const { data } = await sb.from("admin_invites").select("*").order("created_at");
+    pane(`<div class="fgrid"><div class="panel"><h3>Admin emails</h3><p class="meta" style="margin-bottom:1rem">Anyone who signs up (or is already a member) with one of these emails becomes an admin.</p>
+      <table class="t"><tbody>${(data || []).map(a => `<tr><td>${esc(a.email)}</td><td style="width:1%"><div class="acts"><button class="danger" data-d="${esc(a.email)}" type="button">Remove</button></div></td></tr>`).join("")}</tbody></table>
+      <form id="ai" style="display:flex;gap:.6rem;margin-top:1rem" class="f"><input type="email" name="email" placeholder="name@example.com" required><button class="btn btn-primary btn-sm">Add admin</button></form></div>
+      <div class="panel"><h3>How to use this dashboard</h3><div class="prose" style="font-size:.93rem">
+      <p><b>Website content</b>: change any text, image, amount or link on the home page. Press <i>Save all changes</i> and refresh the website.</p>
+      <p><b>Journal & blog</b>: write stories with headings, bold, links and images. Save as Draft to keep it private, Publish to show it.</p>
+      <p><b>Comments & Community</b>: reply to Friends (your replies show a Founder badge), hide or delete anything unkind, pin or lock threads.</p>
+      <p><b>Wish list & Receipts</b>: add what children need and post every receipt with a photo.</p>
+      <p><b>Members & Inbox</b>: see everyone who joined, read messages and export lists to CSV.</p></div></div></div>`);
+    document.getElementById("ai").onsubmit = async e => { e.preventDefault(); const email = e.target.email.value.trim().toLowerCase();
+      const { error } = await sb.from("admin_invites").insert({ email }); if (error) { toast(error.message, "err"); return; } toast("Admin added"); VIEWS.team(); };
+    document.getElementById("pane").querySelectorAll("[data-d]").forEach(b => b.onclick = async () => {
+      if (b.dataset.d === CEF.current().user.email.toLowerCase() && !confirm("This is your own email. Remove it anyway?")) return;
+      await sb.from("admin_invites").delete().eq("email", b.dataset.d); VIEWS.team(); });
+  }
+};
+
+async function saveSettings(obj) {
+  const rows = Object.entries(obj).map(([key, value]) => ({ key, value: String(value), updated_at: new Date().toISOString() }));
+  const { error } = await sb.from("site_settings").upsert(rows);
+  if (error) { toast("Could not save: " + error.message, "err"); return; }
+  CEF.resetSettingsCache(); toast("Saved. The website is updated ♥");
+}
+
+async function editPost(id) {
+  let p = { title: "", slug: "", excerpt: "", body: "", cover_url: "", category: "Journal", status: "draft" };
+  if (id) { const { data } = await sb.from("posts").select("*").eq("id", id).single(); p = data; }
+  const m = modal(id ? "Edit post" : "New post", `<div class="fgrid">${f("title", "Title", p.title, "text", "full")}${f("slug", "Web address (slug)", p.slug)}
+    <div class="f"><label>Category</label><input name="category" list="cats" value="${esc(p.category || "")}"><datalist id="cats"><option>Journal</option><option>Receipts</option><option>Letters</option><option>News</option></datalist></div>
+    ${f("excerpt", "Short summary (shown on cards)", p.excerpt, "textarea", "full")}<div class="full">${imgField("cover_url", p.cover_url, "Cover image")}</div>
+    <div class="full editor"><div class="f"><label>Story (Markdown supported)</label><div class="mdtools">
+      <button type="button" data-md="## ">H2</button><button type="button" data-md="**" data-w>B</button><button type="button" data-md="*" data-w><i>I</i></button><button type="button" data-md="> ">Quote</button><button type="button" data-md="- ">List</button><button type="button" data-link>Link</button><label class="mdtools" style="margin:0"><button type="button" onclick="this.nextElementSibling.click()">Image</button><input type="file" accept="image/*" hidden id="bimg"></label></div>
+      <textarea id="body-md" name="body">${esc(p.body || "")}</textarea></div><div class="f"><label>Preview</label><div class="preview prose" id="pv"></div></div></div>
+    <div class="f"><label>Status</label><select name="status"><option value="draft" ${p.status === "draft" ? "selected" : ""}>Draft (private)</option><option value="published" ${p.status === "published" ? "selected" : ""}>Published</option></select></div></div>`,
+    async fd => {
+      const o = Object.fromEntries(fd); o.slug = slugify(o.slug || o.title); if (!o.title.trim() || !o.slug) { toast("Please add a title", "err"); return false; }
+      if (o.status === "published" && !p.published_at) o.published_at = new Date().toISOString();
+      o.updated_at = new Date().toISOString();
+      const q = id ? sb.from("posts").update(o).eq("id", id) : sb.from("posts").insert(o);
+      const { error } = await q; if (error) { toast(error.code === "23505" ? "That web address is already used" : error.message, "err"); return false; }
+      toast(o.status === "published" ? "Published ♥" : "Draft saved"); if (view === "journal") VIEWS.journal();
+    }, true);
+  const ta = m.querySelector("#body-md"), pv = m.querySelector("#pv"), t = m.querySelector("[name=title]"), sl = m.querySelector("[name=slug]");
+  const render = () => pv.innerHTML = md(ta.value || "*Your story preview appears here.*"); render(); ta.oninput = render;
+  if (!id) t.oninput = () => sl.value = slugify(t.value);
+  const ins = (before, after = "") => { const s = ta.selectionStart, e = ta.selectionEnd, sel = ta.value.slice(s, e); ta.setRangeText(before + sel + after, s, e, "end"); ta.focus(); render(); };
+  m.querySelectorAll("[data-md]").forEach(b => b.onclick = () => b.hasAttribute("data-w") ? ins(b.dataset.md, b.dataset.md) : ins("\n" + b.dataset.md));
+  m.querySelector("[data-link]").onclick = () => { const u = prompt("Link address (https://…)"); if (u) ins("[", `](${u})`); };
+  m.querySelector("#bimg").onchange = async e => { const u = await upload(e.target.files[0]); if (u) ins(`\n![image](${u})\n`); };
+}
+function editWish(id) {
+  const w = id ? window.__wishes.find(x => x.id === id) : { title: "", description: "", price: "", image_url: "", goal_qty: 1, funded_qty: 0, active: true, sort: (window.__wishes || []).length };
+  modal(id ? "Edit wish" : "New wish", `<div class="fgrid">${f("title", "Wish", w.title, "text", "full")}${f("description", "Description", w.description, "textarea", "full")}
+    ${f("price", "Price (£)", w.price, "number")}${f("sort", "Order (lower shows first)", w.sort, "number")}${f("goal_qty", "How many needed", w.goal_qty, "number")}${f("funded_qty", "How many given so far", w.funded_qty, "number")}
+    <div class="full">${imgField("image_url", w.image_url, "Image (no photos of children)")}</div>
+    <div class="f"><label>Show on website</label><select name="active"><option value="true" ${w.active ? "selected" : ""}>Yes, live</option><option value="false" ${w.active ? "" : "selected"}>No, hidden</option></select></div></div>`,
+    async fd => {
+      const o = Object.fromEntries(fd); o.active = o.active === "true"; ["price"].forEach(k => o[k] = o[k] === "" ? null : +o[k]); ["goal_qty", "funded_qty", "sort"].forEach(k => o[k] = parseInt(o[k] || 0, 10));
+      const { error } = id ? await sb.from("wishes").update(o).eq("id", id) : await sb.from("wishes").insert(o);
+      if (error) { toast(error.message, "err"); return false; } toast("Saved"); VIEWS.wishes();
+    });
+}
+function editReceipt(id) {
+  const r = id ? window.__receipts.find(x => x.id === id) : { title: "", amount: "", spent_on: new Date().toISOString().slice(0, 10), note: "", image_url: "" };
+  modal(id ? "Edit receipt" : "Add receipt", `<div class="fgrid">${f("title", "What was bought", r.title, "text", "full")}${f("amount", "Amount (£)", r.amount, "number")}${f("spent_on", "Date", r.spent_on, "date")}
+    ${f("note", "Note (where it went, who it helped, with permission)", r.note, "textarea", "full")}<div class="full">${imgField("image_url", r.image_url, "Receipt photo")}</div></div>`,
+    async fd => {
+      const o = Object.fromEntries(fd); o.amount = o.amount === "" ? null : +o.amount; if (!o.spent_on) o.spent_on = null;
+      const { error } = id ? await sb.from("receipts").update(o).eq("id", id) : await sb.from("receipts").insert(o);
+      if (error) { toast(error.message, "err"); return false; } toast("Receipt saved"); VIEWS.receipts();
+    });
+}
+
+document.addEventListener("cef:auth", gate);
+gate();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My account | Children Eat First</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F8EFEA"><meta name="color-scheme" content="light only">
+<link rel="icon" href="unnamed%203.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cef.js" defer></script>
+</head>
+<body data-page="account">
+<div id="site-header"></div>
+<main id="view"><div class="wrap" style="padding:5rem 0"><div class="skeleton" style="height:240px"></div></div></main>
+<div id="site-footer"></div>
+<script>
+document.addEventListener("cef:ready", () => {
+  const { sb, esc, fmtDate, ago, toast, safeUrl } = CEF;
+  const view = document.getElementById("view");
+  const isReset = location.hash.includes("reset") || location.hash.includes("type=recovery");
+  async function render() {
+    const { user, profile } = CEF.current();
+    if (isReset && user) {
+      view.innerHTML = `<section style="padding:5rem 0"><div class="wrap" style="max-width:460px"><div class="compose"><h3 class="serif" style="font-size:1.8rem">Set a new password</h3>
+        <form class="stack" id="pw"><label>New password<input type="password" name="pw" minlength="6" autocomplete="new-password" required></label><button class="btn btn-primary">Save password</button><p class="form-msg"></p></form></div></div></section>`;
+      document.getElementById("pw").onsubmit = async e => { e.preventDefault(); const { error } = await sb.auth.updateUser({ password: e.target.pw.value });
+        e.target.querySelector(".form-msg").textContent = error ? error.message : "Password updated."; if (!error) setTimeout(() => location.href = "account.html", 900); };
+      return;
+    }
+    if (!user) {
+      view.innerHTML = `<section class="page-hero"><div class="wrap"><p class="eyebrow">Friends of Children Eat First</p><h2>Your account</h2>
+        <p class="lead2">Sign in to comment, start conversations in the community and keep your own wish list.</p>
+        <div class="cta"><button class="btn btn-primary" type="button" data-m="signup">Create a free account</button><button class="btn btn-soft" type="button" data-m="signin">Sign in</button></div></div></section>`;
+      view.querySelectorAll("[data-m]").forEach(b => b.onclick = () => CEF.openAuth(b.dataset.m, render));
+      return;
+    }
+    const [{ data: wl }, { data: cm }, { data: th }] = await Promise.all([
+      sb.from("wishlist_items").select("created_at,wishes(id,title,price,image_url)").eq("user_id", user.id),
+      sb.from("comments").select("body,created_at,posts(slug,title)").eq("user_id", user.id).order("created_at", { ascending: false }).limit(10),
+      sb.from("threads").select("id,title,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(10)]);
+    view.innerHTML = `<section class="page-hero"><div class="wrap"><p class="eyebrow">Welcome, Friend</p><h2>${esc(profile?.full_name || "My account")}</h2>
+      <p class="lead2">Member since ${fmtDate(profile?.created_at)}${CEF.isAdmin() ? ' &middot; <a href="admin.html">Open the admin dashboard &rarr;</a>' : ""}</p></div></section>
+      <section style="padding-top:3rem"><div class="wrap" style="display:grid;grid-template-columns:1fr 1.3fr;gap:2rem;align-items:start">
+      <div class="compose"><h3 class="serif" style="font-size:1.6rem;font-weight:600">Profile</h3>
+        <form class="stack" id="prof"><label>Display name<input name="full_name" maxlength="80" value="${esc(profile?.full_name || "")}"></label>
+        <label>A few words about you<textarea name="bio" maxlength="500">${esc(profile?.bio || "")}</textarea></label>
+        <label>Email<input value="${esc(user.email)}" disabled></label>
+        <button class="btn btn-primary btn-sm" style="align-self:flex-start">Save profile</button></form>
+        <hr style="border:0;border-top:1px solid var(--rose);margin:1rem 0">
+        <form class="stack" id="pw"><label>Change password<input type="password" name="pw" minlength="6" autocomplete="new-password" placeholder="New password"></label><button class="btn btn-soft btn-sm" style="align-self:flex-start">Update password</button></form>
+        <button class="btn btn-soft btn-sm" id="out" style="margin-top:1rem" type="button">Sign out</button></div>
+      <div>
+        <div class="compose"><div class="row"><h3 class="serif" style="font-size:1.6rem;font-weight:600">My wish list</h3><a href="wishlist.html" class="meta">Browse wishes &rarr;</a></div>
+          ${(wl || []).map(x => `<div class="row" style="border-bottom:1px dashed var(--rose);padding:.5rem 0"><span>${esc(x.wishes?.title)}</span><span class="meta">${x.wishes?.price ? "£" + x.wishes.price : ""}</span></div>`).join("") || '<p class="meta">Nothing saved yet.</p>'}</div>
+        <div class="compose"><h3 class="serif" style="font-size:1.6rem;font-weight:600">My conversations</h3>
+          ${(th || []).map(t => `<div style="padding:.4rem 0"><a href="community.html?t=${t.id}">${esc(t.title)}</a> <span class="meta">&middot; ${ago(t.created_at)}</span></div>`).join("") || '<p class="meta">You have not started a conversation yet. <a href="community.html">Visit the community</a></p>'}</div>
+        <div class="compose"><h3 class="serif" style="font-size:1.6rem;font-weight:600">My comments</h3>
+          ${(cm || []).map(c => `<div style="padding:.4rem 0"><a href="journal.html?p=${encodeURIComponent(c.posts?.slug || "")}">${esc(c.posts?.title || "Story")}</a> <span class="meta">&middot; ${ago(c.created_at)}</span><div class="meta">${esc((c.body || "").slice(0, 140))}</div></div>`).join("") || '<p class="meta">No comments yet.</p>'}</div>
+      </div></div></section>`;
+    document.getElementById("prof").onsubmit = async e => { e.preventDefault(); const f = new FormData(e.target);
+      const { error } = await sb.from("profiles").update({ full_name: f.get("full_name").trim(), bio: f.get("bio").trim() }).eq("id", user.id);
+      if (error) toast("Could not save", "err"); else { toast("Profile saved"); CEF.refreshUser(); } };
+    document.getElementById("pw").onsubmit = async e => { e.preventDefault(); const pw = e.target.pw.value; if (pw.length < 6) { toast("Use at least 6 characters", "err"); return; }
+      const { error } = await sb.auth.updateUser({ password: pw }); toast(error ? error.message : "Password updated", error ? "err" : ""); e.target.reset(); };
+    document.getElementById("out").onclick = async () => { await sb.auth.signOut(); location.href = "index.html"; };
+  }
+  document.addEventListener("cef:auth", render);
+  render();
+});
+</script>
+<style>@media(max-width:900px){#view section>.wrap[style*="grid"]{grid-template-columns:1fr !important}}</style>
+</body>
+</html>

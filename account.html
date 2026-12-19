@@ -20,14 +20,14 @@
 document.addEventListener("cef:ready", () => {
   const { sb, esc, fmtDate, ago, toast, safeUrl } = CEF;
   const view = document.getElementById("view");
-  const isReset = location.hash.includes("reset") || location.hash.includes("type=recovery");
+  const recovering = () => { try { return sessionStorage.getItem("cef_recovery") === "1"; } catch (e) { return false; } };
   async function render() {
     const { user, profile } = CEF.current();
-    if (isReset && user) {
+    if ((recovering() || location.hash.includes("reset")) && user) {
       view.innerHTML = `<section style="padding:5rem 0"><div class="wrap" style="max-width:460px"><div class="compose"><h3 class="serif" style="font-size:1.8rem">Set a new password</h3>
         <form class="stack" id="pw"><label>New password<input type="password" name="pw" minlength="6" autocomplete="new-password" required></label><button class="btn btn-primary">Save password</button><p class="form-msg"></p></form></div></div></section>`;
       document.getElementById("pw").onsubmit = async e => { e.preventDefault(); const { error } = await sb.auth.updateUser({ password: e.target.pw.value });
-        e.target.querySelector(".form-msg").textContent = error ? error.message : "Password updated."; if (!error) setTimeout(() => location.href = "account.html", 900); };
+        e.target.querySelector(".form-msg").textContent = error ? error.message : "Password updated."; if (!error) { try { sessionStorage.removeItem("cef_recovery"); } catch (x) {} } if (!error) setTimeout(() => location.href = "account.html", 900); };
       return;
     }
     if (!user) {

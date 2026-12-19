@@ -215,7 +215,7 @@
         <button type="button" data-signout>Sign out</button></div></div>`;
       slot.querySelector(".avatar").onclick = e => { e.stopPropagation(); slot.querySelector(".acct-menu").classList.toggle("open"); };
       slot.querySelector("[data-signout]").onclick = async () => { await sb.auth.signOut(); toast("Signed out"); location.reload(); };
-      document.addEventListener("click", () => slot.querySelector(".acct-menu")?.classList.remove("open"));
+      if (!window.__cefMenuBound) { window.__cefMenuBound = true; document.addEventListener("click", () => document.querySelector(".acct-menu.open")?.classList.remove("open")); }
     } else {
       slot.innerHTML = `<button class="btn btn-soft btn-sm" type="button" data-open-auth>Sign in</button>`;
       slot.querySelector("[data-open-auth]").onclick = () => openAuth("signin");
@@ -278,7 +278,7 @@
           if (data.session) { m.classList.remove("open"); await refreshUser(); toast("Welcome, Friend"); if (after) after(); }
           else msg.textContent = "Almost there. Please check your inbox and click the link to confirm your email, then sign in.";
         } else {
-          const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/account.html#reset" });
+          const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/account" });
           if (error) throw error;
           msg.textContent = "If that email has an account, a reset link is on its way.";
         }
@@ -291,7 +291,10 @@
   function requireUser(after) { if (current.user) { after(); return true; } openAuth("signup", after); return false; }
 
   sb.auth.onAuthStateChange((event) => {
-    if (event === "PASSWORD_RECOVERY" && !location.pathname.includes("account")) location.href = "account.html#reset";
+    if (event !== "PASSWORD_RECOVERY") return;
+    try { sessionStorage.setItem("cef_recovery", "1"); } catch (e) {}
+    if (!location.pathname.includes("account")) location.href = "account.html#reset";
+    else document.dispatchEvent(new CustomEvent("cef:auth", { detail: current }));
   });
 
   /* ---------- shared header & footer ---------- */

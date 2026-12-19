@@ -252,6 +252,7 @@
         <form class="stack" id="contact-form">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem"><label>Name<input name="name" maxlength="200" required></label><label>Email<input name="email" type="email" maxlength="320" required></label></div>
           <label>Message<textarea name="body" maxlength="5000" required></textarea></label>
+          <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
           <button class="btn btn-primary" type="submit" style="align-self:flex-start">Send message</button>
           <p class="form-msg" id="ct-msg" aria-live="polite"></p>
         </form>
@@ -308,6 +309,7 @@ document.addEventListener("cef:ready", async () => {
   };
   document.getElementById("contact-form").onsubmit = async e => {
     e.preventDefault(); const f = new FormData(e.target); const msg = document.getElementById("ct-msg");
+    if (f.get("website")) { msg.textContent = "Thank you. Your message has reached Liliana."; e.target.reset(); return; }
     const { error } = await sb.from("messages").insert({ name: f.get("name"), email: f.get("email"), body: f.get("body") });
     msg.textContent = error ? "Sorry, that did not send. Please try again." : "Thank you. Your message has reached Liliana.";
     if (!error) e.target.reset();

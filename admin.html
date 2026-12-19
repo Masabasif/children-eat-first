@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
 <script src="cef.js" defer></script>
 <style>
@@ -75,6 +75,8 @@ table.t tr:hover td{background:#FDF9F7}
 .gate img{width:120px;margin:0 auto 1rem;border-radius:50%}
 .searchbox{max-width:260px}
 .burger{display:none}
+.modal-card h3{font-family:"Cormorant Garamond",serif !important}
+#ai .btn{white-space:nowrap}
 @media(max-width:900px){.adm{grid-template-columns:1fr}.side{position:fixed;z-index:50;left:0;top:0;width:260px;transform:translateX(-105%);transition:.25s;box-shadow:var(--shadow)}.side.open{transform:none}.burger{display:inline-flex}.fgrid,.editor{grid-template-columns:1fr}.hide-m{display:none}}
 </style>
 </head>
@@ -132,7 +134,10 @@ async function refreshCounts() {
   counts = { inbox: m.count || 0, comments: c.count || 0 };
   for (const [k, v] of Object.entries(counts)) { const el = document.querySelector(`[data-c="${k}"]`); if (el) { el.hidden = !v; el.textContent = v; } }
 }
+window.addEventListener("beforeunload", e => { if (window.__dirty) { e.preventDefault(); e.returnValue = ""; } });
 function go(v) {
+  if (window.__dirty && !confirm("You have unsaved website changes. Leave without saving?")) return;
+  window.__dirty = false;
   view = v; history.replaceState(null, "", "#" + v);
   document.querySelectorAll("[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === v));
   document.getElementById("side").classList.remove("open");
@@ -175,9 +180,11 @@ function modal(title, inner, onSave, wide) {
   m.innerHTML = `<div class="modal-card" style="--mw:${wide ? 940 : 640}px;text-align:left"><button class="modal-x" type="button" aria-label="Close">&times;</button>
     <h3 class="serif" style="font-size:1.8rem;font-weight:600;margin-bottom:1rem">${title}</h3><form>${inner}<div class="savebar" style="position:static"><button type="button" class="btn btn-soft btn-sm" data-x>Cancel</button><button class="btn btn-primary btn-sm">Save</button></div></form></div>`;
   document.body.appendChild(m);
+  let dirty = false; m.addEventListener("input", () => dirty = true);
   const close = () => m.remove();
-  m.querySelector(".modal-x").onclick = close; m.querySelector("[data-x]").onclick = close;
-  m.onclick = e => { if (e.target === m) close(); };
+  const tryClose = () => { if (!dirty || confirm("Close without saving? Your changes will be lost.")) close(); };
+  m.querySelector(".modal-x").onclick = tryClose; m.querySelector("[data-x]").onclick = tryClose;
+  m.onclick = e => { if (e.target === m) tryClose(); };
   wireUploads(m);
   m.querySelector("form").onsubmit = async e => { e.preventDefault(); const b = e.submitter; b.disabled = true; const ok = await onSave(new FormData(e.target), m); b.disabled = false; if (ok !== false) close(); };
   return m;
@@ -188,7 +195,7 @@ const VIEWS = {
   async overview() {
     head("Overview", "Welcome back. Here is everything happening on Children Eat First.", `<a class="btn btn-primary btn-sm" href="#journal" onclick="return false" id="np">New journal post</a>`);
     document.getElementById("np").onclick = () => { go("journal"); setTimeout(() => editPost(null), 300); };
-    const c = t => sb.from(t).select("*", { count: "exact", head: true });
+    const c = t => sb.from(t).select(t === "profiles" ? "id" : t === "subscribers" ? "email" : t === "wishlist_items" ? "wish_id" : "id", { count: "exact", head: true });
     const [mem, pos, com, thr, wl, sub, msg, rec] = await Promise.all([c("profiles"), c("posts"), c("comments"), c("threads"), c("wishlist_items"), c("subscribers"), c("messages"), c("receipts")]);
     const s = await CEF.loadSettings();
     const [{ data: rc }, { data: rt }, { data: rm }, { data: top }] = await Promise.all([
@@ -228,7 +235,8 @@ const VIEWS = {
       </div></div></details>`).join("")}
       <div class="savebar"><button type="button" class="btn btn-soft btn-sm" id="rs">Restore defaults…</button><button class="btn btn-primary">Save all changes</button></div></form>`);
     const form = document.getElementById("cf"); wireUploads(form);
-    form.onsubmit = async e => { e.preventDefault(); await saveSettings(Object.fromEntries(new FormData(form))); };
+    form.addEventListener("input", () => window.__dirty = true);
+    form.onsubmit = async e => { e.preventDefault(); await saveSettings(Object.fromEntries(new FormData(form))); window.__dirty = false; };
     document.getElementById("rs").onclick = async () => {
       if (!confirm("Reset ALL website text and images to the original version? Your edits will be lost.")) return;
       await sb.from("site_settings").delete().neq("key", ""); CEF.resetSettingsCache(); toast("Restored to the original"); VIEWS.content();
@@ -256,16 +264,16 @@ const VIEWS = {
   },
 
   async comments() {
-    head("Comments", "Reply to readers, hide anything unkind, or delete. Your replies show a Founder badge.");
+    head("Comments", "Reply to readers, hide anything unkind, or delete. Your replies show a Children Eat First badge.");
     const { data } = await sb.from("comments").select("id,body,created_at,hidden,parent_id,post_id,profiles(full_name,role),posts(title,slug)").order("created_at", { ascending: false }).limit(200);
     pane(`<div class="panel"><table class="t"><thead><tr><th>Comment</th><th class="hide-m">Story</th><th>Status</th><th></th></tr></thead><tbody>
-      ${(data || []).map(c => `<tr><td><b>${esc(c.profiles?.full_name || "Friend")}</b>${c.profiles?.role === "admin" ? ' <span class="founder-badge">Founder</span>' : ""} <span class="meta">&middot; ${ago(c.created_at)}${c.parent_id ? " &middot; reply" : ""}</span><div>${esc(c.body)}</div></td>
+      ${(data || []).map(c => `<tr><td><b>${esc(c.profiles?.full_name || "Friend")}</b>${c.profiles?.role === "admin" ? ' <span class="founder-badge">Children Eat First</span>' : ""} <span class="meta">&middot; ${ago(c.created_at)}${c.parent_id ? " &middot; reply" : ""}</span><div>${esc(c.body)}</div></td>
       <td class="hide-m"><a href="journal.html?p=${encodeURIComponent(c.posts?.slug || "")}" target="_blank">${esc(c.posts?.title || "")}</a></td>
       <td><span class="status ${c.hidden ? "hid" : "pub"}">${c.hidden ? "Hidden" : "Visible"}</span></td>
       <td><div class="acts"><button data-r="${c.id}" data-p="${c.post_id}" data-root="${c.parent_id || c.id}" type="button">Reply</button><button data-h="${c.id}" data-v="${c.hidden}" type="button">${c.hidden ? "Show" : "Hide"}</button><button class="danger" data-d="${c.id}" type="button">Delete</button></div></td></tr>`).join("")
       || '<tr><td colspan="4" class="meta">No comments yet.</td></tr>'}</tbody></table></div>`);
     const P = document.getElementById("pane");
-    P.querySelectorAll("[data-r]").forEach(b => b.onclick = () => modal("Reply as Founder", f("body", "Your reply", "", "textarea"), async fd => {
+    P.querySelectorAll("[data-r]").forEach(b => b.onclick = () => modal("Reply as Children Eat First", f("body", "Your reply", "", "textarea"), async fd => {
       const body = fd.get("body").trim(); if (!body) return false;
       const { error } = await sb.from("comments").insert({ post_id: b.dataset.p, parent_id: b.dataset.root, body });
       if (error) { toast(error.message, "err"); return false; } toast("Reply posted"); VIEWS.comments();
@@ -291,7 +299,7 @@ const VIEWS = {
       || '<tr><td colspan="4" class="meta">No threads yet. Start the first conversation for your Friends.</td></tr>'}</tbody></table></div>`);
     const P = document.getElementById("pane");
     P.querySelectorAll("[data-x]").forEach(b => b.onclick = async () => { await sb.from("threads").update({ [b.dataset.x]: b.dataset.v !== "true" }).eq("id", b.dataset.id); VIEWS.community(); });
-    P.querySelectorAll("[data-r]").forEach(b => b.onclick = () => modal("Reply as Founder", f("body", "Your reply", "", "textarea"), async fd => {
+    P.querySelectorAll("[data-r]").forEach(b => b.onclick = () => modal("Reply as Children Eat First", f("body", "Your reply", "", "textarea"), async fd => {
       const { error } = await sb.from("thread_replies").insert({ thread_id: b.dataset.r, body: fd.get("body").trim() });
       if (error) { toast(error.message, "err"); return false; } toast("Reply posted"); VIEWS.community();
     }));
@@ -355,7 +363,7 @@ const VIEWS = {
     document.getElementById("es").onclick = () => csv("subscribers", subs || []);
     pane(`<div class="panel"><h3>Messages</h3><table class="t"><tbody>
       ${(msgs || []).map(m => `<tr><td>${m.is_read ? "" : '<span class="status hid">New</span> '}<b>${esc(m.name || "")}</b> &lt;${esc(m.email || "")}&gt; <span class="meta">&middot; ${fmtDate(m.created_at)}</span><div style="white-space:pre-wrap;margin-top:.3rem">${esc(m.body)}</div></td>
-      <td style="width:1%"><div class="acts"><a class="mini" href="mailto:${encodeURIComponent(m.email || "")}?subject=${encodeURIComponent("Children Eat First")}">Reply by email</a><button data-rd="${m.id}" data-v="${m.is_read}" type="button">${m.is_read ? "Mark unread" : "Mark read"}</button><button class="danger" data-d="${m.id}" type="button">Delete</button></div></td></tr>`).join("")
+      <td style="width:1%"><div class="acts"><a class="mini" href="mailto:${esc(/^[^\s@<>"']+@[^\s@<>"']+$/.test(m.email || "") ? m.email : "")}?subject=${encodeURIComponent("Children Eat First")}">Reply by email</a><button data-rd="${m.id}" data-v="${m.is_read}" type="button">${m.is_read ? "Mark unread" : "Mark read"}</button><button class="danger" data-d="${m.id}" type="button">Delete</button></div></td></tr>`).join("")
       || '<tr><td class="meta">No messages yet.</td></tr>'}</tbody></table></div>
       <div class="panel"><h3>Newsletter subscribers (${(subs || []).length})</h3><table class="t"><tbody>
       ${(subs || []).map(s => `<tr><td>${esc(s.email)}</td><td class="meta">${fmtDate(s.created_at)}</td><td style="width:1%"><div class="acts"><button class="danger" data-us="${esc(s.email)}" type="button">Remove</button></div></td></tr>`).join("") || '<tr><td class="meta">No subscribers yet.</td></tr>'}</tbody></table></div>`);
@@ -368,20 +376,23 @@ const VIEWS = {
   async team() {
     head("Admins & help", "Who can open this dashboard, and how to use it.");
     const { data } = await sb.from("admin_invites").select("*").order("created_at");
-    pane(`<div class="fgrid"><div class="panel"><h3>Admin emails</h3><p class="meta" style="margin-bottom:1rem">Anyone who signs up (or is already a member) with one of these emails becomes an admin.</p>
+    pane(`<div class="fgrid"><div class="panel"><h3>Admin emails</h3><p class="meta" style="margin-bottom:1rem">Anyone who signs up (or is already a member) with one of these emails becomes an admin. Removing an email removes their access.</p>
       <table class="t"><tbody>${(data || []).map(a => `<tr><td>${esc(a.email)}</td><td style="width:1%"><div class="acts"><button class="danger" data-d="${esc(a.email)}" type="button">Remove</button></div></td></tr>`).join("")}</tbody></table>
       <form id="ai" style="display:flex;gap:.6rem;margin-top:1rem" class="f"><input type="email" name="email" placeholder="name@example.com" required><button class="btn btn-primary btn-sm">Add admin</button></form></div>
       <div class="panel"><h3>How to use this dashboard</h3><div class="prose" style="font-size:.93rem">
       <p><b>Website content</b>: change any text, image, amount or link on the home page. Press <i>Save all changes</i> and refresh the website.</p>
       <p><b>Journal & blog</b>: write stories with headings, bold, links and images. Save as Draft to keep it private, Publish to show it.</p>
-      <p><b>Comments & Community</b>: reply to Friends (your replies show a Founder badge), hide or delete anything unkind, pin or lock threads.</p>
+      <p><b>Comments & Community</b>: reply to Friends (your replies show a Children Eat First badge), hide or delete anything unkind, pin or lock threads.</p>
       <p><b>Wish list & Receipts</b>: add what children need and post every receipt with a photo.</p>
       <p><b>Members & Inbox</b>: see everyone who joined, read messages and export lists to CSV.</p></div></div></div>`);
     document.getElementById("ai").onsubmit = async e => { e.preventDefault(); const email = e.target.email.value.trim().toLowerCase();
       const { error } = await sb.from("admin_invites").insert({ email }); if (error) { toast(error.message, "err"); return; } toast("Admin added"); VIEWS.team(); };
     document.getElementById("pane").querySelectorAll("[data-d]").forEach(b => b.onclick = async () => {
-      if (b.dataset.d === CEF.current().user.email.toLowerCase() && !confirm("This is your own email. Remove it anyway?")) return;
-      await sb.from("admin_invites").delete().eq("email", b.dataset.d); VIEWS.team(); });
+      const own = b.dataset.d === CEF.current().user.email.toLowerCase();
+      if (!confirm(own ? "This is your own email. You will lose admin access straight away. Remove it anyway?" : "Remove admin access for " + b.dataset.d + "?")) return;
+      const { error } = await sb.from("admin_invites").delete().eq("email", b.dataset.d);
+      if (error) { toast(error.message, "err"); return; }
+      if (own) { location.href = "index.html"; return; } toast("Admin removed"); VIEWS.team(); });
   }
 };
 

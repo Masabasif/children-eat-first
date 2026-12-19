@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
 <script src="cef.js" defer></script>
 </head>
@@ -99,7 +99,7 @@ document.addEventListener("cef:ready", () => {
     const me = CEF.current().user?.id;
     const item = (c, reply) => `<div class="c-item ${reply ? "reply" : ""}" data-id="${c.id}">
       <span class="avatar">${esc(initials(c.profiles?.full_name))}</span>
-      <div><span class="c-name">${esc(c.profiles?.full_name || "Friend")}</span>${c.profiles?.role === "admin" ? '<span class="founder-badge">Founder</span>' : ""}
+      <div><span class="c-name">${esc(c.profiles?.full_name || "Friend")}</span>${c.profiles?.role === "admin" ? '<span class="founder-badge">Children Eat First</span>' : ""}
       <span class="meta"> &middot; ${ago(c.created_at)}</span>${c.hidden ? ' <span class="pill">Hidden</span>' : ""}
       <div>${CEF.nl2br(c.body)}</div>
       <div class="c-actions">${!reply ? `<button type="button" data-reply="${c.id}">Reply</button>` : ""}${c.user_id === me || CEF.isAdmin() ? `<button type="button" data-del="${c.id}">Delete</button>` : ""}</div>

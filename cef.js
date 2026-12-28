@@ -8,11 +8,11 @@
   const SETTINGS = [
     { group: "Links & fundraising", items: [
       ["donate_url", "Donate link (GoFundMe)", "url", "https://www.gofundme.com/f/children-eat-first"],
-      ["shop_url", "Shop link (leave empty for 'opening soon')", "url", ""],
-      ["raised_amount", "Amount raised (£, numbers only)", "text", "410"],
+      ["shop_url", "Outside shop link (leave empty to use the shop page on this website)", "url", ""],
+      ["raised_amount", "Amount raised (£, numbers only)", "text", "430"],
       ["goal_amount", "Goal (£, numbers only)", "text", "1600"],
-      ["donation_count", "Number of donations", "text", "19"],
-      ["figures_date", "Figures last checked (date shown)", "text", "20 December 2026"],
+      ["donation_count", "Number of donations", "text", "22"],
+      ["figures_date", "Figures last checked (date shown)", "text", "28 December 2026"],
       ["announcement_text", "Announcement bar text (empty = hidden)", "text", ""],
       ["announcement_link", "Announcement bar link", "url", ""],
       ["contact_email", "Public contact email (footer)", "text", ""],
@@ -94,8 +94,22 @@
     { group: "Receipts & shop", items: [
       ["receipts_intro", "Receipts introduction", "textarea", "Every gift is spent on children, and every receipt is shared here. You will see what was bought, where it went, and, with permission, the real names and faces behind the change."],
       ["shop_heading", "Shop heading", "text", "The shop"],
-      ["shop_text", "Shop text", "textarea", "Soft sage t-shirts with the golden Children Eat First script. Every piece you wear carries the message, and every purchase helps feed a child."],
+      ["shop_text", "Shop text", "textarea", "Soft sage t-shirts with the golden Children Eat First script. And gifts too: bags, bottles, mugs, blankets and scarves."],
       ["footer_tagline", "Footer tagline", "text", "Feeding children with love · Nourishing body and heart"]
+    ]},
+    { group: "Friends of Children Eat First", items: [
+      ["friends_list", "Friends, one per line. To add a link: Name | https://their-website", "textarea", "Elevate Media"]
+    ]},
+    { group: "Shop products: prices, photos, payment links", items: [
+      ["shop_tee_price", "T-shirt price", "text", "£14.44"],
+      ["shop_tee_big_price", "T-shirt price, bigger sizes", "text", "£16.44"],
+      ["shop_tee_pay", "T-shirt payment link (Stripe or PayPal)", "url", ""],
+      ["shop_tee_big_pay", "T-shirt bigger sizes payment link", "url", ""],
+      ["shop_tee_image", "T-shirt photo", "image", ""],
+      ...[["bag", "Bags"], ["bottle", "Bottles"], ["mug", "Mugs"], ["blanket", "Blankets"], ["scarf", "Scarves"]].flatMap(([k, n]) => [
+        ["shop_" + k + "_price", n + ": price (empty = on request)", "text", ""],
+        ["shop_" + k + "_pay", n + ": payment link", "url", ""],
+        ["shop_" + k + "_image", n + ": photo", "image", ""]])
     ]},
     { group: "Search engines", items: [
       ["seo_title", "Page title", "text", "Children Eat First | Feeding children with love"],
@@ -162,6 +176,8 @@
     const shop = safeUrl(s.shop_url);
     document.querySelectorAll(".js-shop").forEach(a => { if (shop) { a.href = shop; a.target = "_blank"; a.rel = "noopener"; } });
     document.querySelectorAll(".soon").forEach(a => { if (shop) { a.classList.remove("soon"); a.removeAttribute("aria-disabled"); a.textContent = "Visit the shop"; } });
+    const fb = safeUrl(s.facebook_url);
+    document.querySelectorAll("[data-fb]").forEach(a => { a.hidden = !fb; if (fb) a.href = fb; });
     // film
     const v = document.querySelector("[data-cms-video]");
     if (v && safeUrl(s.film_video) && v.querySelector("source")?.src !== s.film_video) { v.querySelector("source").src = s.film_video; v.load(); }
@@ -306,24 +322,27 @@
       h.innerHTML = `<div id="announce" class="announce" hidden></div>
       <header><div class="wrap nav">
         <a class="brand" href="index.html" aria-label="Children Eat First home"><img src="unnamed%203.jpg" alt="" data-cms-src="logo_image"><span>Children Eat First</span></a>
-        <button class="menu" aria-label="Open menu" type="button">&#9776;</button>
+        <button class="menu" aria-label="Menu" aria-expanded="false" type="button">&#9776;</button>
         <ul class="links">
           ${link("index.html#story", "My story", "story")}
-          ${link("journal.html", "Journal", "journal")}
-          ${link("community.html", "Community", "community")}
-          ${link("wishlist.html", "Wish list", "wishlist")}
-          ${link("index.html#receipts", "Receipts", "receipts")}
+          ${link("index.html#cause", "The cause", "cause")}
+          ${link("shop.html", "Shop", "shop")}
+          ${link("friends.html", "Friends", "friends")}
+          ${link("index.html#contact", "Contact", "contact")}
           <li><a class="btn btn-primary btn-sm js-donate" href="index.html#donate">Donate</a></li>
           <li id="account-slot"></li>
         </ul></div></header>`;
-      h.querySelector(".menu").onclick = () => h.querySelector(".links").classList.toggle("open");
+      const menu = h.querySelector(".menu"), links = h.querySelector(".links");
+      const setMenu = open => { links.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); };
+      menu.onclick = () => setMenu(!links.classList.contains("open"));
+      links.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
     }
     const f = document.getElementById("site-footer");
     if (f) {
       f.innerHTML = `<footer><div class="wrap">
         <div class="script">Children Eat First</div>
         <p class="serif" style="font-style:italic;font-size:1.15rem" data-cms="footer_tagline">Feeding children with love · Nourishing body and heart</p>
-        <nav><a href="index.html#story">My story</a><a href="journal.html">Journal</a><a href="community.html">Community</a><a href="wishlist.html">Wish list</a><a href="index.html#receipts">Receipts</a><a class="js-donate" href="index.html#donate">Donate</a><a href="account.html">My account</a></nav>
+        <nav><a href="index.html#story">My story</a><a href="shop.html">Shop</a><a href="friends.html">Friends</a><a href="index.html#contact">Contact</a><a href="journal.html">Journal</a><a href="community.html">Community</a><a href="wishlist.html">Wish list</a><a href="index.html#receipts">Receipts</a><a class="js-donate" href="index.html#donate">Donate</a><a href="account.html">My account</a></nav>
         <nav id="socials" class="socials"></nav>
         <small>&copy; ${new Date().getFullYear()} Children Eat First &middot; childreneatfirst.co.uk</small>
         <small class="credits">Photos on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> &middot; Film on <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> by Nicky Pe &middot; Donations via GoFundMe</small>

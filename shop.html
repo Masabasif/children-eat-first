@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop | Children Eat First</title>
+<meta name="description" content="Children Eat First t-shirts at £14.44, or £16.44 for bigger sizes, and gifts: bags, bottles, mugs, blankets and scarves.">
+<meta property="og:title" content="The Children Eat First shop">
+<meta property="og:image" content="https://children-eat-first.vercel.app/unnamed%202.jpg">
+<meta name="theme-color" content="#F8EFEA"><meta name="color-scheme" content="light only">
+<link rel="canonical" href="https://childreneatfirst.co.uk/shop">
+<link rel="icon" href="unnamed%203.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cef.js" defer></script>
+</head>
+<body data-page="shop">
+<div id="site-header"></div>
+<main>
+  <section class="page-hero"><div class="wrap"><p class="eyebrow">Wear the love</p><h1 class="script" style="font-size:clamp(2.8rem,6vw,4.4rem);line-height:1.1">The shop</h1>
+    <p class="lead2">T-shirts and gifts from Children Eat First.</p></div></section>
+  <section style="padding:3rem 0 5rem"><div class="wrap">
+    <div class="grid3" id="products"></div>
+    <div class="notes">
+      <div><h3>UK postage</h3><p>Added at cost.</p></div>
+      <div><h3>Collection</h3><p>Free.</p></div>
+      <div><h3>Other items and gifts</h3><p>Quoted on request.</p></div>
+    </div>
+  </div></section>
+  <section class="tint" id="order"><div class="wrap" style="max-width:680px">
+    <h2 class="center">Order or ask</h2>
+    <p class="center" style="margin:1rem 0 2rem">Tell Liliana what you would like. She will reply by email with the total and how to pay. Nothing is charged now.</p>
+    <form class="stack compose" id="order-form">
+      <label>Item<select name="item" required></select></label>
+      <div class="two"><label id="size-l">Your size<input name="size" maxlength="40" placeholder="For example, Medium"></label>
+      <label>How many<input name="qty" type="number" min="1" max="99" value="1" required></label></div>
+      <label>Delivery<select name="delivery"><option>Post within the UK (postage added at cost)</option><option>Collect (free)</option></select></label>
+      <div class="two"><label>Name<input name="name" maxlength="200" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" maxlength="320" autocomplete="email" required></label></div>
+      <label>Anything else<textarea name="note" maxlength="2000"></textarea></label>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
+      <button class="btn btn-primary" type="submit" style="align-self:flex-start">Send my request</button>
+      <p class="form-msg" id="order-msg" aria-live="polite"></p>
+    </form>
+  </div></section>
+</main>
+<div id="site-footer"></div>
+<script>
+document.addEventListener("cef:ready", async () => {
+  const { sb, esc, safeUrl } = CEF, s = await CEF.loadSettings();
+  const pay = k => /^https:\/\//i.test(s[k] || "") ? s[k] : "";
+  const ICON = {
+    bag: "M14 24h36l4 32H10zM22 24v-4a10 10 0 0 1 20 0v4", bottle: "M26 6h12v8H26zM26 14c0 6-6 8-6 14v26a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V28c0-6-6-8-6-14",
+    mug: "M12 18h32v28a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8zM44 24h4a8 8 0 0 1 0 18h-4", blanket: "M10 14h44v32H10zM10 24h44M14 46v6M22 46v6M30 46v6M38 46v6M46 46v6",
+    scarf: "M20 10c8 6 16 6 24 0v10c-8 6-16 6-24 0zM26 24l-4 28h10l2-28M23 52v5M27 52v5M31 52v5"
+  };
+  const items = [
+    { k: "tee", name: "T-shirt", text: "Sage, with the golden Children Eat First script.", price: s.shop_tee_price, pay: pay("shop_tee_pay") },
+    { k: "tee_big", name: "T-shirt, bigger sizes", text: "The same t-shirt in bigger sizes.", price: s.shop_tee_big_price, pay: pay("shop_tee_big_pay") },
+    ...[["bag", "Bags"], ["bottle", "Bottles"], ["mug", "Mugs"], ["blanket", "Blankets"], ["scarf", "Scarves"]].map(([k, name]) =>
+      ({ k, name, text: "From the Children Eat First gift range.", price: s["shop_" + k + "_price"], pay: pay("shop_" + k + "_pay") }))
+  ];
+  const cover = i => {
+    const tee = i.k.startsWith("tee"), img = safeUrl(s["shop_" + (tee ? "tee" : i.k) + "_image"]);
+    if (img) return `<div class="cover" role="img" aria-label="${esc(i.name)}" style="background-image:url('${esc(img)}')"></div>`;
+    if (tee) return `<div class="cover tee" role="img" aria-label="Sage t-shirt with golden Children Eat First script"></div>`;
+    return `<div class="cover"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[i.k]}"/></svg></div>`;
+  };
+  document.getElementById("products").innerHTML = items.map(i => `<div class="card product">${cover(i)}<div class="body"><h3>${esc(i.name)}</h3>
+    <span class="p">${esc(i.price || "Price on request")}</span><p>${esc(i.text)}</p><div class="row">
+    ${i.pay ? `<a class="btn btn-primary btn-sm" href="${esc(i.pay)}" target="_blank" rel="noopener">Buy now</a>` : ""}
+    <a class="btn ${i.pay ? "btn-soft" : "btn-primary"} btn-sm" href="#order" data-item="${esc(i.name)}">${i.price ? "Order" : "Ask for a price"}</a></div></div></div>`).join("");
+  const form = document.getElementById("order-form"), sel = form.item, msg = document.getElementById("order-msg");
+  sel.innerHTML = items.map(i => `<option>${esc(i.name)}</option>`).join("") + "<option>Something else</option>";
+  const size = () => { document.getElementById("size-l").hidden = !sel.value.startsWith("T-shirt"); };
+  sel.onchange = size; size();
+  document.getElementById("products").onclick = e => { const a = e.target.closest("[data-item]"); if (a) { sel.value = a.dataset.item; size(); } };
+  form.onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(form), btn = form.querySelector("button");
+    const done = "Thank you. Your request has reached Liliana.";
+    if (f.get("website")) { msg.textContent = done; form.reset(); size(); return; }
+    const body = ["SHOP REQUEST", "Item: " + f.get("item"), sel.value.startsWith("T-shirt") ? "Size: " + (f.get("size") || "not given") : "", "How many: " + f.get("qty"),
+      "Delivery: " + f.get("delivery"), f.get("note") ? "Note: " + f.get("note") : ""].filter(Boolean).join("\n");
+    btn.disabled = true;
+    const { error } = await sb.from("messages").insert({ name: f.get("name"), email: f.get("email"), body });
+    btn.disabled = false;
+    msg.textContent = error ? "Sorry, that did not send. Please try again." : done;
+    if (!error) { form.reset(); size(); }
+  };
+});
+</script>
+</body>
+</html>

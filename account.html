@@ -31,7 +31,7 @@ document.addEventListener("cef:ready", () => {
       return;
     }
     if (!user) {
-      view.innerHTML = `<section class="page-hero"><div class="wrap"><p class="eyebrow">Friends of Children Eat First</p><h2>Your account</h2>
+      view.innerHTML = `<section class="page-hero"><div class="wrap"><p class="eyebrow">Friends of Children Eat First</p><h1>Your account</h1>
         <p class="lead2">Sign in to comment, start conversations in the community and keep your own wish list.</p>
         <div class="cta"><button class="btn btn-primary" type="button" data-m="signup">Create a free account</button><button class="btn btn-soft" type="button" data-m="signin">Sign in</button></div></div></section>`;
       view.querySelectorAll("[data-m]").forEach(b => b.onclick = () => CEF.openAuth(b.dataset.m, render));

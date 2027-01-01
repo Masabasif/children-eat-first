@@ -6,6 +6,8 @@
 <title>Community | Children Eat First</title>
 <meta name="description" content="Meet the Friends of Children Eat First. Ask, share and talk together.">
 <meta name="theme-color" content="#F8EFEA"><meta name="color-scheme" content="light only">
+<meta property="og:title" content="Community | Children Eat First"><meta property="og:image" content="https://www.childreneatfirst.co.uk/unnamed%203.jpg">
+<link rel="canonical" href="https://www.childreneatfirst.co.uk/community">
 <link rel="icon" href="unnamed%203.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
@@ -28,7 +30,7 @@ document.addEventListener("cef:ready", () => {
     const { data } = await sb.from("threads").select("id,title,body,pinned,locked,created_at,last_activity_at,profiles(full_name,role),thread_replies(count)")
       .order("pinned", { ascending: false }).order("last_activity_at", { ascending: false });
     const user = CEF.current().user;
-    view.innerHTML = `<section class="page-hero"><div class="wrap"><p class="eyebrow">Friends of Children Eat First</p><h2>Community</h2>
+    view.innerHTML = `<section class="page-hero"><div class="wrap"><p class="eyebrow">Friends of Children Eat First</p><h1>Community</h1>
       <p class="lead2">A gentle place to ask, share ideas and meet the people helping children eat first.</p></div></section>
       <section style="padding-top:3rem"><div class="wrap" style="max-width:900px">
       <div class="toolbar"><input type="search" id="q" placeholder="Search conversations" aria-label="Search conversations">

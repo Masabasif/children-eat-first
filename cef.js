@@ -7,7 +7,10 @@
   /* ---------- editable content: every key the admin can change ---------- */
   const SETTINGS = [
     { group: "Links & fundraising", items: [
-      ["donate_url", "Donate link (GoFundMe)", "url", "https://www.gofundme.com/f/children-eat-first"],
+      ["donate_url", "Donate link, any amount (Stripe)", "url", "https://donate.stripe.com/4gM3cugH6edxfFl3KH0co02"],
+      ["donate_url_1", "Gift 1 donate link (Stripe)", "url", "https://donate.stripe.com/00weVc4Yo4CX2Szchd0co03"],
+      ["donate_url_2", "Gift 2 donate link (Stripe)", "url", "https://donate.stripe.com/14A3cu8aA9Xh1Ovchd0co04"],
+      ["donate_url_3", "Gift 3 donate link (Stripe)", "url", "https://donate.stripe.com/8x2bJ0eyY8Td0Krdlh0co05"],
       ["shop_url", "Outside shop link (leave empty to use the shop page on this website)", "url", ""],
       ["raised_amount", "Amount raised (£, numbers only)", "text", "430"],
       ["goal_amount", "Goal (£, numbers only)", "text", "1600"],
@@ -172,7 +175,7 @@
     document.querySelectorAll("[data-pct]").forEach(el => el.textContent = pct + "%");
     // links
     const donate = safeUrl(s.donate_url);
-    document.querySelectorAll(".js-donate").forEach(a => { if (donate) { a.href = donate; a.target = "_blank"; a.rel = "noopener"; } });
+    document.querySelectorAll(".js-donate").forEach(a => { const url = safeUrl(s["donate_url_" + a.dataset.gift]) || donate; if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } });
     const shop = safeUrl(s.shop_url);
     document.querySelectorAll(".js-shop").forEach(a => { if (shop) { a.href = shop; a.target = "_blank"; a.rel = "noopener"; } });
     document.querySelectorAll(".soon").forEach(a => { if (shop) { a.classList.remove("soon"); a.removeAttribute("aria-disabled"); a.textContent = "Visit the shop"; } });
@@ -345,7 +348,7 @@
         <nav><a href="index.html#story">My story</a><a href="shop.html">Shop</a><a href="friends.html">Friends</a><a href="index.html#contact">Contact</a><a href="journal.html">Journal</a><a href="community.html">Community</a><a href="wishlist.html">Wish list</a><a href="index.html#receipts">Receipts</a><a class="js-donate" href="index.html#donate">Donate</a><a href="account.html">My account</a><a href="privacy.html">Privacy</a></nav>
         <nav id="socials" class="socials"></nav>
         <small>&copy; ${new Date().getFullYear()} Children Eat First &middot; childreneatfirst.co.uk</small>
-        <small class="credits">Photos on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> &middot; Film on <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> by Nicky Pe &middot; Donations via GoFundMe</small>
+        <small class="credits">Photos on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> &middot; Film on <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> by Nicky Pe &middot; Payments and donations by Stripe</small>
       </div></footer>`;
     }
   }

@@ -229,14 +229,29 @@ const VIEWS = {
     head("Website content", "Edit every word, image, link and amount on the website. Changes go live as soon as you save.",
       `<a class="btn btn-soft btn-sm" href="index.html" target="_blank">Open website &#8599;</a>`);
     const s = await CEF.loadSettings();
-    pane(`<form id="cf">${CEF.SETTINGS.map((g, i) => `<details class="acc" ${i === 0 ? "open" : ""}><summary>${esc(g.group)}</summary><div class="in"><div class="fgrid">
+    pane(`<div class="f" style="margin-bottom:1rem"><label for="find">Find something to edit</label><input type="search" id="find" placeholder="For example: mug, donate, privacy"></div><form id="cf">${CEF.SETTINGS.map((g, i) => `<details class="acc" ${i === 0 ? "open" : ""}><summary>${esc(g.group)}</summary><div class="in"><div class="fgrid">
       ${g.items.map(([k, label, type]) => type === "image" ? `<div class="full">${imgField(k, s[k], label)}</div>`
         : f(k, label, s[k], type === "textarea" ? "textarea" : "text", type === "textarea" ? "full" : "")).join("")}
       </div></div></details>`).join("")}
       <div class="savebar"><button type="button" class="btn btn-soft btn-sm" id="rs">Restore defaults…</button><button class="btn btn-primary">Save all changes</button></div></form>`);
     const form = document.getElementById("cf"); wireUploads(form);
     form.addEventListener("input", () => window.__dirty = true);
-    form.onsubmit = async e => { e.preventDefault(); await saveSettings(Object.fromEntries(new FormData(form))); window.__dirty = false; };
+    const same = (a, b) => String(a ?? "").replace(/\r\n/g, "\n") === String(b ?? "").replace(/\r\n/g, "\n");
+    let was = { ...s };
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const ch = Object.fromEntries([...new FormData(form)].filter(([k, v]) => !same(v, was[k])).map(([k, v]) => [k, v.replace(/\r\n/g, "\n")]));
+      if (!Object.keys(ch).length) { toast("Nothing has changed yet"); return; }
+      if (await saveSettings(ch)) { was = { ...was, ...ch }; window.__dirty = false; }
+    };
+    document.getElementById("find").oninput = e => {
+      const q = e.target.value.toLowerCase().trim();
+      form.querySelectorAll(".acc").forEach((a, i) => {
+        let hit = 0; const g = a.querySelector("summary").textContent.toLowerCase().includes(q);
+        a.querySelectorAll(".f").forEach(x => { const t = x.querySelector("label").textContent + " " + (x.querySelector("input,textarea")?.value || ""); const ok = !q || g || t.toLowerCase().includes(q); x.style.display = ok ? "" : "none"; if (ok) hit++; });
+        a.style.display = hit ? "" : "none"; a.open = q ? hit > 0 : i === 0;
+      });
+    };
     document.getElementById("rs").onclick = async () => {
       if (!confirm("Reset ALL website text and images to the original version? Your edits will be lost.")) return;
       await sb.from("site_settings").delete().neq("key", ""); CEF.resetSettingsCache(); toast("Restored to the original"); VIEWS.content();
@@ -399,8 +414,8 @@ const VIEWS = {
 async function saveSettings(obj) {
   const rows = Object.entries(obj).map(([key, value]) => ({ key, value: String(value), updated_at: new Date().toISOString() }));
   const { error } = await sb.from("site_settings").upsert(rows);
-  if (error) { toast("Could not save: " + error.message, "err"); return; }
-  CEF.resetSettingsCache(); toast("Saved. The website is updated ♥");
+  if (error) { toast("Could not save: " + error.message, "err"); return false; }
+  CEF.resetSettingsCache(); toast("Saved. The website is updated ♥"); return true;
 }
 
 async function editPost(id) {

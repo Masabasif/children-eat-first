@@ -287,3 +287,6 @@
   @media (max-width:900px){.grid3{grid-template-columns:1fr}.c-item.reply{margin-left:1.2rem}.newsletter{flex-direction:column}
     .acct-drop{position:static;box-shadow:none;margin-top:.5rem}.links li#account-slot{display:flex;justify-content:center}}
   @media (max-width:560px){.ways{grid-template-columns:1fr}}
+  .pillar{overflow:hidden}.pillar .ph{height:190px;margin:-2.4rem -2rem 1.6rem;background:var(--blush-2) center/cover no-repeat}
+  .page-hero.photo{background-size:cover;background-position:center}
+  @media (max-width:560px){#contact-form > div{grid-template-columns:1fr !important}}

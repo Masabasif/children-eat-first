@@ -4,6 +4,8 @@
   const SUPABASE_KEY = "sb_publishable_gNCFXyR2oQwzvaekubhXAQ_spWfmrls";
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+  const GIFTS = [["bag", "Bags", "https://images.unsplash.com/photo-1574365569389-a10d488ca3fb?auto=format&fit=crop&w=800&q=60"], ["bottle", "Bottles", "https://images.unsplash.com/photo-1605714312496-01e90cb509cc?auto=format&fit=crop&w=800&q=60"], ["mug", "Mugs", "https://images.unsplash.com/photo-1687158179173-b9f3eac1fde9?auto=format&fit=crop&w=800&q=60"], ["blanket", "Blankets", "https://images.unsplash.com/photo-1491245257527-395e9c480145?auto=format&fit=crop&w=800&q=60"], ["scarf", "Scarves", "https://images.unsplash.com/photo-1457545195570-67f207084966?auto=format&fit=crop&w=800&q=60"]];
+
   /* ---------- editable content: every key the admin can change ---------- */
   const SETTINGS = [
     { group: "Links & fundraising", items: [
@@ -60,6 +62,9 @@
     { group: "The cause", items: [
       ["cause_heading", "Heading", "text", "More than a meal"],
       ["cause_intro", "Introduction", "textarea", "Children Eat First is not only about feeding children. It is about everything else they lack. I want to nourish them emotionally and help them grow strong in mind and heart, face to face."],
+      ["pillar1_image", "Pillar 1 photo", "image", "https://images.unsplash.com/photo-1585251174338-f0c60c67d723?auto=format&fit=crop&w=800&q=60"],
+      ["pillar2_image", "Pillar 2 photo", "image", "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=60"],
+      ["pillar3_image", "Pillar 3 photo", "image", "https://images.unsplash.com/photo-1614226114667-c8318d06f300?auto=format&fit=crop&w=800&q=60"],
       ["pillar1_title", "Pillar 1 title", "text", "Body"],
       ["pillar1_text", "Pillar 1 text", "textarea", "Good food first: milk, bread and nutritious meals, so no child is too hungry to grow."],
       ["pillar2_title", "Pillar 2 title", "text", "Heart"],
@@ -109,10 +114,107 @@
       ["shop_tee_pay", "T-shirt payment link (Stripe or PayPal)", "url", "https://buy.stripe.com/9B64gygH6c5p1Ov3KH0co00"],
       ["shop_tee_big_pay", "T-shirt bigger sizes payment link", "url", "https://buy.stripe.com/6oU3cu0I81qLal12GD0co01"],
       ["shop_tee_image", "T-shirt photo", "image", ""],
-      ...[["bag", "Bags"], ["bottle", "Bottles"], ["mug", "Mugs"], ["blanket", "Blankets"], ["scarf", "Scarves"]].flatMap(([k, n]) => [
+      ...GIFTS.flatMap(([k, n, img]) => [
         ["shop_" + k + "_price", n + ": price (empty = on request)", "text", ""],
         ["shop_" + k + "_pay", n + ": payment link", "url", ""],
-        ["shop_" + k + "_image", n + ": photo", "image", ""]])
+        ["shop_" + k + "_image", n + ": photo", "image", img]])
+    ]},
+    { group: "Shop: names, descriptions and extra products", items: [
+      ["shop_tee_name", "T-shirt name", "text", "T-shirt"],
+      ["shop_tee_text", "T-shirt description", "textarea", "Sage, with the golden Children Eat First script."],
+      ["shop_tee_big_name", "Bigger t-shirt name", "text", "T-shirt, bigger sizes"],
+      ["shop_tee_big_text", "Bigger t-shirt description", "textarea", "The same t-shirt in bigger sizes."],
+      ...GIFTS.flatMap(([k, n]) => [["shop_" + k + "_name", n + ": name (type - to hide this product)", "text", n], ["shop_" + k + "_text", n + ": description", "textarea", "From the Children Eat First gift range."]]),
+      ["shop_extra", "Extra products, one per line: Name | price | photo link | payment link | description", "textarea", ""],
+      ["shop_photo_note", "Note under the products", "textarea", "Gift photos are examples. The finished item may look different."]
+    ]},
+    { group: "Shop page words", items: [
+      ["shop_eyebrow", "Small heading", "text", "Wear the love", "[data-page=shop] .page-hero .eyebrow, #shop .eyebrow"],
+      ["shop_page_title", "Page heading", "text", "The shop", "[data-page=shop] .page-hero h1"],
+      ["shop_page_intro", "Introduction", "textarea", "T-shirts and gifts from Children Eat First.", "[data-page=shop] .lead2"],
+      ["shop_note1_title", "Note 1 title", "text", "UK postage", ".notes div:nth-child(1) h3"],
+      ["shop_note1_text", "Note 1 text", "textarea", "Added at cost. Liliana will email you the amount before posting.", ".notes div:nth-child(1) p"],
+      ["shop_note2_title", "Note 2 title", "text", "Collection", ".notes div:nth-child(2) h3"],
+      ["shop_note2_text", "Note 2 text", "textarea", "Free.", ".notes div:nth-child(2) p"],
+      ["shop_note3_title", "Note 3 title", "text", "Other items and gifts", ".notes div:nth-child(3) h3"],
+      ["shop_note3_text", "Note 3 text", "textarea", "Quoted on request.", ".notes div:nth-child(3) p"],
+      ["order_heading", "Order form heading", "text", "Order or ask", "#order h2"],
+      ["order_intro", "Order form introduction", "textarea", "T-shirts can be bought straight away with “Buy now” above. For anything else, tell Liliana what you would like and she will reply by email with the total and how to pay. Nothing is charged when you send this form.", "#order h2 + p"],
+      ["order_button", "Order form button", "text", "Send my request", "#order-form button"],
+      ["shop_home_button", "Home page shop button", "text", "Visit the shop", "#shop .js-shop"]
+    ]},
+    { group: "Page header photos", items: [
+      ["page_shop_image", "Shop", "image", "https://images.unsplash.com/photo-1491245257527-395e9c480145?auto=format&fit=crop&w=1400&q=60"],
+      ["page_friends_image", "Friends", "image", "https://images.unsplash.com/photo-1547573854-74d2a71d0826?auto=format&fit=crop&w=1400&q=60"],
+      ["page_journal_image", "Journal", "image", "https://images.unsplash.com/photo-1568051417544-7be7671f4c2a?auto=format&fit=crop&w=1400&q=60"],
+      ["page_community_image", "Community", "image", "https://images.unsplash.com/photo-1740065592719-052d3e5ec6fb?auto=format&fit=crop&w=1400&q=60"],
+      ["page_wishlist_image", "Wish list", "image", "https://images.unsplash.com/photo-1693762894461-8305cd26ba9f?auto=format&fit=crop&w=1400&q=60"],
+      ["journal_image", "Journal stories without their own photo", "image", "https://images.unsplash.com/photo-1578941838877-141265f3a898?auto=format&fit=crop&w=800&q=60"],
+      ["film_poster", "Film band: photo shown before the film plays", "image", "https://images.unsplash.com/photo-1777458480883-506383822bb2?auto=format&fit=crop&w=1400&q=60"]
+    ]},
+    { group: "Home: small headings and buttons", items: [
+      ["btn_donate", "Donate buttons", "text", "Donate", ".hero .js-donate, .links .js-donate, footer nav .js-donate, .way .js-donate, [data-page=friends] main .js-donate, .promise .btn"],
+      ["btn_shop", "Shop button at the top", "text", "Shop", ".hero .js-shop"],
+      ["impact4_title", "Fourth promise, big word", "text", "Every", ".impact .wrap > div:nth-child(4) b"],
+      ["impact4_text", "Fourth promise, small words", "text", "receipt posted", ".impact .wrap > div:nth-child(4) span"],
+      ["story_eyebrow", "My story", "text", "My story", "#story .eyebrow"],
+      ["simple1", "My story, tag 1", "text", "No brand", ".simple span:nth-child(1)"],
+      ["simple2", "My story, tag 2", "text", "No courses", ".simple span:nth-child(2)"],
+      ["simple3", "My story, tag 3", "text", "No noise", ".simple span:nth-child(3)"],
+      ["cause_eyebrow", "The cause", "text", "The cause", "#cause .eyebrow"],
+      ["donate_eyebrow", "Giving", "text", "How your gift helps", "#donate .eyebrow"],
+      ["donate_any_button", "Any amount button", "text", "Donate any amount", ".progress .js-donate"],
+      ["vision_eyebrow", "Vision", "text", "My vision", "#vision .eyebrow"],
+      ["journal_eyebrow", "Journal, small heading", "text", "From the orchard", "#journal .eyebrow, [data-page=journal] .page-hero .eyebrow"],
+      ["journal_heading", "Journal heading", "text", "Journal", "#journal h2, [data-page=journal] .page-hero h1"],
+      ["journal_button", "Journal button", "text", "Read the journal", "#journal > .wrap > .btn"],
+      ["friends_eyebrow", "Get involved, small heading", "text", "Alone I can’t, together we can", "#friends .eyebrow"],
+      ["friends_intro", "Get involved, sentence before the Friends link", "text", "Elevate Media is our first Friend. ", "#friends .intro"],
+      ["way1_title", "Way 1 title", "text", "Give", ".way:nth-child(1) h3"],
+      ["way1_text", "Way 1 text", "textarea", "Every gift goes to children, and every receipt is shared.", ".way:nth-child(1) p"],
+      ["way2_title", "Way 2 title", "text", "Join", ".way:nth-child(2) h3"],
+      ["way2_text", "Way 2 text", "textarea", "Create a free account to comment, start threads and keep a wish list.", ".way:nth-child(2) p"],
+      ["way2_button", "Way 2 button", "text", "Become a Friend", "#join-btn"],
+      ["way3_title", "Way 3 title", "text", "Share", ".way:nth-child(3) h3"],
+      ["way3_text", "Way 3 text", "textarea", "Tell one person about Children Eat First. That is how every orchard begins.", ".way:nth-child(3) p"],
+      ["way4_title", "Way 4 title", "text", "Talk with us", ".way:nth-child(4) h3"],
+      ["way4_text", "Way 4 text", "textarea", "Ask questions, share ideas and meet other Friends in the community.", ".way:nth-child(4) p"],
+      ["receipts_eyebrow", "Receipts, small heading", "text", "Open hands, open books", "#receipts .eyebrow"],
+      ["receipts_heading", "Receipts heading", "text", "Receipts", "#receipts h2"]
+    ]},
+    { group: "Newsletter and contact", items: [
+      ["news_eyebrow", "Small heading", "text", "Stay close", "#contact .eyebrow"],
+      ["news_heading", "Newsletter heading", "text", "Letters from the orchard", "#contact h2"],
+      ["news_intro", "Newsletter introduction", "textarea", "Receive news, receipts and stories by email. No noise.", "#contact .intro"],
+      ["news_button", "Newsletter button", "text", "Join", "#newsletter button"],
+      ["contact_heading", "Contact form heading", "text", "Write to Liliana", "#contact .compose h3, [data-page=friends] .cta .btn-primary"],
+      ["contact_button", "Contact form button", "text", "Send message", "#contact-form button"]
+    ]},
+    { group: "Friends, community, journal and wish list pages", items: [
+      ["friends_page_eyebrow", "Friends: small heading", "text", "With gratitude", "[data-page=friends] .page-hero .eyebrow"],
+      ["friends_page_title", "Friends: heading", "text", "Friends of Children Eat First", "[data-page=friends] h1"],
+      ["friends_page_intro", "Friends: introduction", "textarea", "The people and businesses who support the project.", "[data-page=friends] .lead2"],
+      ["friends_join_heading", "Friends: lower heading", "text", "Become a Friend", "[data-page=friends] .tint h2"],
+      ["friends_join_text", "Friends: lower text", "textarea", "“Alone I can’t change the world, but with collaboration I can.”", "[data-page=friends] .tint .intro"],
+      ["community_eyebrow", "Community: small heading", "text", "Friends of Children Eat First", "[data-page=community] .page-hero .eyebrow"],
+      ["community_title", "Community: heading", "text", "Community", "[data-page=community] .page-hero h1"],
+      ["community_intro", "Community: introduction", "textarea", "A gentle place to ask, share ideas and meet the people helping children eat first.", "[data-page=community] .page-hero .lead2"],
+      ["journal_intro", "Journal: introduction", "textarea", "Letters, stories and receipts from Children Eat First. Real care. Real dignity. Real change.", "[data-page=journal] .page-hero .lead2"],
+      ["journal_give_text", "Journal: line above the Donate button in each story", "text", "If this calls you, give what feels true.", "[data-page=journal] .promise p"],
+      ["wishlist_eyebrow", "Wish list: small heading", "text", "The children's wish list", "[data-page=wishlist] .page-hero .eyebrow"],
+      ["wishlist_title", "Wish list: heading", "text", "Carry a wish", "[data-page=wishlist] .page-hero h1"],
+      ["wishlist_intro", "Wish list: introduction", "textarea", "Every wish is something real a child needs. Save the ones that speak to you, share them with friends, and give when it feels true.", "[data-page=wishlist] .lead2"]
+    ]},
+    { group: "Menu and footer", items: [
+      ["site_name", "Name next to the logo", "text", "Children Eat First", ".brand span, footer .script"],
+      ["nav_story", "Menu: My story", "text", "My story", '.links a[href$="#story"], footer nav a[href$="#story"]'],
+      ["nav_cause", "Menu: The cause", "text", "The cause", '.links a[href$="#cause"]'],
+      ["nav_shop", "Menu: Shop", "text", "Shop", '.links a[href="shop.html"], footer nav a[href="shop.html"]'],
+      ["nav_friends", "Menu: Friends", "text", "Friends", '.links a[href="friends.html"], footer nav a[href="friends.html"]'],
+      ["nav_contact", "Menu: Contact", "text", "Contact", '.links a[href$="#contact"], footer nav a[href$="#contact"]']
+    ]},
+    { group: "Privacy notice", items: [
+      ["privacy_text", "Your own privacy notice. Leave empty to keep the current one. Start a line with ## for a heading or - for a list", "textarea", ""]
     ]},
     { group: "Search engines", items: [
       ["seo_title", "Page title", "text", "Children Eat First | Feeding children with love"],
@@ -159,7 +261,22 @@
     } catch (e) { /* offline: defaults */ }
     settingsCache = out; return out;
   }
+  /* words tied to a place on the page: [key, label, type, default, selector] */
+  const BOUND = SETTINGS.flatMap(g => g.items).filter(i => i[4]);
+  function setWords(el, v) {
+    const t = el.children.length ? [...el.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()) : null;
+    if (t) { if (t.textContent.trim() !== v.trim()) t.textContent = v.trim() + " "; } else if (!el.children.length && el.textContent !== v) el.textContent = v;
+  }
+  function applyWords(s) {
+    BOUND.forEach(([k, , , , sel]) => { if (s[k]) document.querySelectorAll(sel).forEach(el => setWords(el, s[k])); });
+    const hero = document.querySelector(".page-hero"), img = safeUrl(s["page_" + document.body.dataset.page + "_image"]);
+    if (hero && img) { hero.classList.add("photo"); hero.style.backgroundImage = `linear-gradient(180deg,rgba(248,239,234,.8),rgba(248,239,234,.94)),url("${img.replace(/"/g, "%22")}")`; }
+  }
   function applySettings(s) {
+    applyWords(s);
+    const tee = safeUrl(s.shop_tee_image), sc = document.querySelector(".shop-card");
+    if (tee && sc) { sc.style.background = `url("${tee.replace(/"/g, "%22")}") center/cover no-repeat`; }
+    const fv = document.querySelector("[data-cms-video]"); if (fv && safeUrl(s.film_poster)) fv.poster = s.film_poster;
     document.querySelectorAll("[data-cms]").forEach(el => { const v = s[el.dataset.cms]; if (v !== undefined && v !== "") el.textContent = v; });
     document.querySelectorAll("[data-cms-br]").forEach(el => { const v = s[el.dataset.cmsBr]; if (v) el.innerHTML = nl2br(v); });
     document.querySelectorAll("[data-cms-src]").forEach(el => { const v = safeUrl(s[el.dataset.cmsSrc]); if (v) el.src = v; });
@@ -362,12 +479,14 @@
     renderChrome();
     const s = await loadSettings();
     applySettings(s);
+    const view = document.getElementById("view");
+    if (view) new MutationObserver(() => applyWords(settingsCache || s)).observe(view, { childList: true });
     reveal();
     await refreshUser();
     document.dispatchEvent(new CustomEvent("cef:ready", { detail: { settings: s } }));
   }
 
-  window.CEF = { sb, SETTINGS, DEFAULTS, esc, nl2br, md, fmtDate, ago, qs, toast, openAuth, requireUser, isAdmin, current: () => current,
+  window.CEF = { sb, GIFTS, SETTINGS, DEFAULTS, esc, nl2br, md, fmtDate, ago, qs, toast, openAuth, requireUser, isAdmin, current: () => current,
     refreshUser, loadSettings, applySettings, reveal, initials, safeUrl, resetSettingsCache: () => { settingsCache = null; } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

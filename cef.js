@@ -63,7 +63,7 @@
       ["cause_heading", "Heading", "text", "More than a meal"],
       ["cause_intro", "Introduction", "textarea", "Children Eat First is not only about feeding children. It is about everything else they lack. I want to nourish them emotionally and help them grow strong in mind and heart, face to face."],
       ["pillar1_image", "Pillar 1 photo", "image", "https://images.unsplash.com/photo-1585251174338-f0c60c67d723?auto=format&fit=crop&w=800&q=60"],
-      ["pillar2_image", "Pillar 2 photo", "image", "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=60"],
+      ["pillar2_image", "Pillar 2 photo", "image", "https://images.unsplash.com/photo-1476994230281-1448088947db?auto=format&fit=crop&w=800&q=60"],
       ["pillar3_image", "Pillar 3 photo", "image", "https://images.unsplash.com/photo-1614226114667-c8318d06f300?auto=format&fit=crop&w=800&q=60"],
       ["pillar1_title", "Pillar 1 title", "text", "Body"],
       ["pillar1_text", "Pillar 1 text", "textarea", "Good food first: milk, bread and nutritious meals, so no child is too hungry to grow."],

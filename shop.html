@@ -22,6 +22,7 @@
     <p class="lead2">T-shirts and gifts from Children Eat First.</p></div></section>
   <section style="padding:3rem 0 5rem"><div class="wrap">
     <div class="grid3" id="products"></div>
+    <p class="meta center" data-cms="shop_photo_note" style="margin-top:1.4rem">Gift photos are examples. The finished item may look different.</p>
     <div class="notes">
       <div><h3>UK postage</h3><p>Added at cost. Liliana will email you the amount before posting.</p></div>
       <div><h3>Collection</h3><p>Free.</p></div>
@@ -51,37 +52,27 @@
 document.addEventListener("cef:ready", async () => {
   const { sb, esc, safeUrl } = CEF, s = await CEF.loadSettings();
   const pay = k => /^https:\/\//i.test(s[k] || "") ? s[k] : "";
-  const ICON = {
-    bag: "M14 24h36l4 32H10zM22 24v-4a10 10 0 0 1 20 0v4", bottle: "M26 6h12v8H26zM26 14c0 6-6 8-6 14v26a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V28c0-6-6-8-6-14",
-    mug: "M12 18h32v28a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8zM44 24h4a8 8 0 0 1 0 18h-4", blanket: "M10 14h44v32H10zM10 24h44M14 46v6M22 46v6M30 46v6M38 46v6M46 46v6",
-    scarf: "M20 10c8 6 16 6 24 0v10c-8 6-16 6-24 0zM26 24l-4 28h10l2-28M23 52v5M27 52v5M31 52v5"
-  };
-  const items = [
-    { k: "tee", name: "T-shirt", text: "Sage, with the golden Children Eat First script.", price: s.shop_tee_price, pay: pay("shop_tee_pay") },
-    { k: "tee_big", name: "T-shirt, bigger sizes", text: "The same t-shirt in bigger sizes.", price: s.shop_tee_big_price, pay: pay("shop_tee_big_pay") },
-    ...[["bag", "Bags"], ["bottle", "Bottles"], ["mug", "Mugs"], ["blanket", "Blankets"], ["scarf", "Scarves"]].map(([k, name]) =>
-      ({ k, name, text: "From the Children Eat First gift range.", price: s["shop_" + k + "_price"], pay: pay("shop_" + k + "_pay") }))
-  ];
-  const cover = i => {
-    const tee = i.k.startsWith("tee"), img = safeUrl(s["shop_" + (tee ? "tee" : i.k) + "_image"]);
-    if (img) return `<div class="cover" role="img" aria-label="${esc(i.name)}" style="background-image:url('${esc(img)}')"></div>`;
-    if (tee) return `<div class="cover tee" role="img" aria-label="Sage t-shirt with golden Children Eat First script"></div>`;
-    return `<div class="cover"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[i.k]}"/></svg></div>`;
-  };
+  const items = [["tee"], ["tee_big"], ...CEF.GIFTS].map(([k]) => ({ k, name: s["shop_" + k + "_name"], text: s["shop_" + k + "_text"], price: s["shop_" + k + "_price"],
+    pay: pay("shop_" + k + "_pay"), img: safeUrl(s["shop_" + (k === "tee_big" ? "tee" : k) + "_image"]) })).filter(i => i.name && i.name.trim() !== "-");
+  (s.shop_extra || "").split("\n").map(l => l.split("|").map(x => x.trim())).filter(l => l[0]).forEach(([name, price, img, link, text]) =>
+    items.push({ k: "extra", name, price, img: safeUrl(img), pay: /^https:\/\//i.test(link || "") ? link : "", text: text || "" }));
+  const cover = i => i.img ? `<div class="cover" role="img" aria-label="${esc(i.name)}" style="background-image:url('${esc(i.img)}')"></div>`
+    : `<div class="cover${i.k.startsWith("tee") ? " tee" : ""}" role="img" aria-label="${esc(i.name)}"></div>`;
   document.getElementById("products").innerHTML = items.map(i => `<div class="card product">${cover(i)}<div class="body"><h3>${esc(i.name)}</h3>
     <span class="p">${esc(i.price || "Price on request")}</span><p>${esc(i.text)}</p><div class="row">
     ${i.pay ? `<a class="btn btn-primary btn-sm" href="${esc(i.pay)}" target="_blank" rel="noopener">Buy now</a>` : ""}
     <a class="btn ${i.pay ? "btn-soft" : "btn-primary"} btn-sm" href="#order" data-item="${esc(i.name)}">${i.pay ? "Ask a question" : i.price ? "Order" : "Ask for a price"}</a></div></div></div>`).join("");
   const form = document.getElementById("order-form"), sel = form.item, msg = document.getElementById("order-msg");
   sel.innerHTML = items.map(i => `<option>${esc(i.name)}</option>`).join("") + "<option>Something else</option>";
-  const size = () => { document.getElementById("size-l").hidden = !sel.value.startsWith("T-shirt"); };
+  const isTee = () => (items[sel.selectedIndex]?.k || "").startsWith("tee");
+  const size = () => { document.getElementById("size-l").hidden = !isTee(); };
   sel.onchange = size; size();
   document.getElementById("products").onclick = e => { const a = e.target.closest("[data-item]"); if (a) { sel.value = a.dataset.item; size(); } };
   form.onsubmit = async e => {
     e.preventDefault(); const f = new FormData(form), btn = form.querySelector("button");
     const done = "Thank you. Your request has reached Liliana.";
     if (f.get("website")) { msg.textContent = done; form.reset(); size(); return; }
-    const body = ["SHOP REQUEST", "Item: " + f.get("item"), sel.value.startsWith("T-shirt") ? "Size: " + (f.get("size") || "not given") : "", "How many: " + f.get("qty"),
+    const body = ["SHOP REQUEST", "Item: " + f.get("item"), isTee() ? "Size: " + (f.get("size") || "not given") : "", "How many: " + f.get("qty"),
       "Delivery: " + f.get("delivery"), f.get("note") ? "Note: " + f.get("note") : ""].filter(Boolean).join("\n");
     btn.disabled = true;
     const { error } = await sb.from("messages").insert({ name: f.get("name"), email: f.get("email"), body });

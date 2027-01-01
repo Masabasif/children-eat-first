@@ -89,15 +89,15 @@
       <p class="intro reveal" data-cms="cause_intro">Children Eat First is not only about feeding children. It is about everything else they lack. I want to nourish them emotionally and help them grow strong in mind and heart, face to face.</p>
       <div class="pillars">
         <div class="pillar reveal">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30h36l-3 18a6 6 0 0 1-6 5H23a6 6 0 0 1-6-5z"/><path d="M24 22c0-4 4-4 4-8M32 22c0-4 4-4 4-8M40 22c0-4 4-4 4-8"/></svg>
+          <div class="ph" data-cms-bg="pillar1_image"></div>
           <h3 data-cms="pillar1_title">Body</h3><p data-cms="pillar1_text">Good food first: milk, bread and nutritious meals, so no child is too hungry to grow.</p>
         </div>
         <div class="pillar reveal">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 52S10 39 10 24a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 15-22 28-22 28z"/></svg>
+          <div class="ph" data-cms-bg="pillar2_image"></div>
           <h3 data-cms="pillar2_title">Heart</h3><p data-cms="pillar2_text">Emotional nourishment and gentle care, including therapy for children who need time and kindness to heal.</p>
         </div>
         <div class="pillar reveal">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 56V30"/><path d="M32 34c-9 0-15-6-15-15 9 0 15 6 15 15zM32 30c0-9 6-15 15-15 0 9-6 15-15 15z"/><path d="M20 56h24"/></svg>
+          <div class="ph" data-cms-bg="pillar3_image"></div>
           <h3 data-cms="pillar3_title">Mind</h3><p data-cms="pillar3_text">Helping children grow strong in mind and heart, face to face, with real people who show up.</p>
         </div>
       </div>
@@ -263,7 +263,7 @@ document.addEventListener("cef:ready", async () => {
   const { data: posts } = await sb.from("posts").select("slug,title,excerpt,cover_url,category,published_at").eq("status", "published").order("published_at", { ascending: false }).limit(3);
   const hp = document.getElementById("home-posts");
   hp.innerHTML = (posts || []).map(p => {
-    const img = safeUrl(p.cover_url) || s.hero_image;
+    const img = safeUrl(p.cover_url) || safeUrl(s.journal_image);
     return `<a class="card reveal" href="journal.html?p=${encodeURIComponent(p.slug)}"><div class="cover" style="background-image:url('${esc(img)}')"></div>
       <div class="body"><span class="pill">${esc(p.category || "Journal")}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt || "")}</p><span class="meta">${fmtDate(p.published_at)}</span></div></a>`;
   }).join("") || `<div class="empty" style="grid-column:1/-1">The first stories are being written.</div>`;

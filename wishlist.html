@@ -45,11 +45,12 @@ document.addEventListener("cef:ready", async () => {
     const list = tab === "mine" ? wishes.filter(w => saved.has(w.id)) : wishes;
     const donate = safeUrl(s.donate_url) || "index.html#donate";
     document.getElementById("grid").innerHTML = list.map(w => {
+      const tier = [1, 2, 3].find(n => parseFloat((s["tier" + n + "_amount"] || "").replace(/[^\d.]/g, "")) === +w.price), img = safeUrl(w.image_url) || safeUrl(s["tier" + tier + "_image"]), give = safeUrl(s["donate_url_" + tier]) || donate;
       const pct = w.goal_qty ? Math.min(100, Math.round((w.funded_qty || 0) / w.goal_qty * 100)) : 0, on = saved.has(w.id);
-      return `<div class="card wish reveal">${safeUrl(w.image_url) ? `<div class="cover" style="background-image:url('${esc(w.image_url)}')"></div>` : ""}
+      return `<div class="card wish reveal">${img ? `<div class="cover" style="background-image:url('${esc(img)}')"></div>` : ""}
       <div class="body"><span class="price">${w.price ? "£" + Number(w.price).toLocaleString("en-GB") : ""}</span><h3>${esc(w.title)}</h3><p>${esc(w.description || "")}</p>
       ${w.funded_qty ? `<div class="bar"><i style="width:${Math.max(pct, 3)}%"></i></div><span class="meta">${w.funded_qty} of ${w.goal_qty} given</span>` : ""}
-      <div class="row"><a class="btn btn-primary btn-sm" href="${esc(donate)}" target="_blank" rel="noopener">Give</a>
+      <div class="row"><a class="btn btn-primary btn-sm" href="${esc(give)}" target="_blank" rel="noopener">Give</a>
       <button type="button" class="heart-btn ${on ? "on" : ""}" data-w="${w.id}">${on ? "&#9829; Saved" : "&#9825; Save"}</button>
       <button type="button" class="heart-btn" data-share="${esc(w.title)}">Share</button></div></div></div>`;
     }).join("") || `<div class="empty" style="grid-column:1/-1">${tab === "mine" ? (CEF.current().user ? "Your wish list is empty. Tap Save on any wish to keep it here." : "Sign in to see your wish list.") : "The wish list is being prepared."}</div>`;

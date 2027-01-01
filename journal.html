@@ -43,7 +43,7 @@ document.addEventListener("cef:ready", () => {
     const draw = () => {
       const list = (posts || []).filter(p => (cat === "All" || (p.category || "Journal") === cat) && (!q || (p.title + " " + (p.excerpt || "")).toLowerCase().includes(q)));
       document.getElementById("grid").innerHTML = list.map(p => `<a class="card reveal" href="journal.html?p=${encodeURIComponent(p.slug)}">
-        <div class="cover" style="background-image:url('${esc(safeUrl(p.cover_url) || s.hero_image)}')"></div>
+        <div class="cover" style="background-image:url('${esc(safeUrl(p.cover_url) || safeUrl(s.journal_image))}')"></div>
         <div class="body"><span class="pill">${esc(p.category || "Journal")}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt || "")}</p>
         <span class="meta">${fmtDate(p.published_at)} &middot; ${p.views || 0} reads</span></div></a>`).join("") || `<div class="empty" style="grid-column:1/-1">No stories found.</div>`;
       CEF.reveal();
@@ -64,7 +64,7 @@ document.addEventListener("cef:ready", () => {
       <p style="margin-top:1.4rem"><span class="pill">${esc(p.category || "Journal")}</span>${p.status === "draft" ? ' <span class="pill gold">Draft preview</span>' : ""}</p>
       <h1 class="serif" style="font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.15;font-weight:500;margin:.8rem 0">${esc(p.title)}</h1>
       <p class="meta">${fmtDate(p.published_at || new Date())}</p>
-      ${safeUrl(p.cover_url) ? `<div class="cover" style="background-image:url('${esc(p.cover_url)}')"></div>` : '<div style="height:2rem"></div>'}
+      <div class="cover" style="background-image:url('${esc(safeUrl(p.cover_url) || safeUrl(s.journal_image))}')"></div>
       <div class="prose">${md(p.body || "")}</div>
       <div class="promise" style="margin-top:2.5rem"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M32 52S10 39 10 24a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 15-22 28-22 28z"/></svg>
         <div><p>If this calls you, give what feels true.</p><a class="btn btn-primary btn-sm" href="${esc(safeUrl(s.donate_url) || "index.html#donate")}" target="_blank" rel="noopener" style="margin-top:.8rem">Donate</a></div></div>

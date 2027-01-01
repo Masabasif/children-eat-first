@@ -41,5 +41,11 @@
   </div></section>
 </main>
 <div id="site-footer"></div>
+<script>
+document.addEventListener("cef:ready", async () => {
+  const s = await CEF.loadSettings(), t = (s.privacy_text || "").trim();
+  if (t) document.querySelector(".prose").innerHTML = t.split(/\r?\n/).filter(l => l.trim()).map(l => l.startsWith("## ") ? `<h2>${CEF.esc(l.slice(3))}</h2>` : l.startsWith("- ") ? `<ul><li>${CEF.esc(l.slice(2))}</li></ul>` : `<p>${CEF.esc(l)}</p>`).join("");
+});
+</script>
 </body>
 </html>

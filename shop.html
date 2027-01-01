@@ -23,14 +23,14 @@
   <section style="padding:3rem 0 5rem"><div class="wrap">
     <div class="grid3" id="products"></div>
     <div class="notes">
-      <div><h3>UK postage</h3><p>Added at cost.</p></div>
+      <div><h3>UK postage</h3><p>Added at cost. Liliana will email you the amount before posting.</p></div>
       <div><h3>Collection</h3><p>Free.</p></div>
       <div><h3>Other items and gifts</h3><p>Quoted on request.</p></div>
     </div>
   </div></section>
   <section class="tint" id="order"><div class="wrap" style="max-width:680px">
     <h2 class="center">Order or ask</h2>
-    <p class="center" style="margin:1rem 0 2rem">Tell Liliana what you would like. She will reply by email with the total and how to pay. Nothing is charged now.</p>
+    <p class="center" style="margin:1rem 0 2rem">T-shirts can be bought straight away with “Buy now” above. For anything else, tell Liliana what you would like and she will reply by email with the total and how to pay. Nothing is charged when you send this form.</p>
     <form class="stack compose" id="order-form">
       <label>Item<select name="item" required></select></label>
       <div class="two"><label id="size-l">Your size<input name="size" maxlength="40" placeholder="For example, Medium"></label>
@@ -41,6 +41,7 @@
       <label>Anything else<textarea name="note" maxlength="2000"></textarea></label>
       <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
       <button class="btn btn-primary" type="submit" style="align-self:flex-start">Send my request</button>
+      <p class="meta">How we look after your details: <a href="privacy.html">privacy notice</a>.</p>
       <p class="form-msg" id="order-msg" aria-live="polite"></p>
     </form>
   </div></section>
@@ -70,7 +71,7 @@ document.addEventListener("cef:ready", async () => {
   document.getElementById("products").innerHTML = items.map(i => `<div class="card product">${cover(i)}<div class="body"><h3>${esc(i.name)}</h3>
     <span class="p">${esc(i.price || "Price on request")}</span><p>${esc(i.text)}</p><div class="row">
     ${i.pay ? `<a class="btn btn-primary btn-sm" href="${esc(i.pay)}" target="_blank" rel="noopener">Buy now</a>` : ""}
-    <a class="btn ${i.pay ? "btn-soft" : "btn-primary"} btn-sm" href="#order" data-item="${esc(i.name)}">${i.price ? "Order" : "Ask for a price"}</a></div></div></div>`).join("");
+    <a class="btn ${i.pay ? "btn-soft" : "btn-primary"} btn-sm" href="#order" data-item="${esc(i.name)}">${i.pay ? "Ask a question" : i.price ? "Order" : "Ask for a price"}</a></div></div></div>`).join("");
   const form = document.getElementById("order-form"), sel = form.item, msg = document.getElementById("order-msg");
   sel.innerHTML = items.map(i => `<option>${esc(i.name)}</option>`).join("") + "<option>Something else</option>";
   const size = () => { document.getElementById("size-l").hidden = !sel.value.startsWith("T-shirt"); };

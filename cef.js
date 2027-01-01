@@ -37,16 +37,16 @@
       ["tier2_image", "Gift 2 photo", "image", "https://images.unsplash.com/photo-1605034997426-399051e3f7ae?auto=format&fit=crop&w=800&q=70"],
       ["tier3_amount", "Gift 3 amount", "text", "£80"],
       ["tier3_short", "Gift 3 short label", "text", "a therapy session"],
-      ["tier3_text", "Gift 3 description", "text", "buys a therapy session for a child who suffered trauma through hunger"],
+      ["tier3_text", "Gift 3 description", "text", "buys a therapy session for a child who needs gentle care and healing"],
       ["tier3_image", "Gift 3 photo", "image", "https://images.unsplash.com/photo-1777458480883-506383822bb2?auto=format&fit=crop&w=800&q=70"],
       ["donate_heading", "Giving section heading", "text", "Every pound, a plate of love"],
-      ["promise_text", "Receipt promise", "textarea", "“I will post every receipt. Real names (with permission). Real faces. Real change.”"]
+      ["promise_text", "Receipt promise", "textarea", "“I will post every receipt. Real care. Real dignity. Real change.”"]
     ]},
     { group: "My story", items: [
       ["story_heading", "Heading", "text", "Who I am, and why I began"],
       ["story_photo", "Founder photo", "image", "unnamed%202.jpg"],
       ["story_intro", "Opening line", "text", "Hi, my name is Liliana."],
-      ["story_lead", "Lead quote", "textarea", "“I live quietly in the poorest town in Cornwall, tending an inner orchard where children eat first.”"],
+      ["story_lead", "Lead quote", "textarea", "“I am building Children Eat First from the heart — a place where children are nourished in body and spirit, and every family is met with warmth, dignity and love.”"],
       ["story_p1", "Paragraph", "textarea", "“For years I stayed silent. But in 2026 the veil lifted fully for me.”"],
       ["story_quote", "Highlighted quote", "textarea", "“We are here to feed the innocents, not the illusions.”"],
       ["story_p2", "Paragraph", "textarea", "“I know poverty. I was raised in poverty but never spoke about it. Alone I can’t change the world, but with collaboration I can.”"],
@@ -60,7 +60,7 @@
       ["pillar1_title", "Pillar 1 title", "text", "Body"],
       ["pillar1_text", "Pillar 1 text", "textarea", "Good food first: milk, bread and nutritious meals, so no child is too hungry to grow."],
       ["pillar2_title", "Pillar 2 title", "text", "Heart"],
-      ["pillar2_text", "Pillar 2 text", "textarea", "Emotional nourishment and gentle care, including therapy for children who suffered trauma through hunger."],
+      ["pillar2_text", "Pillar 2 text", "textarea", "Emotional nourishment and gentle care, including therapy for children who need time and kindness to heal."],
       ["pillar3_title", "Pillar 3 title", "text", "Mind"],
       ["pillar3_text", "Pillar 3 text", "textarea", "Helping children grow strong in mind and heart, face to face, with real people who show up."]
     ]},
@@ -83,16 +83,16 @@
     { group: "Get involved & FAQ", items: [
       ["friends_heading", "Heading", "text", "Become a Friend of Children Eat First"],
       ["faq1_q", "Question 1", "text", "Where does my money go?"],
-      ["faq1_a", "Answer 1", "textarea", "£5 buys the essentials, milk and bread. £20 buys the essentials for a nutritious meal. £80 buys a therapy session for a child who suffered trauma through hunger."],
+      ["faq1_a", "Answer 1", "textarea", "£5 buys the essentials, milk and bread. £20 buys the essentials for a nutritious meal. £80 buys a therapy session for a child who needs gentle care and healing."],
       ["faq2_q", "Question 2", "text", "How will I know my gift was used?"],
-      ["faq2_a", "Answer 2", "textarea", "“I will post every receipt. Real names (with permission). Real faces. Real change.” Every receipt appears in the Receipts section of this site."],
+      ["faq2_a", "Answer 2", "textarea", "“I will post every receipt. Real care. Real dignity. Real change.” Every receipt appears in the Receipts section of this site."],
       ["faq3_q", "Question 3", "text", "Is it only about food?"],
       ["faq3_a", "Answer 3", "textarea", "No. Children Eat First is about everything else children lack too: nourishing them emotionally and helping them grow strong in mind and heart, face to face."],
       ["faq4_q", "Question 4", "text", "Where does Children Eat First work?"],
       ["faq4_a", "Answer 4", "textarea", "We start locally, then grow. The bigger dream is to one day go face to face to children in places like Africa, Afghanistan, Gaza, or wherever the place is calling."]
     ]},
     { group: "Receipts & shop", items: [
-      ["receipts_intro", "Receipts introduction", "textarea", "Every gift is spent on children, and every receipt is shared here. You will see what was bought, where it went, and, with permission, the real names and faces behind the change."],
+      ["receipts_intro", "Receipts introduction", "textarea", "Every gift is spent on children, and every receipt is shared here. You will see what was bought and how it helped, always with care for each family’s privacy and dignity."],
       ["shop_heading", "Shop heading", "text", "The shop"],
       ["shop_text", "Shop text", "textarea", "Soft sage t-shirts with the golden Children Eat First script. And gifts too: bags, bottles, mugs, blankets and scarves."],
       ["footer_tagline", "Footer tagline", "text", "Feeding children with love · Nourishing body and heart"]
@@ -103,8 +103,8 @@
     { group: "Shop products: prices, photos, payment links", items: [
       ["shop_tee_price", "T-shirt price", "text", "£14.44"],
       ["shop_tee_big_price", "T-shirt price, bigger sizes", "text", "£16.44"],
-      ["shop_tee_pay", "T-shirt payment link (Stripe or PayPal)", "url", ""],
-      ["shop_tee_big_pay", "T-shirt bigger sizes payment link", "url", ""],
+      ["shop_tee_pay", "T-shirt payment link (Stripe or PayPal)", "url", "https://buy.stripe.com/9B64gygH6c5p1Ov3KH0co00"],
+      ["shop_tee_big_pay", "T-shirt bigger sizes payment link", "url", "https://buy.stripe.com/6oU3cu0I81qLal12GD0co01"],
       ["shop_tee_image", "T-shirt photo", "image", ""],
       ...[["bag", "Bags"], ["bottle", "Bottles"], ["mug", "Mugs"], ["blanket", "Blankets"], ["scarf", "Scarves"]].flatMap(([k, n]) => [
         ["shop_" + k + "_price", n + ": price (empty = on request)", "text", ""],
@@ -253,7 +253,7 @@
           <button class="btn btn-primary" type="submit"></button>
           <p class="form-msg" aria-live="polite"></p>
         </form>
-        <p class="modal-links"></p></div>`;
+        <p class="modal-links"></p><p class="meta center">See our <a href="privacy.html">privacy notice</a>.</p></div>`;
       document.body.appendChild(m);
       m.addEventListener("click", e => { if (e.target === m || e.target.classList.contains("modal-x")) m.classList.remove("open"); });
     }
@@ -342,7 +342,7 @@
       f.innerHTML = `<footer><div class="wrap">
         <div class="script">Children Eat First</div>
         <p class="serif" style="font-style:italic;font-size:1.15rem" data-cms="footer_tagline">Feeding children with love · Nourishing body and heart</p>
-        <nav><a href="index.html#story">My story</a><a href="shop.html">Shop</a><a href="friends.html">Friends</a><a href="index.html#contact">Contact</a><a href="journal.html">Journal</a><a href="community.html">Community</a><a href="wishlist.html">Wish list</a><a href="index.html#receipts">Receipts</a><a class="js-donate" href="index.html#donate">Donate</a><a href="account.html">My account</a></nav>
+        <nav><a href="index.html#story">My story</a><a href="shop.html">Shop</a><a href="friends.html">Friends</a><a href="index.html#contact">Contact</a><a href="journal.html">Journal</a><a href="community.html">Community</a><a href="wishlist.html">Wish list</a><a href="index.html#receipts">Receipts</a><a class="js-donate" href="index.html#donate">Donate</a><a href="account.html">My account</a><a href="privacy.html">Privacy</a></nav>
         <nav id="socials" class="socials"></nav>
         <small>&copy; ${new Date().getFullYear()} Children Eat First &middot; childreneatfirst.co.uk</small>
         <small class="credits">Photos on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> &middot; Film on <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> by Nicky Pe &middot; Donations via GoFundMe</small>

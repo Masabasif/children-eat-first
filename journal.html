@@ -32,7 +32,7 @@ document.addEventListener("cef:ready", () => {
     const s = await CEF.loadSettings();
     const cats = ["All", ...new Set((posts || []).map(p => p.category || "Journal"))];
     view.innerHTML = `<section class="page-hero"><div class="wrap"><p class="eyebrow">From the orchard</p><h2>Journal</h2>
-      <p class="lead2">Letters, stories and receipts from Children Eat First. Real names (with permission). Real faces. Real change.</p></div></section>
+      <p class="lead2">Letters, stories and receipts from Children Eat First. Real care. Real dignity. Real change.</p></div></section>
       <section style="padding-top:3rem"><div class="wrap">
       <div class="toolbar"><div class="tabs" id="cats">${cats.map((c, i) => `<button type="button" class="${i ? "" : "on"}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>
       <input type="search" id="q" placeholder="Search the journal" aria-label="Search the journal"></div>

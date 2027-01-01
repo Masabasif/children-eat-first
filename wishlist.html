@@ -46,7 +46,7 @@ document.addEventListener("cef:ready", async () => {
       const pct = w.goal_qty ? Math.min(100, Math.round((w.funded_qty || 0) / w.goal_qty * 100)) : 0, on = saved.has(w.id);
       return `<div class="card wish reveal">${safeUrl(w.image_url) ? `<div class="cover" style="background-image:url('${esc(w.image_url)}')"></div>` : ""}
       <div class="body"><span class="price">${w.price ? "£" + Number(w.price).toLocaleString("en-GB") : ""}</span><h3>${esc(w.title)}</h3><p>${esc(w.description || "")}</p>
-      <div class="bar"><i style="width:${Math.max(pct, 3)}%"></i></div><span class="meta">${w.funded_qty || 0} of ${w.goal_qty} given &middot; ${counts[w.id] || 0} Friends carrying this wish</span>
+      ${w.funded_qty ? `<div class="bar"><i style="width:${Math.max(pct, 3)}%"></i></div><span class="meta">${w.funded_qty} of ${w.goal_qty} given</span>` : ""}
       <div class="row"><a class="btn btn-primary btn-sm" href="${esc(donate)}" target="_blank" rel="noopener">Give</a>
       <button type="button" class="heart-btn ${on ? "on" : ""}" data-w="${w.id}">${on ? "&#9829; Saved" : "&#9825; Save"}</button>
       <button type="button" class="heart-btn" data-share="${esc(w.title)}">Share</button></div></div></div>`;

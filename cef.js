@@ -288,7 +288,7 @@
           if (error) throw error;
           m.classList.remove("open"); await refreshUser(); toast("Welcome back"); if (after) after();
         } else if (md === "signup") {
-          if (password.length < 6) throw new Error("Please choose a password of at least 6 characters.");
+          if (password.length < 8) throw new Error("Please choose a password of at least 8 characters.");
           const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: name || email.split("@")[0] } } });
           if (error) throw error;
           if (data.session) { m.classList.remove("open"); await refreshUser(); toast("Welcome, Friend"); if (after) after(); }

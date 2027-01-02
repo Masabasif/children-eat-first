@@ -28,9 +28,14 @@
 document.addEventListener("cef:ready", async () => {
   const { esc, safeUrl, initials } = CEF, s = await CEF.loadSettings();
   document.getElementById("friends").innerHTML = (s.friends_list || "").split("\n").map(l => l.trim()).filter(Boolean).map(l => {
-    const [name, url, logo] = l.split("|").map(x => x.trim()), n = esc(name);
-    return `<div class="friend">${safeUrl(logo) ? `<img src="${esc(logo)}" alt="">` : `<span class="avatar" aria-hidden="true">${esc(initials(name))}</span>`}${/^https?:\/\//i.test(url || "") ? `<a href="${esc(url)}" target="_blank" rel="noopener">${n}</a>` : n}${s.friends_first && name.toLowerCase() === (s.friends_first_name || "").trim().toLowerCase() ? `<small>${esc(s.friends_first)}</small>` : ""}</div>`;
+    const [name, url, logo, about] = l.split("|").map(x => x.trim()), n = esc(name);
+    return `<div class="friend">${safeUrl(logo) ? `<img src="${esc(logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-i="${esc(initials(name))}">` : `<span class="avatar" aria-hidden="true">${esc(initials(name))}</span>`}${/^https?:\/\//i.test(url || "") ? `<a href="${esc(url)}" target="_blank" rel="noopener">${n}</a>` : n}${about ? `<small>${esc(about)}</small>` : ""}${s.friends_first && name.toLowerCase() === (s.friends_first_name || "").trim().toLowerCase() ? `<small class="first">${esc(s.friends_first)} &#9829;</small>` : ""}${/^https?:\/\//i.test(url || "") ? `<a class="btn btn-soft btn-sm" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Visit ${n}">Visit</a>` : ""}</div>`;
   }).join("");
+  document.querySelectorAll(".friend img").forEach(i => {
+    const wide = () => i.classList.toggle("wide", i.naturalWidth > i.naturalHeight * 1.6);
+    i.onload = wide; if (i.complete) wide();
+    i.onerror = () => { i.outerHTML = `<span class="avatar" aria-hidden="true">${esc(i.dataset.i)}</span>`; };
+  });
 });
 </script>
 </body>

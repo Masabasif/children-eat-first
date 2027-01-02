@@ -34,9 +34,9 @@
         <a class="btn btn-primary js-donate" href="#donate">Donate <span class="heart">&#9829;</span></a>
         <a class="btn btn-soft js-shop" href="shop.html">Shop</a>
       </div>
-      <div class="raised">
-        <div class="bar"><i data-bar style="width:27%"></i></div>
-        <span><b data-raised>£430</b> raised of <span data-goal>£1,600</span> &middot; <span data-count>22</span> donations so far</span>
+      <div class="raised" data-total hidden>
+        <div class="bar" data-goalpart><i data-bar></i></div>
+        <span><b data-raised></b> raised<span data-goalpart> of <span data-goal></span></span><span data-countpart> &middot; <span data-count></span> donations so far</span></span>
       </div>
     </div>
   </section>
@@ -143,10 +143,12 @@
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 52S10 39 10 24a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 15-22 28-22 28z"/></svg>
         <p data-cms="promise_text">I will share regular updates on how gifts are used. Real care. Real dignity. Real change.</p>
       </div>
-      <div class="progress reveal">
-        <div class="top"><span class="amt2"><span data-raised>£430</span> <small style="font-size:1.1rem">raised</small></span><small>of <span data-goal>£1,600</span> goal &middot; <span data-count>22</span> donations</small></div>
-        <div class="bar"><i data-bar style="width:27%"></i></div>
-        <small>Figures as of <span data-figdate>28 December 2026</span>. <span data-cms="stripe_note">Donations are paid securely through Stripe.</span></small><br>
+      <div class="progress reveal" style="text-align:center">
+        <div data-total hidden>
+          <div class="top"><span class="amt2"><span data-raised></span> <small style="font-size:1.1rem">raised</small></span><small><span data-goalpart>of <span data-goal></span> goal</span><span data-countpart> &middot; <span data-count></span> donations</span></small></div>
+          <div class="bar" data-goalpart><i data-bar></i></div>
+        </div>
+        <small><span data-datepart hidden>Figures as of <span data-figdate></span>. </span><span data-cms="stripe_note">Donations are paid securely through Stripe.</span></small><br>
         <a class="btn btn-primary js-donate" href="#donate">Donate any amount <span class="heart">&#9829;</span></a>
       </div>
     </div>

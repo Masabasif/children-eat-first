@@ -282,7 +282,7 @@ document.addEventListener("cef:ready", async () => {
   document.getElementById("news").hidden = !s.latest_text;
 
   // friends
-  document.getElementById("friend-names").innerHTML = (s.friends_list || "").split("\n").map(l => l.split("|")[0].trim()).filter(Boolean).map(n => `<li>${esc(n)}</li>`).join("");
+  document.getElementById("friend-names").innerHTML = (s.friends_list || "").split("\n").map(l => l.split("|").map(x => x.trim())).filter(l => l[0]).map(([n, u]) => `<li>${/^https?:\/\//i.test(u || "") ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n)}</li>`).join("");
 
   // posts
   const { data: posts } = await sb.from("posts").select("slug,title,excerpt,cover_url,category,published_at").eq("status", "published").order("published_at", { ascending: false }).limit(3);

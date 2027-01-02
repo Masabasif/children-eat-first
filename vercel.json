@@ -1,5 +1,10 @@
 {
   "cleanUrls": true,
+  "functions": { "api/journal.js": { "includeFiles": "journal.html" } },
+  "rewrites": [
+    { "source": "/journal/:slug", "destination": "/api/journal?slug=:slug" },
+    { "source": "/sitemap-journal.xml", "destination": "/api/sitemap" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -10,11 +10,11 @@
 <link rel="canonical" href="https://www.childreneatfirst.co.uk/journal">
 <link rel="icon" href="/icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="/site.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" integrity="sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.3/dist/purify.min.js" integrity="sha384-yHtod8D4v/CSCd0FWEpU98w8EQ1K35trvRgcKcVv7bvcUR+2ucCDcgCTM/VNKUoU" crossorigin="anonymous" defer></script>
-<script src="cef.js" defer></script>
+<script src="/cef.js" defer></script>
 </head>
 <body data-page="journal">
 <div id="site-header"></div>
@@ -25,8 +25,8 @@
 document.addEventListener("cef:ready", () => {
   const { sb, esc, fmtDate, md, qs, ago, initials, safeUrl, toast } = CEF;
   const view = document.getElementById("view");
-  const slug = qs("p");
-  if (slug) renderPost(slug); else renderList();
+  const slug = qs("p") || (location.pathname.match(/^\/journal\/([\w-]+)/) || [])[1];
+  if (view.dataset.ssr) readyPost(slug, view.dataset.ssr); else if (slug) renderPost(slug); else renderList();
 
   async function renderList() {
     const { data: posts } = await sb.from("posts").select("slug,title,excerpt,cover_url,category,published_at,views").eq("status", "published").order("published_at", { ascending: false });
@@ -41,7 +41,7 @@ document.addEventListener("cef:ready", () => {
     let cat = "All", q = "";
     const draw = () => {
       const list = (posts || []).filter(p => (cat === "All" || (p.category || "Journal") === cat) && (!q || (p.title + " " + (p.excerpt || "")).toLowerCase().includes(q)));
-      document.getElementById("grid").innerHTML = list.map(p => `<a class="card reveal" href="/journal?p=${encodeURIComponent(p.slug)}">
+      document.getElementById("grid").innerHTML = list.map(p => `<a class="card reveal" href="/journal/${encodeURIComponent(p.slug)}">
         <div class="cover" style="background-image:url('${esc(safeUrl(p.cover_url) || safeUrl(s.journal_image))}')"></div>
         <div class="body"><span class="pill">${esc(p.category || "Journal")}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt || "")}</p>
         <span class="meta">${fmtDate(p.published_at)}${p.views >= 50 ? ` &middot; ${p.views} read${p.views === 1 ? "" : "s"}` : ""}</span></div></a>`).join("") || `<div class="empty" style="grid-column:1/-1">No stories found.</div>`;
@@ -52,11 +52,22 @@ document.addEventListener("cef:ready", () => {
     draw();
   }
 
+  /* the story is already on the page (see api/journal.js): add the living parts */
+  function readyPost(slug, id) {
+    sb.rpc("count_view", { p_slug: slug }).then(() => {});
+    const b = view.querySelector("[data-share]");
+    if (b) b.onclick = async () => { const d = { title: document.title, url: location.origin + location.pathname };
+      try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); toast("Link copied, thank you \u2665"); } } catch (e) {} };
+    loadComments(id); drawCompose(id);
+    document.addEventListener("cef:auth", () => drawCompose(id));
+  }
+
   async function renderPost(slug) {
     const { data: p } = await sb.from("posts").select("id,slug,title,excerpt,body,cover_url,category,published_at,views,status").eq("slug", slug).maybeSingle();
     if (!p) { view.innerHTML = `<div class="wrap" style="padding:6rem 0"><div class="empty">This story could not be found. <a href="/journal">Back to the journal</a></div></div>`; return; }
+    if (p.status === "published" && qs("p")) { location.replace("/journal/" + encodeURIComponent(p.slug)); return; }
     document.title = p.title + " | Children Eat First";
-    const link = location.origin + "/journal?p=" + encodeURIComponent(p.slug), set = (q, k, v) => { const e = document.querySelector(q); if (e && v) e[k] = v; };
+    const link = location.origin + "/journal/" + encodeURIComponent(p.slug), set = (q, k, v) => { const e = document.querySelector(q); if (e && v) e[k] = v; };
     set("link[rel=canonical]", "href", link); set('meta[property="og:title"]', "content", p.title); set('meta[name="description"]', "content", p.excerpt);
     sb.rpc("count_view", { p_slug: slug }).then(() => {});
     const s = await CEF.loadSettings();

@@ -11,6 +11,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.childreneatfirst.co.uk/">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="9H_7juJpBBlb7ME0W4JrdAb5xKjiRpXxlwQ3CFXyzsw">
+<meta name="msvalidate.01" content="9909036E9DBC3761E9A77C6AD6EC3CBA">
 <meta name="theme-color" content="#F8EFEA">
 <meta name="color-scheme" content="light only">
 <link rel="canonical" href="https://www.childreneatfirst.co.uk/">
@@ -290,7 +292,7 @@ document.addEventListener("cef:ready", async () => {
   const hp = document.getElementById("home-posts");
   hp.innerHTML = (posts || []).map(p => {
     const img = safeUrl(p.cover_url) || safeUrl(s.journal_image);
-    return `<a class="card reveal" href="/journal?p=${encodeURIComponent(p.slug)}"><div class="cover" style="background-image:url('${esc(img)}')"></div>
+    return `<a class="card reveal" href="/journal/${encodeURIComponent(p.slug)}"><div class="cover" style="background-image:url('${esc(img)}')"></div>
       <div class="body"><span class="pill">${esc(p.category || "Journal")}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt || "")}</p><span class="meta">${fmtDate(p.published_at)}</span></div></a>`;
   }).join("") || `<div class="empty" style="grid-column:1/-1">The first stories are being written.</div>`;
 

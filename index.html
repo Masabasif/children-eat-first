@@ -46,7 +46,6 @@
       <div><b data-cms="tier1_amount">£5</b><span data-cms="tier1_short">milk and bread</span></div>
       <div><b data-cms="tier2_amount">£20</b><span data-cms="tier2_short">a nutritious meal</span></div>
       <div><b data-cms="tier3_amount">£80</b><span data-cms="tier3_short">a therapy session</span></div>
-      <div><b>Every</b><span>receipt posted</span></div>
     </div>
   </div>
 
@@ -141,26 +140,26 @@
         </div>
       </div>
       <div class="promise reveal" style="text-align:left">
-        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8h32v48l-6-4-5 4-5-4-5 4-5-4-6 4z"/><path d="M24 22h16M24 30h16M24 38h10"/></svg>
-        <p data-cms="promise_text">“I will post every receipt. Real care. Real dignity. Real change.”</p>
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 52S10 39 10 24a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 15-22 28-22 28z"/></svg>
+        <p data-cms="promise_text">I will share regular updates on how gifts are used. Real care. Real dignity. Real change.</p>
       </div>
       <div class="progress reveal">
         <div class="top"><span class="amt2"><span data-raised>£430</span> <small style="font-size:1.1rem">raised</small></span><small>of <span data-goal>£1,600</span> goal &middot; <span data-count>22</span> donations</small></div>
         <div class="bar"><i data-bar style="width:27%"></i></div>
-        <small>Figures as of <span data-figdate>28 December 2026</span>. Donations are paid securely through Stripe.</small><br>
+        <small>Figures as of <span data-figdate>28 December 2026</span>. <span data-cms="stripe_note">Donations are paid securely through Stripe.</span></small><br>
         <a class="btn btn-primary js-donate" href="#donate">Donate any amount <span class="heart">&#9829;</span></a>
       </div>
     </div>
   </section>
 
-  <section class="vision" id="vision">
+  <section class="vision" id="vision" data-cms-hero="vision_image">
     <div class="wrap center">
       <p class="eyebrow reveal">My vision</p>
       <h2 class="reveal" data-cms="vision_heading">We start locally, then grow</h2>
       <div class="path">
-        <div class="step reveal"><div class="dot">i</div><h3 data-cms="step1_title">Begin at home</h3><p data-cms="step1_text">“Local families first, then wherever the orchard calls.” One table, one family, one receipt at a time.</p></div>
-        <div class="step reveal"><div class="dot">ii</div><h3 data-cms="step2_title">Grow together</h3><p data-cms="step2_text">Alone I can’t change the world, but with collaboration, with Friends of Children Eat First, we can.</p></div>
-        <div class="step reveal"><div class="dot">iii</div><h3 data-cms="step3_title">Go face to face</h3><p data-cms="step3_text">One day, to children wherever the call comes from.</p><p class="places" data-cms="vision_places">Africa · Afghanistan · Gaza · wherever the place is calling</p></div>
+        <div class="step reveal"><div class="sp" data-cms-bg="step1_image"></div><div class="dot">i</div><h3 data-cms="step1_title">Begin at home</h3><p data-cms="step1_text">“Local families first, then wherever the orchard calls.” One table, one family at a time.</p></div>
+        <div class="step reveal"><div class="sp" data-cms-bg="step2_image"></div><div class="dot">ii</div><h3 data-cms="step2_title">Grow together</h3><p data-cms="step2_text">Alone I can’t change the world, but with collaboration, with Friends of Children Eat First, we can.</p></div>
+        <div class="step reveal"><div class="sp" data-cms-bg="step3_image"></div><div class="dot">iii</div><h3 data-cms="step3_title">Go face to face</h3><p data-cms="step3_text">One day, to children wherever the call comes from.</p><p class="places" data-cms="vision_places">Africa · Afghanistan · Gaza · wherever the place is calling</p></div>
       </div>
     </div>
   </section>
@@ -181,30 +180,29 @@
       <h2 class="reveal" data-cms="friends_heading">Become a Friend of Children Eat First</h2>
       <p class="intro reveal">Elevate Media is our first Friend. <a href="friends.html">Meet the Friends</a></p>
       <div class="ways">
-        <div class="way reveal"><span class="n">i</span><h3>Give</h3><p>Every gift goes to children, and every receipt is shared.</p><a class="btn btn-primary btn-sm js-donate" href="#donate">Donate</a></div>
-        <div class="way reveal"><span class="n">ii</span><h3>Join</h3><p>Create a free account to comment, start threads and keep a wish list.</p><button class="btn btn-soft btn-sm" type="button" id="join-btn">Become a Friend</button></div>
-        <div class="way reveal"><span class="n">iii</span><h3>Share</h3><p>Tell one person about Children Eat First. That is how every orchard begins.</p><button class="btn btn-soft btn-sm" id="share" type="button">Share</button><span class="copied" id="copied" aria-live="polite"></span></div>
-        <div class="way reveal"><span class="n">iv</span><h3>Talk with us</h3><p>Ask questions, share ideas and meet other Friends in the community.</p><a class="btn btn-soft btn-sm" href="community.html">Community</a></div>
+        <div class="way reveal"><div class="ph" data-cms-bg="way1_image"></div><span class="n">i</span><h3>Give</h3><p>Every gift goes to children.</p><a class="btn btn-primary btn-sm js-donate" href="#donate">Donate</a></div>
+        <div class="way reveal"><div class="ph" data-cms-bg="way2_image"></div><span class="n">ii</span><h3>Join</h3><p>Create a free account to comment, start threads and keep a wish list.</p><button class="btn btn-soft btn-sm" type="button" id="join-btn">Become a Friend</button></div>
+        <div class="way reveal"><div class="ph" data-cms-bg="way3_image"></div><span class="n">iii</span><h3>Share</h3><p>Tell one person about Children Eat First. That is how every orchard begins.</p><button class="btn btn-soft btn-sm" id="share" type="button">Share</button><span class="copied" id="copied" aria-live="polite"></span></div>
+        <div class="way reveal"><div class="ph" data-cms-bg="way4_image"></div><span class="n">iv</span><h3>Talk with us</h3><p>Ask questions, share ideas and meet other Friends in the community.</p><a class="btn btn-soft btn-sm" href="community.html">Community</a></div>
       </div>
       <div class="faq reveal">
         <details><summary data-cms="faq1_q">Where does my money go?</summary><p data-cms="faq1_a">£5 buys the essentials, milk and bread. £20 buys the essentials for a nutritious meal. £80 buys a therapy session for a child who needs gentle care and healing.</p></details>
-        <details><summary data-cms="faq2_q">How will I know my gift was used?</summary><p data-cms="faq2_a">“I will post every receipt. Real care. Real dignity. Real change.” Every receipt appears in the Receipts section of this site.</p></details>
         <details><summary data-cms="faq3_q">Is it only about food?</summary><p data-cms="faq3_a">No. Children Eat First is about everything else children lack too: nourishing them emotionally and helping them grow strong in mind and heart, face to face.</p></details>
         <details><summary data-cms="faq4_q">Where does Children Eat First work?</summary><p data-cms="faq4_a">We start locally, then grow. The bigger dream is to one day go face to face to children in places like Africa, Afghanistan, Gaza, or wherever the place is calling.</p></details>
+        <details hidden><summary data-cms="faq2_q"></summary><p data-cms="faq2_a"></p></details>
+        <details hidden><summary data-cms="faq5_q"></summary><p data-cms="faq5_a"></p></details>
       </div>
     </div>
   </section>
 
-  <section id="receipts">
+  <section id="updates" hidden>
     <div class="wrap receipts">
       <div class="reveal">
-        <p class="eyebrow">Open hands, open books</p>
-        <h2>Receipts</h2>
-        <p data-cms="receipts_intro">Every gift is spent on children, and every receipt is shared here. You will see what was bought and how it helped, always with care for each family’s privacy and dignity.</p>
+        <p class="eyebrow">With open hands</p>
+        <h2>How gifts are used</h2>
+        <p data-cms="receipts_intro">What your gifts have made possible, shared with care for each family’s privacy and dignity.</p>
       </div>
-      <div class="ledger reveal" aria-label="Receipts" id="ledger">
-        <div>The first receipts will appear here soon &#9829;</div>
-      </div>
+      <div class="ledger reveal" aria-label="Gift updates" id="ledger"></div>
     </div>
   </section>
 
@@ -229,7 +227,7 @@
     <div class="wrap center">
       <p class="eyebrow reveal">Stay close</p>
       <h2 class="reveal">Letters from the orchard</h2>
-      <p class="intro reveal">Receive news, receipts and stories by email. No noise.</p>
+      <p class="intro reveal">Receive news and stories by email. No noise.</p>
       <form class="newsletter reveal" id="newsletter">
         <input type="email" name="email" placeholder="Your email" required aria-label="Your email">
         <button class="btn btn-primary" type="submit">Join</button>
@@ -237,7 +235,7 @@
       <p class="meta">We only use your email to send you our news. See our <a href="privacy.html">privacy notice</a>.</p>
       <p class="form-msg" id="nl-msg" aria-live="polite"></p>
       <div class="compose reveal" style="max-width:640px;margin:3rem auto 0;text-align:left">
-        <h3 class="serif" style="font-size:1.5rem;font-weight:600">Write to Liliana</h3>
+        <div class="ph" data-cms-bg="contact_image"></div><h3 class="serif" style="font-size:1.5rem;font-weight:600">Write to Liliana</h3>
         <form class="stack" id="contact-form">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem"><label>Name<input name="name" maxlength="200" required></label><label>Email<input name="email" type="email" maxlength="320" required></label></div>
           <label>Message<textarea name="body" maxlength="5000" required></textarea></label>
@@ -268,12 +266,13 @@ document.addEventListener("cef:ready", async () => {
       <div class="body"><span class="pill">${esc(p.category || "Journal")}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt || "")}</p><span class="meta">${fmtDate(p.published_at)}</span></div></a>`;
   }).join("") || `<div class="empty" style="grid-column:1/-1">The first stories are being written.</div>`;
 
-  // receipts
-  const { data: receipts } = await sb.from("receipts").select("title,amount,spent_on,note,image_url").order("spent_on", { ascending: false }).limit(8);
-  if (receipts && receipts.length) {
-    document.getElementById("ledger").innerHTML = receipts.map(r =>
-      `<div><span>${esc(r.title)}${r.note ? `<br><small class="meta">${esc(r.note)}</small>` : ""}${safeUrl(r.image_url) ? ` &middot; <a href="${esc(r.image_url)}" target="_blank" rel="noopener">photo</a>` : ""}</span><span>${r.amount != null ? "£" + Number(r.amount).toLocaleString("en-GB") : ""}<br><small class="meta">${fmtDate(r.spent_on)}</small></span></div>`
-    ).join("") + `<div>Every receipt, shared with love &#9829;</div>`;
+  // gift updates (stored in the "receipts" table)
+  const { data: updates } = await sb.from("receipts").select("title,amount,spent_on,note,image_url").order("spent_on", { ascending: false }).limit(8);
+  if (updates && updates.length) {
+    document.getElementById("updates").hidden = false;
+    document.getElementById("ledger").innerHTML = updates.map(r =>
+      `<div>${safeUrl(r.image_url) ? `<img class="pic" src="${esc(r.image_url)}" alt="" loading="lazy">` : ""}<span>${esc(r.title)}${r.note ? `<br><small class="meta">${esc(r.note)}</small>` : ""}</span><span>${r.amount != null ? "£" + Number(r.amount).toLocaleString("en-GB") : ""}<br><small class="meta">${fmtDate(r.spent_on)}</small></span></div>`
+    ).join("") + `<div>Shared with love &#9829;</div>`;
   }
   CEF.reveal();
 

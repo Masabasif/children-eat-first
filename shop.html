@@ -12,15 +12,16 @@
 <link rel="icon" href="unnamed%203.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
 <script src="cef.js" defer></script>
 </head>
 <body data-page="shop">
 <div id="site-header"></div>
 <main>
   <section class="page-hero"><div class="wrap"><p class="eyebrow">Wear the love</p><h1 class="script" style="font-size:clamp(2.8rem,6vw,4.4rem);line-height:1.1">The shop</h1>
-    <p class="lead2">T-shirts and gifts from Children Eat First.</p></div></section>
+    <p class="lead2">T-shirts from Children Eat First, with gifts coming very soon.</p></div></section>
   <section style="padding:3rem 0 5rem"><div class="wrap">
+    <h2 class="sr">Products</h2>
     <div class="grid3" id="products"></div>
     <p class="meta center" data-cms="shop_photo_note" style="margin-top:1.4rem">Gift photos are examples. The finished item may look different.</p>
     <div class="notes">
@@ -56,12 +57,13 @@ document.addEventListener("cef:ready", async () => {
     pay: pay("shop_" + k + "_pay"), img: safeUrl(s["shop_" + (k === "tee_big" ? "tee" : k) + "_image"]) })).filter(i => i.name && i.name.trim() !== "-");
   (s.shop_extra || "").split("\n").map(l => l.split("|").map(x => x.trim())).filter(l => l[0]).forEach(([name, price, img, link, text]) =>
     items.push({ k: "extra", name, price, img: safeUrl(img), pay: /^https:\/\//i.test(link || "") ? link : "", text: text || "" }));
+  const soon = i => !i.price && !i.pay && i.k !== "extra";
   const cover = i => i.img ? `<div class="cover" role="img" aria-label="${esc(i.name)}" style="background-image:url('${esc(i.img)}')"></div>`
     : `<div class="cover${i.k.startsWith("tee") ? " tee" : ""}" role="img" aria-label="${esc(i.name)}"></div>`;
   document.getElementById("products").innerHTML = items.map(i => `<div class="card product">${cover(i)}<div class="body"><h3>${esc(i.name)}</h3>
-    <span class="p">${esc(i.price || "Price on request")}</span><p>${esc(i.text)}</p><div class="row">
+    <span class="p">${soon(i) ? `<span class="pill">${esc(s.shop_soon || "Coming soon")}</span>` : esc(i.price || "Price on request")}</span><p>${esc(i.text)}</p><div class="row">
     ${i.pay ? `<a class="btn btn-primary btn-sm" href="${esc(i.pay)}" target="_blank" rel="noopener">Buy now</a>` : ""}
-    <a class="btn ${i.pay ? "btn-soft" : "btn-primary"} btn-sm" href="#order" data-item="${esc(i.name)}">${i.pay ? "Ask a question" : i.price ? "Order" : "Ask for a price"}</a></div></div></div>`).join("");
+    <a class="btn ${i.pay ? "btn-soft" : "btn-primary"} btn-sm" href="#order" data-item="${esc(i.name)}">${i.pay ? "Ask a question" : i.price ? "Order" : soon(i) ? "Ask about this" : "Ask for a price"}</a></div></div></div>`).join("");
   const form = document.getElementById("order-form"), sel = form.item, msg = document.getElementById("order-msg");
   sel.innerHTML = items.map(i => `<option>${esc(i.name)}</option>`).join("") + "<option>Something else</option>";
   const isTee = () => (items[sel.selectedIndex]?.k || "").startsWith("tee");

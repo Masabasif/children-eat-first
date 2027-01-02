@@ -9,17 +9,20 @@
 <meta property="og:description" content="We feed children with love, and we nourish body and heart.">
 <meta property="og:image" content="https://www.childreneatfirst.co.uk/unnamed%203.jpg">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://www.childreneatfirst.co.uk/">
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#F8EFEA">
 <meta name="color-scheme" content="light only">
 <link rel="canonical" href="https://www.childreneatfirst.co.uk/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Children Eat First","founder":{"@type":"Person","name":"Liliana DaCruz"},"url":"https://www.childreneatfirst.co.uk/","logo":"https://www.childreneatfirst.co.uk/unnamed%203.jpg","slogan":"Feeding children with love, nourishing body and heart"}</script>
 <link rel="icon" href="unnamed%203.jpg">
-<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1777458480883-506383822bb2?auto=format&fit=crop&w=1200&q=60" fetchpriority="high">
+<link rel="preconnect" href="https://evfzjuucfdbrtyuednzu.supabase.co" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
 <script src="cef.js" defer></script>
 </head>
 <body data-page="home">
@@ -28,7 +31,7 @@
 <main>
   <section class="hero" id="home" data-cms-hero="hero_image">
     <div class="wrap">
-      <img class="hero-logo" src="unnamed%203.jpg" data-cms-src="logo_image" alt="Children Eat First logo: Feeding children with love, nourishing body and heart">
+      <img class="hero-logo" width="2000" height="2000" fetchpriority="high" src="unnamed%203.jpg" data-cms-src="logo_image" alt="Children Eat First logo: Feeding children with love, nourishing body and heart">
       <h1 class="welcome"><span data-cms="hero_welcome">Welcome to Children Eat First.</span><br><em data-cms="hero_tagline">We feed children with love, and we nourish body and heart.</em></h1>
       <div class="cta">
         <a class="btn btn-primary js-donate" href="#donate">Donate <span class="heart">&#9829;</span></a>
@@ -49,11 +52,26 @@
     </div>
   </div>
 
+  <section class="news" id="news">
+    <div class="wrap">
+      <article class="news-card reveal">
+        <div class="ph" data-cms-bg="latest_image"></div>
+        <div class="news-text">
+          <p class="eyebrow" data-cms="latest_eyebrow">New Year 2027</p>
+          <h2 data-cms="latest_heading">The same simple promise</h2>
+          <p class="lead" data-cms="latest_text">“Our Tuesday soup lunches will be back very soon after New Year, and I can’t wait to see those smiles again.”</p>
+          <p data-cms="latest_more">“Kindness grows when we share it.”</p>
+          <a class="btn btn-soft btn-sm" href="https://www.facebook.com/share/p/1GbVjKajLv/" data-cms-href="latest_link" target="_blank" rel="noopener"><span data-cms="latest_button">Read Liliana’s post on Facebook</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section class="tint" id="story">
     <div class="wrap story">
       <div class="portrait reveal">
         <div class="ring"></div>
-        <img src="unnamed%202.jpg" data-cms-src="story_photo" alt="Liliana DaCruz, founder of Children Eat First, smiling, wearing a sage Children Eat First t-shirt">
+        <img width="1024" height="1024" loading="lazy" src="unnamed%202.jpg" data-cms-src="story_photo" alt="Liliana DaCruz, founder of Children Eat First, smiling, wearing a sage Children Eat First t-shirt">
       </div>
       <div class="story-text reveal">
         <p class="eyebrow">My story</p>
@@ -104,7 +122,7 @@
   </section>
 
   <section class="film" aria-label="The children are waiting">
-    <video autoplay muted loop playsinline preload="metadata" data-cms-video poster="https://images.unsplash.com/photo-1777458480883-506383822bb2?auto=format&fit=crop&w=1400&q=60" aria-hidden="true">
+    <video muted loop playsinline preload="none" data-cms-video poster="https://images.unsplash.com/photo-1777458480883-506383822bb2?auto=format&fit=crop&w=1200&q=60" aria-hidden="true">
       <source src="https://videos.pexels.com/video-files/20729438/20729438-hd_1280_720_24fps.mp4" type="video/mp4">
     </video>
     <div class="wrap reveal">
@@ -121,19 +139,19 @@
       <h2 class="reveal" data-cms="donate_heading">Every pound, a plate of love</h2>
       <div class="tiers">
         <div class="tier reveal">
-          <div class="ph" data-cms-bg="tier1_image" style="background-image:url('https://images.unsplash.com/photo-1609246280917-339404083c49?auto=format&fit=crop&w=800&q=70');background-position:center 60%" role="img" aria-label="Gift photo"></div>
+          <div class="ph" data-cms-bg="tier1_image" style="background-position:center 60%" role="img" aria-label="Gift photo"></div>
           <div class="amt" data-cms="tier1_amount">£5</div>
           <p class="what" data-cms="tier1_text">buys the essentials, milk and bread</p>
           <a class="btn btn-primary btn-sm js-donate" data-gift="1" href="#donate">Give <span data-cms="tier1_amount">£5</span></a>
         </div>
         <div class="tier feature reveal">
-          <div class="ph" data-cms-bg="tier2_image" style="background-image:url('https://images.unsplash.com/photo-1605034997426-399051e3f7ae?auto=format&fit=crop&w=800&q=70')" role="img" aria-label="Gift photo"></div>
+          <div class="ph" data-cms-bg="tier2_image" role="img" aria-label="Gift photo"></div>
           <div class="amt" data-cms="tier2_amount">£20</div>
           <p class="what" data-cms="tier2_text">buys the essentials for a nutritious meal</p>
           <a class="btn btn-sm js-donate" data-gift="2" href="#donate">Give <span data-cms="tier2_amount">£20</span></a>
         </div>
         <div class="tier reveal">
-          <div class="ph" data-cms-bg="tier3_image" style="background-image:url('https://images.unsplash.com/photo-1777458480883-506383822bb2?auto=format&fit=crop&w=800&q=70')" role="img" aria-label="Gift photo"></div>
+          <div class="ph" data-cms-bg="tier3_image" role="img" aria-label="Gift photo"></div>
           <div class="amt" data-cms="tier3_amount">£80</div>
           <p class="what" data-cms="tier3_text">buys a therapy session for a child who needs gentle care and healing</p>
           <a class="btn btn-primary btn-sm js-donate" data-gift="3" href="#donate">Give <span data-cms="tier3_amount">£80</span></a>
@@ -148,6 +166,7 @@
           <div class="top"><span class="amt2"><span data-raised></span> <small style="font-size:1.1rem">raised</small></span><small><span data-goalpart>of <span data-goal></span> goal</span><span data-countpart> &middot; <span data-count></span> donations</span></small></div>
           <div class="bar" data-goalpart><i data-bar></i></div>
         </div>
+        <h3 class="serif any" data-cms="any_heading">Give what feels true</h3>
         <small><span data-datepart hidden>Figures as of <span data-figdate></span>. </span><span data-cms="stripe_note">Donations are paid securely through Stripe.</span></small><br>
         <a class="btn btn-primary js-donate" href="#donate">Donate any amount <span class="heart">&#9829;</span></a>
       </div>
@@ -209,13 +228,13 @@
     </div>
   </section>
 
-  <section class="tint" id="shop">
+  <section id="shop">
     <div class="wrap shop">
       <div class="shop-card reveal" role="img" aria-label="The sage Children Eat First t-shirt with golden script"></div>
       <div class="reveal">
         <p class="eyebrow">Wear the love</p>
         <h2 data-cms="shop_heading">The shop</h2>
-        <p data-cms="shop_text">Soft sage t-shirts with the golden Children Eat First script. And gifts too: bags, bottles, mugs, blankets and scarves.</p>
+        <p data-cms="shop_text">Soft sage t-shirts with the golden Children Eat First script. And gifts coming very soon: bags, bottles, mugs, blankets and scarves.</p>
         <p class="price-line"><b data-cms="shop_tee_price">£14.44</b> t-shirts &middot; <b data-cms="shop_tee_big_price">£16.44</b> bigger sizes</p>
         <div class="cta" style="justify-content:flex-start">
           <a class="btn btn-primary js-shop" href="shop.html">Visit the shop</a>
@@ -226,7 +245,7 @@
   </section>
 
   <!-- STAY CLOSE -->
-  <section id="contact">
+  <section class="tint" id="contact">
     <div class="wrap center">
       <p class="eyebrow reveal">Stay close</p>
       <h2 class="reveal">Letters from the orchard</h2>
@@ -247,7 +266,7 @@
           <p class="meta">How we look after your details: <a href="privacy.html">privacy notice</a>.</p>
           <p class="form-msg" id="ct-msg" aria-live="polite"></p>
         </form>
-        <a class="btn btn-soft btn-sm" data-fb hidden target="_blank" rel="noopener">Find us on Facebook</a>
+        <a class="btn btn-soft btn-sm" href="#contact" data-fb hidden target="_blank" rel="noopener">Find us on Facebook</a>
       </div>
     </div>
   </section>
@@ -259,6 +278,8 @@
 document.addEventListener("cef:ready", async () => {
   const { sb, esc, fmtDate, safeUrl } = CEF;
   const s = await CEF.loadSettings();
+
+  document.getElementById("news").hidden = !s.latest_text;
 
   // friends
   document.getElementById("friend-names").innerHTML = (s.friends_list || "").split("\n").map(l => l.split("|")[0].trim()).filter(Boolean).map(n => `<li>${esc(n)}</li>`).join("");

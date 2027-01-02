@@ -109,8 +109,9 @@
       ["footer_tagline", "Footer tagline", "text", "Feeding children with love · Nourishing body and heart"]
     ]},
     { group: "Friends of Children Eat First", items: [
-      ["friends_list", "Friends, one per line: Name | https://their-website | logo picture link (website and logo are optional)", "textarea", "Elevate Media"],
-      ["friends_first", "Small words under the first Friend", "text", "Our first Friend"]
+      ["friends_list", "Friends, one per line: Name | https://their-website | logo picture link (website and logo are optional)", "textarea", "AI Walay\nTaste of Portugal\nElevate Media\nZero Saints\nRide N Shine\nLuís Taxis\nSoul Nails\nMira Pia\nNelson Ribeiro\nNélia Felicio Education\nVanessa Tropic"],
+      ["friends_first", "Small words under the first Friend (empty = hidden)", "text", ""],
+      ["friends_thanks", "Thank-you line under the Friends", "text", "With gratitude, from Liliana and the children"]
     ]},
     { group: "Shop products: prices, photos, payment links", items: [
       ["shop_tee_price", "T-shirt price", "text", "£14.44"],
@@ -184,7 +185,7 @@
       ["journal_heading", "Journal heading", "text", "Journal", "#journal h2, [data-page=journal] .page-hero h1"],
       ["journal_button", "Journal button", "text", "Read the journal", "#journal > .wrap > .btn"],
       ["friends_eyebrow", "Get involved, small heading", "text", "Alone I can’t, together we can", "#friends .eyebrow"],
-      ["friends_intro", "Get involved, sentence before the Friends link", "text", "Elevate Media is our first Friend. ", "#friends .intro"],
+      ["friends_intro", "Get involved, sentence before the Friends link", "text", "Thank you to our Friends of Children Eat First. ", "#friends .intro"],
       ["way1_title", "Way 1 title", "text", "Give", ".way:nth-child(1) h3"],
       ["way1_text", "Way 1 text", "textarea", "Every gift goes to children.", ".way:nth-child(1) p"],
       ["way2_title", "Way 2 title", "text", "Join", ".way:nth-child(2) h3"],
@@ -253,7 +254,7 @@
       ["seo_shop_title", "Shop: page title", "text", "Shop | Children Eat First"],
       ["seo_shop_description", "Shop: description", "textarea", "Children Eat First t-shirts at £14.44, or £16.44 for bigger sizes, and gifts: bags, bottles, mugs, blankets and scarves."],
       ["seo_friends_title", "Friends: page title", "text", "Friends | Children Eat First"],
-      ["seo_friends_description", "Friends: description", "textarea", "The people and businesses who support Children Eat First. Elevate Media is our first Friend."],
+      ["seo_friends_description", "Friends: description", "textarea", "The people and businesses who support Children Eat First, with our thanks."],
       ["seo_journal_title", "Journal: page title", "text", "Journal | Children Eat First"],
       ["seo_journal_description", "Journal: description", "textarea", "Stories and letters from Children Eat First."],
       ["seo_community_title", "Community: page title", "text", "Community | Children Eat First"],

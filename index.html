@@ -178,7 +178,8 @@
     <div class="wrap center">
       <p class="eyebrow reveal">Alone I can’t, together we can</p>
       <h2 class="reveal" data-cms="friends_heading">Become a Friend of Children Eat First</h2>
-      <p class="intro reveal">Elevate Media is our first Friend. <a href="friends.html">Meet the Friends</a></p>
+      <p class="intro reveal">Thank you to our Friends of Children Eat First. <a href="friends.html">Meet the Friends</a></p>
+      <ul class="friend-names reveal" id="friend-names" aria-label="Friends of Children Eat First"></ul>
       <div class="ways">
         <div class="way reveal"><div class="ph" data-cms-bg="way1_image"></div><span class="n">i</span><h3>Give</h3><p>Every gift goes to children.</p><a class="btn btn-primary btn-sm js-donate" href="#donate">Donate</a></div>
         <div class="way reveal"><div class="ph" data-cms-bg="way2_image"></div><span class="n">ii</span><h3>Join</h3><p>Create a free account to comment, start threads and keep a wish list.</p><button class="btn btn-soft btn-sm" type="button" id="join-btn">Become a Friend</button></div>
@@ -256,6 +257,9 @@
 document.addEventListener("cef:ready", async () => {
   const { sb, esc, fmtDate, safeUrl } = CEF;
   const s = await CEF.loadSettings();
+
+  // friends
+  document.getElementById("friend-names").innerHTML = (s.friends_list || "").split("\n").map(l => l.split("|")[0].trim()).filter(Boolean).map(n => `<li>${esc(n)}</li>`).join("");
 
   // posts
   const { data: posts } = await sb.from("posts").select("slug,title,excerpt,cover_url,category,published_at").eq("status", "published").order("published_at", { ascending: false }).limit(3);

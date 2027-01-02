@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Journal | Children Eat First</title>
-<meta name="description" content="Stories, letters and receipts from Children Eat First.">
+<meta name="description" content="Stories and letters from Children Eat First.">
 <meta name="theme-color" content="#F8EFEA"><meta name="color-scheme" content="light only">
 <meta property="og:title" content="Journal | Children Eat First"><meta property="og:image" content="https://www.childreneatfirst.co.uk/unnamed%203.jpg">
 <link rel="canonical" href="https://www.childreneatfirst.co.uk/journal">
@@ -29,12 +29,11 @@ document.addEventListener("cef:ready", () => {
   if (slug) renderPost(slug); else renderList();
 
   async function renderList() {
-    document.title = "Journal | Children Eat First";
     const { data: posts } = await sb.from("posts").select("slug,title,excerpt,cover_url,category,published_at,views").eq("status", "published").order("published_at", { ascending: false });
     const s = await CEF.loadSettings();
     const cats = ["All", ...new Set((posts || []).map(p => p.category || "Journal"))];
     view.innerHTML = `<section class="page-hero"><div class="wrap"><p class="eyebrow">From the orchard</p><h1>Journal</h1>
-      <p class="lead2">Letters, stories and receipts from Children Eat First. Real care. Real dignity. Real change.</p></div></section>
+      <p class="lead2">Letters and stories from Children Eat First. Real care. Real dignity. Real change.</p></div></section>
       <section style="padding-top:3rem"><div class="wrap">
       <div class="toolbar"><div class="tabs" id="cats">${cats.map((c, i) => `<button type="button" class="${i ? "" : "on"}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>
       <input type="search" id="q" placeholder="Search the journal" aria-label="Search the journal"></div>
@@ -45,7 +44,7 @@ document.addEventListener("cef:ready", () => {
       document.getElementById("grid").innerHTML = list.map(p => `<a class="card reveal" href="journal.html?p=${encodeURIComponent(p.slug)}">
         <div class="cover" style="background-image:url('${esc(safeUrl(p.cover_url) || safeUrl(s.journal_image))}')"></div>
         <div class="body"><span class="pill">${esc(p.category || "Journal")}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt || "")}</p>
-        <span class="meta">${fmtDate(p.published_at)} &middot; ${p.views || 0} reads</span></div></a>`).join("") || `<div class="empty" style="grid-column:1/-1">No stories found.</div>`;
+        <span class="meta">${fmtDate(p.published_at)}${p.views ? ` &middot; ${p.views} read${p.views === 1 ? "" : "s"}` : ""}</span></div></a>`).join("") || `<div class="empty" style="grid-column:1/-1">No stories found.</div>`;
       CEF.reveal();
     };
     document.getElementById("cats").onclick = e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c; document.querySelectorAll("#cats button").forEach(x => x.classList.toggle("on", x === b)); draw(); };
@@ -57,7 +56,7 @@ document.addEventListener("cef:ready", () => {
     const { data: p } = await sb.from("posts").select("id,slug,title,excerpt,body,cover_url,category,published_at,views,status").eq("slug", slug).maybeSingle();
     if (!p) { view.innerHTML = `<div class="wrap" style="padding:6rem 0"><div class="empty">This story could not be found. <a href="journal.html">Back to the journal</a></div></div>`; return; }
     document.title = p.title + " | Children Eat First";
-    sb.rpc("count_view", { p_slug: slug });
+    sb.rpc("count_view", { p_slug: slug }).then(() => {});
     const s = await CEF.loadSettings();
     view.innerHTML = `<section style="padding:4rem 0 5rem"><div class="wrap"><article class="article">
       <a href="journal.html" class="meta">&larr; All stories</a>

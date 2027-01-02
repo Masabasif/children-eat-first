@@ -28,7 +28,7 @@
     { group: "Home", items: [
       ["hero_welcome", "Welcome line", "text", "Welcome to Children Eat First."],
       ["hero_tagline", "Tagline", "text", "We feed children with love, and we nourish body and heart."],
-      ["hero_image", "Background photo", "image", "https://images.unsplash.com/photo-1777458480883-506383822bb2?auto=format&fit=crop&w=1800&q=70"],
+      ["hero_image", "Background photo", "image", "https://images.unsplash.com/photo-1777458480883-506383822bb2?auto=format&fit=crop&w=1200&q=60"],
       ["logo_image", "Logo", "image", "unnamed%203.jpg"]
     ]},
     { group: "Giving amounts", items: [
@@ -46,7 +46,17 @@
       ["tier3_image", "Gift 3 photo", "image", "https://images.unsplash.com/photo-1765913186506-a4f1ca060ced?auto=format&fit=crop&w=800&q=70"],
       ["donate_heading", "Giving section heading", "text", "Every pound, a plate of love"],
       ["promise_text", "Note about updates", "textarea", "I will share regular updates on how gifts are used. Real care. Real dignity. Real change."],
-      ["stripe_note", "Small line above the donate button", "text", "Donations are paid securely through Stripe."]
+      ["stripe_note", "Small line above the donate button", "text", "Donations are paid securely through Stripe."],
+      ["any_heading", "Any amount, heading", "text", "Give what feels true"]
+    ]},
+    { group: "Latest news on the home page", items: [
+      ["latest_eyebrow", "Small heading", "text", "New Year 2027"],
+      ["latest_heading", "Heading", "text", "The same simple promise"],
+      ["latest_text", "News text (empty = the whole section is hidden)", "textarea", "“Our Tuesday soup lunches will be back very soon after New Year, and I can’t wait to see those smiles again.”"],
+      ["latest_more", "Second line", "textarea", "“Kindness grows when we share it.”"],
+      ["latest_button", "Button words", "text", "Read Liliana’s post on Facebook"],
+      ["latest_link", "Button link (empty = no button)", "url", "https://www.facebook.com/share/p/1GbVjKajLv/"],
+      ["latest_image", "Photo", "image", "https://images.pexels.com/photos/4495761/pexels-photo-4495761.jpeg?auto=compress&cs=tinysrgb&w=1000"]
     ]},
     { group: "My story", items: [
       ["story_heading", "Heading", "text", "Who I am, and why I began"],
@@ -105,12 +115,13 @@
     { group: "Gift updates & shop", items: [
       ["receipts_intro", "Gift updates introduction (shows once you add an update)", "textarea", "What your gifts have made possible, shared with care for each family’s privacy and dignity."],
       ["shop_heading", "Shop heading", "text", "The shop"],
-      ["shop_text", "Shop text", "textarea", "Soft sage t-shirts with the golden Children Eat First script. And gifts too: bags, bottles, mugs, blankets and scarves."],
+      ["shop_text", "Shop text", "textarea", "Soft sage t-shirts with the golden Children Eat First script. And gifts coming very soon: bags, bottles, mugs, blankets and scarves."],
       ["footer_tagline", "Footer tagline", "text", "Feeding children with love · Nourishing body and heart"]
     ]},
     { group: "Friends of Children Eat First", items: [
       ["friends_list", "Friends, one per line: Name | https://their-website | logo picture link (website and logo are optional)", "textarea", "AI Walay\nTaste of Portugal\nElevate Media\nZero Saints\nRide N Shine\nLuís Taxis\nSoul Nails\nMira Pia\nNelson Ribeiro\nNélia Felicio Education\nVanessa Tropic"],
-      ["friends_first", "Small words under the first Friend (empty = hidden)", "text", ""],
+      ["friends_first", "Words under the first Friend (empty = hidden)", "text", "Our very first Friend"],
+      ["friends_first_name", "Who was the first Friend", "text", "Elevate Media"],
       ["friends_thanks", "Thank-you line under the Friends", "text", "With gratitude, from Liliana and the children"]
     ]},
     { group: "Shop products: prices, photos, payment links", items: [
@@ -120,7 +131,7 @@
       ["shop_tee_big_pay", "T-shirt bigger sizes payment link", "url", "https://buy.stripe.com/6oU3cu0I81qLal12GD0co01"],
       ["shop_tee_image", "T-shirt photo", "image", ""],
       ...GIFTS.flatMap(([k, n, img]) => [
-        ["shop_" + k + "_price", n + ": price (empty = on request)", "text", ""],
+        ["shop_" + k + "_price", n + ": price (empty = coming soon)", "text", ""],
         ["shop_" + k + "_pay", n + ": payment link", "url", ""],
         ["shop_" + k + "_image", n + ": photo", "image", img]])
     ]},
@@ -131,12 +142,13 @@
       ["shop_tee_big_text", "Bigger t-shirt description", "textarea", "The same t-shirt in bigger sizes."],
       ...GIFTS.flatMap(([k, n]) => [["shop_" + k + "_name", n + ": name (type - to hide this product)", "text", n], ["shop_" + k + "_text", n + ": description", "textarea", "From the Children Eat First gift range."]]),
       ["shop_extra", "Extra products, one per line: Name | price | photo link | payment link | description", "textarea", ""],
+      ["shop_soon", "Words on gifts without a price yet", "text", "Coming soon"],
       ["shop_photo_note", "Note under the products", "textarea", "Gift photos are examples. The finished item may look different."]
     ]},
     { group: "Shop page words", items: [
       ["shop_eyebrow", "Small heading", "text", "Wear the love", "[data-page=shop] .page-hero .eyebrow, #shop .eyebrow"],
       ["shop_page_title", "Page heading", "text", "The shop", "[data-page=shop] .page-hero h1"],
-      ["shop_page_intro", "Introduction", "textarea", "T-shirts and gifts from Children Eat First.", "[data-page=shop] .lead2"],
+      ["shop_page_intro", "Introduction", "textarea", "T-shirts from Children Eat First, with gifts coming very soon.", "[data-page=shop] .lead2"],
       ["shop_note1_title", "Note 1 title", "text", "UK postage", ".notes div:nth-child(1) h3"],
       ["shop_note1_text", "Note 1 text", "textarea", "Added at cost. Liliana will email you the amount before posting.", ".notes div:nth-child(1) p"],
       ["shop_note2_title", "Note 2 title", "text", "Collection", ".notes div:nth-child(2) h3"],
@@ -314,6 +326,9 @@
     const hero = document.querySelector(".page-hero"), img = safeUrl(s["page_" + document.body.dataset.page + "_image"]);
     if (hero && img) { hero.classList.add("photo"); hero.style.backgroundImage = `linear-gradient(180deg,rgba(248,239,234,.8),rgba(248,239,234,.94)),url("${img.replace(/"/g, "%22")}")`; }
   }
+  /* photos load just before they scroll into view */
+  const bgIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.style.backgroundImage = e.target.__bg; bgIO.unobserve(e.target); } }), { rootMargin: "500px" });
+  const lazyBg = (el, v) => { el.__bg = v; bgIO.observe(el); };
   function applySettings(s) {
     applyWords(s);
     const tee = safeUrl(s.shop_tee_image), sc = document.querySelector(".shop-card");
@@ -323,7 +338,8 @@
     document.querySelectorAll(".faq details").forEach(d => { d.hidden = !s[d.querySelector("summary").dataset.cms]; });
     document.querySelectorAll("[data-cms-br]").forEach(el => { const v = s[el.dataset.cmsBr]; if (v) el.innerHTML = nl2br(v); else el.hidden = true; });
     document.querySelectorAll("[data-cms-src]").forEach(el => { const v = safeUrl(s[el.dataset.cmsSrc]); if (v) el.src = v; else el.hidden = true; });
-    document.querySelectorAll("[data-cms-bg]").forEach(el => { const v = safeUrl(s[el.dataset.cmsBg]); if (v) el.style.backgroundImage = `url("${v.replace(/"/g, "%22")}")`; else el.hidden = true; });
+    document.querySelectorAll("[data-cms-bg]").forEach(el => { const v = safeUrl(s[el.dataset.cmsBg]); if (v) lazyBg(el, `url("${v.replace(/"/g, "%22")}")`); else el.hidden = true; });
+    document.querySelectorAll("[data-cms-href]").forEach(el => { const v = safeUrl(s[el.dataset.cmsHref]); if (v) el.href = v; else el.hidden = true; });
     document.querySelectorAll("[data-cms-hero]").forEach(el => { const v = safeUrl(s[el.dataset.cmsHero]); if (v) el.style.backgroundImage = `linear-gradient(180deg,rgba(248,239,234,.78),rgba(248,239,234,.93) 70%,var(--blush)),url("${v.replace(/"/g, "%22")}")`; });
     const raised = parseFloat(s.raised_amount) || 0, goal = parseFloat(s.goal_amount) || 0;
     const pct = goal ? Math.min(100, Math.round(raised / goal * 100)) : 0;
@@ -348,6 +364,9 @@
     // film
     const v = document.querySelector("[data-cms-video]");
     if (v && safeUrl(s.film_video) && v.querySelector("source")?.src !== s.film_video) { v.querySelector("source").src = s.film_video; v.load(); }
+    if (v && !v.__io && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+      v.__io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { rootMargin: "200px" }); v.__io.observe(v);
+    }
     // announcement
     const bar = document.getElementById("announce");
     if (bar) {
@@ -522,8 +541,20 @@
     document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
   }
 
+  /* skip link, and a donate button that stays in reach on phones */
+  function helpers() {
+    const main = document.querySelector("main"); if (!main) return;
+    main.id = main.id || "main"; main.tabIndex = -1;
+    document.body.insertAdjacentHTML("afterbegin", `<a class="skip" href="#${main.id}">Skip to content</a>`);
+    if (document.body.dataset.page !== "home") return;
+    document.body.insertAdjacentHTML("beforeend", `<div class="stick"><a class="btn btn-primary js-donate" href="#donate">Donate <span class="heart">&#9829;</span></a></div>`);
+    const bar = document.querySelector(".stick"), seen = new Set();
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); bar.classList.toggle("on", !seen.size); });
+    document.querySelectorAll(".hero, .film, #donate, #contact, #site-footer").forEach(el => io.observe(el));
+  }
+
   async function boot() {
-    renderChrome();
+    renderChrome(); helpers();
     const s = await loadSettings();
     applySettings(s);
     const view = document.getElementById("view");

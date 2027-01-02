@@ -306,6 +306,13 @@
   @media (max-width:560px){#contact-form > div{grid-template-columns:1fr !important}}
 
   /* ===== finishing touches ===== */
+  .friends-list .friend{display:flex;flex-direction:column;align-items:center;flex:0 1 255px;min-width:0;padding:1.8rem 1.3rem}
+  @media (max-width:700px){.friends-list .friend{flex:0 0 calc(50% - .4rem);padding:1.3rem .7rem}}
+  .friend img{width:96px;height:96px;object-fit:cover;border:1px solid rgba(221,189,179,.6)}.friend img.wide{width:180px;max-width:100%;object-fit:contain;border:0;border-radius:0}
+  .friend>a:not(.btn){text-decoration:none}.friend small{line-height:1.45;margin-top:.25rem}.friend small.first{color:var(--rose-ink);font-weight:600}
+  .friend .btn{margin-top:auto;transform:translateY(.4rem)}.friend small:last-of-type{margin-bottom:.8rem}
+  .friend-names a{text-decoration:none}.friend-names li:has(a):hover{background:var(--blush-2)}
+  footer .made{display:inline-block;margin:.2rem 0 1.3rem;padding:.5rem 1.5rem;border:1px solid rgba(239,226,219,.55);border-radius:999px;color:var(--cream);text-decoration:none;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;letter-spacing:.04em}footer .made:hover{background:rgba(255,251,248,.12)}footer small{display:block}
   #site-header{min-height:73px;position:sticky;top:0;z-index:20}
   #products{min-height:100vh}.friends-list{min-height:60vh;align-content:flex-start}
   [id]{scroll-margin-top:72px}main:focus{outline:none}

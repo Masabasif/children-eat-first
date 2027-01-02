@@ -119,9 +119,11 @@
       ["footer_tagline", "Footer tagline", "text", "Feeding children with love · Nourishing body and heart"]
     ]},
     { group: "Friends of Children Eat First", items: [
-      ["friends_list", "Friends, one per line: Name | https://their-website | logo picture link (website and logo are optional)", "textarea", "AI Walay\nTaste of Portugal\nElevate Media\nZero Saints\nRide N Shine\nLuís Taxis\nSoul Nails\nMira Pia\nNelson Ribeiro\nNélia Felicio Education\nVanessa Tropic"],
+      ["friends_list", "Friends, one per line: Name | https://their-website | logo picture link | a few words about them (only the name is needed)", "textarea", "AI Walay | https://www.aiwalay.com/?utm_source=childreneatfirst&utm_medium=referral | https://www.aiwalay.com/assets/aiwalay-wordmark-D-1Nuyh-.png | Websites, IT support and AI for businesses\nTaste of Portugal | https://www.facebook.com/BodminTasteofportugal/ | https://graph.facebook.com/BodminTasteofportugal/picture?type=large | Portuguese café and restaurant, Bodmin\nElevate Media | https://www.facebook.com/elevatemedia0 | https://graph.facebook.com/elevatemedia0/picture?type=large | Marketing agency\nZero Saints | https://www.facebook.com/ZeroSaintsOfficial | https://graph.facebook.com/ZeroSaintsOfficial/picture?type=large | Clothing and accessories, Bodmin\nRide N Shine | https://www.facebook.com/185059401348716/ | https://graph.facebook.com/185059401348716/picture?type=large | Hand car wash and valeting\nLuís Taxis\nSoul Nails\nMira Pia\nNelson Ribeiro\nNélia Felicio Education\nVanessa Tropic"],
       ["friends_first", "Words under the first Friend (empty = hidden)", "text", "Our very first Friend"],
       ["friends_first_name", "Who was the first Friend", "text", "Elevate Media"],
+      ["footer_credit", "Website credit in the footer (empty = hidden)", "text", "Website care by AI Walay"],
+      ["footer_credit_link", "Website credit link", "url", "https://www.aiwalay.com/?utm_source=childreneatfirst&utm_medium=referral&utm_content=footer"],
       ["friends_thanks", "Thank-you line under the Friends", "text", "With gratitude, from Liliana and the children"]
     ]},
     { group: "Shop products: prices, photos, payment links", items: [
@@ -530,6 +532,7 @@
         <p class="serif" style="font-style:italic;font-size:1.15rem" data-cms="footer_tagline">Feeding children with love · Nourishing body and heart</p>
         <nav><a href="index.html#story">My story</a><a href="shop.html">Shop</a><a href="friends.html">Friends</a><a href="index.html#contact">Contact</a><a href="journal.html">Journal</a><a href="community.html">Community</a><a href="wishlist.html">Wish list</a><a class="js-donate" href="index.html#donate">Donate</a><a href="account.html">My account</a><a href="privacy.html">Privacy</a></nav>
         <nav id="socials" class="socials"></nav>
+        <a class="made" data-cms-href="footer_credit_link" href="https://www.aiwalay.com/" target="_blank" rel="noopener"><span data-cms="footer_credit">Website care by AI Walay</span></a>
         <small>&copy; ${new Date().getFullYear()} Children Eat First &middot; childreneatfirst.co.uk</small>
         <small class="credits">Photos on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> and <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> &middot; Film on <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> by Nicky Pe &middot; Payments and donations by Stripe</small>
       </div></footer>`;

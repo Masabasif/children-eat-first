@@ -2,7 +2,10 @@
 (function () {
   const SUPABASE_URL = "https://evfzjuucfdbrtyuednzu.supabase.co";
   const SUPABASE_KEY = "sb_publishable_gNCFXyR2oQwzvaekubhXAQ_spWfmrls";
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  /* if the database library cannot load, the site still shows its built-in words and links */
+  const offline = (() => { const r = { data: null, error: { message: "Could not connect. Please try again." } }, p = new Proxy(function () {}, { get: (_, k) => k === "then" ? ok => ok(r) : p, apply: () => p }); return p; })();
+  const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : offline;
+  document.documentElement.classList.add("js");
 
   const GIFTS = [["bag", "Bags", "https://images.unsplash.com/photo-1574365569389-a10d488ca3fb?auto=format&fit=crop&w=800&q=60"], ["bottle", "Bottles", "https://images.unsplash.com/photo-1605714312496-01e90cb509cc?auto=format&fit=crop&w=800&q=60"], ["mug", "Mugs", "https://images.unsplash.com/photo-1687158179173-b9f3eac1fde9?auto=format&fit=crop&w=800&q=60"], ["blanket", "Blankets", "https://images.unsplash.com/photo-1491245257527-395e9c480145?auto=format&fit=crop&w=800&q=60"], ["scarf", "Scarves", "https://images.unsplash.com/photo-1457545195570-67f207084966?auto=format&fit=crop&w=800&q=60"]];
 
@@ -29,7 +32,7 @@
       ["hero_welcome", "Welcome line", "text", "Welcome to Children Eat First."],
       ["hero_tagline", "Tagline", "text", "We feed children with love, and we nourish body and heart."],
       ["hero_image", "Background photo", "image", "https://images.unsplash.com/photo-1777458480883-506383822bb2?auto=format&fit=crop&w=1200&q=60"],
-      ["logo_image", "Logo", "image", "unnamed%203.jpg"]
+      ["logo_image", "Logo", "image", "/logo.webp"]
     ]},
     { group: "Giving amounts", items: [
       ["tier1_amount", "Gift 1 amount", "text", "£5"],
@@ -44,6 +47,7 @@
       ["tier3_short", "Gift 3 short label", "text", "a therapy session"],
       ["tier3_text", "Gift 3 description", "text", "buys a therapy session for a child who needs gentle care and healing"],
       ["tier3_image", "Gift 3 photo", "image", "https://images.unsplash.com/photo-1765913186506-a4f1ca060ced?auto=format&fit=crop&w=800&q=70"],
+      ["impact_button", "Word under each amount at the top", "text", "Give"],
       ["donate_heading", "Giving section heading", "text", "Every pound, a plate of love"],
       ["promise_text", "Note about updates", "textarea", "I will share regular updates on how gifts are used. Real care. Real dignity. Real change."],
       ["stripe_note", "Small line above the donate button", "text", "Donations are paid securely through Stripe."],
@@ -60,7 +64,7 @@
     ]},
     { group: "My story", items: [
       ["story_heading", "Heading", "text", "Who I am, and why I began"],
-      ["story_photo", "Founder photo", "image", "unnamed%202.jpg"],
+      ["story_photo", "Founder photo", "image", "/portrait.webp"],
       ["story_intro", "Opening line", "text", "Hi, my name is Liliana."],
       ["story_lead", "Lead quote", "textarea", "“I am building Children Eat First from the heart — a place where children are nourished in body and spirit, and every family is met with warmth, dignity and love.”"],
       ["story_p1", "Paragraph", "textarea", "“For years I stayed silent. But in 2026 the veil lifted fully for me.”"],
@@ -142,8 +146,10 @@
       ["shop_tee_text", "T-shirt description", "textarea", "Sage, with the golden Children Eat First script."],
       ["shop_tee_big_name", "Bigger t-shirt name", "text", "T-shirt, bigger sizes"],
       ["shop_tee_big_text", "Bigger t-shirt description", "textarea", "The same t-shirt in bigger sizes."],
-      ...GIFTS.flatMap(([k, n]) => [["shop_" + k + "_name", n + ": name (type - to hide this product)", "text", n], ["shop_" + k + "_text", n + ": description", "textarea", "From the Children Eat First gift range."]]),
+      ...GIFTS.flatMap(([k, n]) => [["shop_" + k + "_name", n + ": name (type - to hide this product)", "text", n], ["shop_" + k + "_text", n + ": description", "textarea", ""]]),
       ["shop_extra", "Extra products, one per line: Name | price | photo link | payment link | description", "textarea", ""],
+      ["shop_gifts_heading", "Heading above gifts without a price yet", "text", "More gifts, coming soon"],
+      ["shop_ask", "Question link under the t-shirt", "text", "Ask about sizes or postage"],
       ["shop_soon", "Words on gifts without a price yet", "text", "Coming soon"],
       ["shop_photo_note", "Note under the products", "textarea", "Gift photos are examples. The finished item may look different."]
     ]},
@@ -244,14 +250,14 @@
       ["site_name", "Name next to the logo", "text", "Children Eat First", ".brand span, footer .script"],
       ["nav_story", "Menu: My story", "text", "My story", '.links a[href$="#story"], footer nav a[href$="#story"]'],
       ["nav_cause", "Menu: The cause", "text", "The cause", '.links a[href$="#cause"]'],
-      ["nav_shop", "Menu: Shop", "text", "Shop", '.links a[href="shop.html"], footer nav a[href="shop.html"]'],
-      ["nav_friends", "Menu: Friends", "text", "Friends", '.links a[href="friends.html"], footer nav a[href="friends.html"]'],
+      ["nav_shop", "Menu: Shop", "text", "Shop", '.links a[href="/shop"], footer nav a[href="/shop"]'],
+      ["nav_friends", "Menu: Friends", "text", "Friends", '.links a[href="/friends"], footer nav a[href="/friends"]'],
       ["nav_contact", "Menu: Contact", "text", "Contact", '.links a[href$="#contact"], footer nav a[href$="#contact"]'],
-      ["nav_journal", "Footer: Journal", "text", "Journal", 'footer nav a[href="journal.html"]'],
-      ["nav_community", "Footer: Community", "text", "Community", 'footer nav a[href="community.html"]'],
-      ["nav_wishlist", "Footer: Wish list", "text", "Wish list", 'footer nav a[href="wishlist.html"]'],
-      ["nav_account", "Footer: My account", "text", "My account", 'footer nav a[href="account.html"]'],
-      ["nav_privacy", "Footer: Privacy", "text", "Privacy", 'footer nav a[href="privacy.html"]']
+      ["nav_journal", "Footer: Journal", "text", "Journal", 'footer nav a[href="/journal"]'],
+      ["nav_community", "Footer: Community", "text", "Community", 'footer nav a[href="/community"]'],
+      ["nav_wishlist", "Footer: Wish list", "text", "Wish list", 'footer nav a[href="/wishlist"]'],
+      ["nav_account", "Footer: My account", "text", "My account", 'footer nav a[href="/account"]'],
+      ["nav_privacy", "Footer: Privacy", "text", "Privacy", 'footer nav a[href="/privacy"]']
     ]},
     { group: "Account and privacy pages", items: [
       ["account_title", "Account: heading", "text", "Your account", "[data-page=account] .page-hero h1"],
@@ -264,7 +270,7 @@
     ]},
     { group: "Search engines", items: [
       ["seo_title", "Home: page title", "text", "Children Eat First | Feeding children with love"],
-      ["seo_description", "Home: description", "textarea", "Children Eat First, founded by Liliana DaCruz, feeds children with love and nourishes body and heart."],
+      ["seo_description", "Home: description", "textarea", "Children Eat First, founded by Liliana DaCruz, feeds children with love and nourishes body and heart. £5 buys milk and bread, £20 a nutritious meal, £80 a therapy session for a child who needs gentle care and healing."],
       ["seo_shop_title", "Shop: page title", "text", "Shop | Children Eat First"],
       ["seo_shop_description", "Shop: description", "textarea", "Children Eat First t-shirts at £14.44, or £16.44 for bigger sizes, and gifts: bags, bottles, mugs, blankets and scarves."],
       ["seo_friends_title", "Friends: page title", "text", "Friends | Children Eat First"],
@@ -312,7 +318,7 @@
     if (settingsCache) return settingsCache;
     const out = { ...DEFAULTS };
     try {
-      const { data } = await sb.from("site_settings").select("key,value");
+      const { data } = await Promise.race([sb.from("site_settings").select("key,value"), new Promise(r => setTimeout(r, 5000, {}))]);
       (data || []).forEach(r => { if (r.value !== null && r.value !== "") out[r.key] = r.value; else if (r.key in DEFAULTS && r.value === "") out[r.key] = ""; });
     } catch (e) { /* offline: defaults */ }
     settingsCache = out; return out;
@@ -331,6 +337,10 @@
   /* photos load just before they scroll into view */
   const bgIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.style.backgroundImage = e.target.__bg; bgIO.unobserve(e.target); } }), { rootMargin: "500px" });
   const lazyBg = (el, v) => { el.__bg = v; bgIO.observe(el); };
+  function donateLinks(s) {
+    const donate = safeUrl(s.donate_url);
+    document.querySelectorAll(".js-donate").forEach(a => { const url = safeUrl(s["donate_url_" + a.dataset.gift]) || donate; if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } });
+  }
   function applySettings(s) {
     applyWords(s);
     const tee = safeUrl(s.shop_tee_image), sc = document.querySelector(".shop-card");
@@ -356,8 +366,7 @@
     document.querySelectorAll("[data-bar]").forEach(el => el.style.width = Math.max(pct, 3) + "%");
     document.querySelectorAll("[data-pct]").forEach(el => el.textContent = pct + "%");
     // links
-    const donate = safeUrl(s.donate_url);
-    document.querySelectorAll(".js-donate").forEach(a => { const url = safeUrl(s["donate_url_" + a.dataset.gift]) || donate; if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } });
+    donateLinks(s);
     const shop = safeUrl(s.shop_url);
     document.querySelectorAll(".js-shop").forEach(a => { if (shop) { a.href = shop; a.target = "_blank"; a.rel = "noopener"; } });
     document.querySelectorAll(".soon").forEach(a => { if (shop) { a.classList.remove("soon"); a.removeAttribute("aria-disabled"); a.textContent = "Visit the shop"; } });
@@ -366,8 +375,13 @@
     // film
     const v = document.querySelector("[data-cms-video]");
     if (v && safeUrl(s.film_video) && v.querySelector("source")?.src !== s.film_video) { v.querySelector("source").src = s.film_video; v.load(); }
-    if (v && !v.__io && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
-      v.__io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { rootMargin: "200px" }); v.__io.observe(v);
+    if (v && !v.__io) {
+      const tg = document.querySelector(".film-toggle"), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      let want = !still;
+      const show = () => { if (tg) { tg.hidden = false; tg.textContent = v.paused ? "\u25B6" : "\u275A\u275A"; tg.setAttribute("aria-label", v.paused ? "Play film" : "Pause film"); } };
+      v.onplay = v.onpause = show; show();
+      if (tg) tg.onclick = () => { want = v.paused; want ? v.play().catch(() => {}) : v.pause(); };
+      v.__io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && want ? v.play().catch(() => {}) : v.pause()), { rootMargin: "200px" }); v.__io.observe(v);
     }
     // announcement
     const bar = document.getElementById("announce");
@@ -393,8 +407,8 @@
   /* ---------- auth ---------- */
   let current = { user: null, profile: null };
   async function refreshUser() {
-    const { data: { session } } = await sb.auth.getSession();
-    current.user = session?.user || null;
+    const { data: auth } = await sb.auth.getSession();
+    current.user = auth?.session?.user || null;
     current.profile = null;
     if (current.user) {
       const { data } = await sb.from("profiles").select("id,full_name,avatar_url,bio,role,created_at").eq("id", current.user.id).maybeSingle();
@@ -413,8 +427,8 @@
       const name = current.profile?.full_name || current.user.email;
       slot.innerHTML = `<div class="acct-menu"><button class="avatar" aria-label="My account" title="${esc(name)}">${esc(initials(name))}</button>
         <div class="acct-drop"><div class="acct-name">${esc(name)}</div>
-        <a href="account.html">My account</a><a href="wishlist.html#mine">My wish list</a>
-        ${isAdmin() ? '<a href="admin.html">Admin dashboard</a>' : ""}
+        <a href="/account">My account</a><a href="/wishlist#mine">My wish list</a>
+        ${isAdmin() ? '<a href="/admin">Admin dashboard</a>' : ""}
         <button type="button" data-signout>Sign out</button></div></div>`;
       slot.querySelector(".avatar").onclick = e => { e.stopPropagation(); slot.querySelector(".acct-menu").classList.toggle("open"); };
       slot.querySelector("[data-signout]").onclick = async () => { await sb.auth.signOut(); toast("Signed out"); location.reload(); };
@@ -431,7 +445,7 @@
       m = document.createElement("div"); m.id = "auth-modal"; m.className = "modal";
       m.innerHTML = `<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
         <button class="modal-x" aria-label="Close">&times;</button>
-        <img src="unnamed%203.jpg" alt="" class="modal-logo">
+        <img src="/icon.png" alt="" class="modal-logo">
         <h3 id="auth-title"></h3><p class="modal-sub"></p>
         <form class="stack" novalidate>
           <label data-f="name">Your name<input name="name" autocomplete="name" maxlength="80"></label>
@@ -440,9 +454,16 @@
           <button class="btn btn-primary" type="submit"></button>
           <p class="form-msg" aria-live="polite"></p>
         </form>
-        <p class="modal-links"></p><p class="meta center">See our <a href="privacy.html">privacy notice</a>.</p></div>`;
+        <p class="modal-links"></p><p class="meta center">See our <a href="/privacy">privacy notice</a>.</p></div>`;
       document.body.appendChild(m);
-      document.addEventListener("keydown", e => { if (e.key === "Escape") m.classList.remove("open"); });
+      document.addEventListener("keydown", e => {
+        if (!m.classList.contains("open")) return;
+        if (e.key === "Escape") m.classList.remove("open");
+        if (e.key !== "Tab") return;
+        const f = [...m.querySelectorAll("a,button,input")].filter(x => x.offsetParent), first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+      new MutationObserver(() => { const open = m.classList.contains("open"); if (!open && m.__was) m.__from?.focus?.(); m.__was = open; }).observe(m, { attributeFilter: ["class"] });
       m.addEventListener("click", e => { if (e.target === m || e.target.classList.contains("modal-x")) m.classList.remove("open"); });
     }
     const set = (md) => {
@@ -489,7 +510,7 @@
       } catch (err) { msg.textContent = err.message || "Something went wrong. Please try again."; }
       btn.disabled = false;
     };
-    m.classList.add("open");
+    m.__from = document.activeElement; m.classList.add("open");
     setTimeout(() => m.querySelector(m.dataset.mode === "signup" ? "input[name=name]" : "input[name=email]").focus(), 50);
   }
   function requireUser(after) { if (current.user) { after(); return true; } openAuth("signup", after); return false; }
@@ -497,7 +518,7 @@
   sb.auth.onAuthStateChange((event) => {
     if (event !== "PASSWORD_RECOVERY") return;
     try { sessionStorage.setItem("cef_recovery", "1"); } catch (e) {}
-    if (!location.pathname.includes("account")) location.href = "account.html#reset";
+    if (!location.pathname.includes("account")) location.href = "/account#reset";
     else document.dispatchEvent(new CustomEvent("cef:auth", { detail: current }));
   });
 
@@ -509,19 +530,20 @@
       const link = (href, label, key) => `<li><a href="${href}"${page === key ? ' aria-current="page"' : ""}>${label}</a></li>`;
       h.innerHTML = `<div id="announce" class="announce" hidden></div>
       <header><div class="wrap nav">
-        <a class="brand" href="index.html" aria-label="Children Eat First home"><img src="unnamed%203.jpg" alt="" data-cms-src="logo_image"><span>Children Eat First</span></a>
+        <a class="brand" href="/" aria-label="Children Eat First home"><img src="/icon.png" alt="" data-cms-src="logo_image"><span>Children Eat First</span></a>
         <button class="menu" aria-label="Menu" aria-expanded="false" type="button">&#9776;</button>
         <ul class="links">
-          ${link("index.html#story", "My story", "story")}
-          ${link("index.html#cause", "The cause", "cause")}
-          ${link("shop.html", "Shop", "shop")}
-          ${link("friends.html", "Friends", "friends")}
-          ${link("index.html#contact", "Contact", "contact")}
-          <li><a class="btn btn-primary btn-sm js-donate" href="index.html#donate">Donate</a></li>
+          ${link("/#story", "My story", "story")}
+          ${link("/#cause", "The cause", "cause")}
+          ${link("/shop", "Shop", "shop")}
+          ${link("/friends", "Friends", "friends")}
+          ${link("/#contact", "Contact", "contact")}
+          <li><a class="btn btn-primary btn-sm js-donate" href="/#donate">Donate</a></li>
           <li id="account-slot"></li>
         </ul></div></header>`;
       const menu = h.querySelector(".menu"), links = h.querySelector(".links");
-      const setMenu = open => { links.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); };
+      const setMenu = open => { links.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); menu.textContent = open ? "\u2715" : "\u2630"; };
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && links.classList.contains("open")) { setMenu(false); menu.focus(); } });
       menu.onclick = () => setMenu(!links.classList.contains("open"));
       links.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
     }
@@ -530,7 +552,7 @@
       f.innerHTML = `<footer><div class="wrap">
         <div class="script">Children Eat First</div>
         <p class="serif" style="font-style:italic;font-size:1.15rem" data-cms="footer_tagline">Feeding children with love · Nourishing body and heart</p>
-        <nav><a href="index.html#story">My story</a><a href="shop.html">Shop</a><a href="friends.html">Friends</a><a href="index.html#contact">Contact</a><a href="journal.html">Journal</a><a href="community.html">Community</a><a href="wishlist.html">Wish list</a><a class="js-donate" href="index.html#donate">Donate</a><a href="account.html">My account</a><a href="privacy.html">Privacy</a></nav>
+        <nav><a href="/#story">My story</a><a href="/shop">Shop</a><a href="/friends">Friends</a><a href="/#contact">Contact</a><a href="/journal">Journal</a><a href="/community">Community</a><a href="/wishlist">Wish list</a><a class="js-donate" href="/#donate">Donate</a><a href="/account">My account</a><a href="/privacy">Privacy</a></nav>
         <nav id="socials" class="socials"></nav>
         <a class="made" data-cms-href="footer_credit_link" href="https://www.aiwalay.com/" target="_blank" rel="noopener"><span data-cms="footer_credit">Website care by AI Walay</span></a>
         <small>&copy; ${new Date().getFullYear()} Children Eat First &middot; childreneatfirst.co.uk</small>
@@ -557,7 +579,7 @@
   }
 
   async function boot() {
-    renderChrome(); helpers();
+    renderChrome(); helpers(); donateLinks(DEFAULTS); reveal();
     const s = await loadSettings();
     applySettings(s);
     const view = document.getElementById("view");

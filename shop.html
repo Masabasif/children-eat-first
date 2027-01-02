@@ -6,10 +6,10 @@
 <title>Shop | Children Eat First</title>
 <meta name="description" content="Children Eat First t-shirts at £14.44, or £16.44 for bigger sizes, and gifts: bags, bottles, mugs, blankets and scarves.">
 <meta property="og:title" content="The Children Eat First shop">
-<meta property="og:image" content="https://www.childreneatfirst.co.uk/unnamed%202.jpg">
+<meta property="og:image" content="https://www.childreneatfirst.co.uk/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F8EFEA"><meta name="color-scheme" content="light only">
 <link rel="canonical" href="https://www.childreneatfirst.co.uk/shop">
-<link rel="icon" href="unnamed%203.jpg">
+<link rel="icon" href="/icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
@@ -22,7 +22,8 @@
     <p class="lead2">T-shirts from Children Eat First, with gifts coming very soon.</p></div></section>
   <section style="padding:3rem 0 5rem"><div class="wrap">
     <h2 class="sr">Products</h2>
-    <div class="grid3" id="products"></div>
+    <div id="products"><div id="tees"></div><div class="grid3" id="priced"></div>
+    <div id="soon" hidden><h2 class="gifts-h" data-cms="shop_gifts_heading">More gifts, coming soon</h2><div class="gifts" id="gifts"></div></div></div>
     <p class="meta center" data-cms="shop_photo_note" style="margin-top:1.4rem">Gift photos are examples. The finished item may look different.</p>
     <div class="notes">
       <div><h3>UK postage</h3><p>Added at cost. Liliana will email you the amount before posting.</p></div>
@@ -43,7 +44,7 @@
       <label>Anything else<textarea name="note" maxlength="2000"></textarea></label>
       <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
       <button class="btn btn-primary" type="submit" style="align-self:flex-start">Send my request</button>
-      <p class="meta">How we look after your details: <a href="privacy.html">privacy notice</a>.</p>
+      <p class="meta">How we look after your details: <a href="/privacy">privacy notice</a>.</p>
       <p class="form-msg" id="order-msg" aria-live="polite"></p>
     </form>
   </div></section>
@@ -60,10 +61,17 @@ document.addEventListener("cef:ready", async () => {
   const soon = i => !i.price && !i.pay && i.k !== "extra";
   const cover = i => i.img ? `<div class="cover" role="img" aria-label="${esc(i.name)}" style="background-image:url('${esc(i.img)}')"></div>`
     : `<div class="cover${i.k.startsWith("tee") ? " tee" : ""}" role="img" aria-label="${esc(i.name)}"></div>`;
-  document.getElementById("products").innerHTML = items.map(i => `<div class="card product">${cover(i)}<div class="body"><h3>${esc(i.name)}</h3>
-    <span class="p">${soon(i) ? `<span class="pill">${esc(s.shop_soon || "Coming soon")}</span>` : esc(i.price || "Price on request")}</span><p>${esc(i.text)}</p><div class="row">
+  const card = i => `<div class="card product">${cover(i)}<div class="body"><h3>${esc(i.name)}</h3>
+    <span class="p">${soon(i) ? `<span class="pill">${esc(s.shop_soon || "Coming soon")}</span>` : esc(i.price || "Price on request")}</span>${i.text ? `<p>${esc(i.text)}</p>` : ""}<div class="row">
     ${i.pay ? `<a class="btn btn-primary btn-sm" href="${esc(i.pay)}" target="_blank" rel="noopener">Buy now</a>` : ""}
-    <a class="btn ${i.pay ? "btn-soft" : "btn-primary"} btn-sm" href="#order" data-item="${esc(i.name)}">${i.pay ? "Ask a question" : i.price ? "Order" : soon(i) ? "Ask about this" : "Ask for a price"}</a></div></div></div>`).join("");
+    <a class="btn ${i.pay ? "btn-soft" : "btn-primary"} btn-sm" href="#order" data-item="${esc(i.name)}">${i.pay ? "Ask a question" : i.price ? "Order" : soon(i) ? "Ask about this" : "Ask for a price"}</a></div></div></div>`;
+  const tees = items.filter(i => i.k.startsWith("tee")), rest = items.filter(i => !i.k.startsWith("tee")), gifts = rest.filter(soon);
+  if (tees.length) document.getElementById("tees").innerHTML = `<div class="card tee-card">${cover(tees[0])}<div class="body"><h3>${esc(tees[0].name)}</h3><p>${esc(tees[0].text)}</p>
+    ${tees.map(i => `<div class="opt"><div><b>${esc(i.name)}</b><span class="p">${esc(i.price || "Price on request")}</span></div>${i.pay ? `<a class="btn btn-primary btn-sm" href="${esc(i.pay)}" target="_blank" rel="noopener" aria-label="Buy now: ${esc(i.name)}">Buy now</a>` : `<a class="btn btn-primary btn-sm" href="#order" data-item="${esc(i.name)}">Order</a>`}</div>`).join("")}
+    <a class="ask" href="#order" data-item="${esc(tees[0].name)}">${esc(s.shop_ask || "Ask a question")}</a></div></div>`;
+  document.getElementById("priced").innerHTML = rest.filter(i => !soon(i)).map(card).join("");
+  document.getElementById("gifts").innerHTML = gifts.map(card).join("");
+  document.getElementById("soon").hidden = !gifts.length;
   const form = document.getElementById("order-form"), sel = form.item, msg = document.getElementById("order-msg");
   sel.innerHTML = items.map(i => `<option>${esc(i.name)}</option>`).join("") + "<option>Something else</option>";
   const isTee = () => (items[sel.selectedIndex]?.k || "").startsWith("tee");

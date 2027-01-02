@@ -10,7 +10,7 @@
 <link rel="icon" href="unnamed%203.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
 <script src="cef.js" defer></script>
 </head>
 <body data-page="friends">
@@ -27,9 +27,9 @@
 <script>
 document.addEventListener("cef:ready", async () => {
   const { esc, safeUrl, initials } = CEF, s = await CEF.loadSettings();
-  document.getElementById("friends").innerHTML = (s.friends_list || "").split("\n").map(l => l.trim()).filter(Boolean).map((l, i) => {
+  document.getElementById("friends").innerHTML = (s.friends_list || "").split("\n").map(l => l.trim()).filter(Boolean).map(l => {
     const [name, url, logo] = l.split("|").map(x => x.trim()), n = esc(name);
-    return `<div class="friend">${safeUrl(logo) ? `<img src="${esc(logo)}" alt="">` : `<span class="avatar" aria-hidden="true">${esc(initials(name))}</span>`}${/^https?:\/\//i.test(url || "") ? `<a href="${esc(url)}" target="_blank" rel="noopener">${n}</a>` : n}${i ? "" : (s.friends_first ? `<small>${esc(s.friends_first)}</small>` : "")}</div>`;
+    return `<div class="friend">${safeUrl(logo) ? `<img src="${esc(logo)}" alt="">` : `<span class="avatar" aria-hidden="true">${esc(initials(name))}</span>`}${/^https?:\/\//i.test(url || "") ? `<a href="${esc(url)}" target="_blank" rel="noopener">${n}</a>` : n}${s.friends_first && name.toLowerCase() === (s.friends_first_name || "").trim().toLowerCase() ? `<small>${esc(s.friends_first)}</small>` : ""}</div>`;
   }).join("");
 });
 </script>

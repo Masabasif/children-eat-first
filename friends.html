@@ -26,10 +26,10 @@
 <div id="site-footer"></div>
 <script>
 document.addEventListener("cef:ready", async () => {
-  const { esc } = CEF, s = await CEF.loadSettings();
+  const { esc, safeUrl, initials } = CEF, s = await CEF.loadSettings();
   document.getElementById("friends").innerHTML = (s.friends_list || "").split("\n").map(l => l.trim()).filter(Boolean).map((l, i) => {
-    const [name, url] = l.split("|").map(x => x.trim()), n = esc(name);
-    return `<div class="friend">${/^https?:\/\//i.test(url || "") ? `<a href="${esc(url)}" target="_blank" rel="noopener">${n}</a>` : n}${i ? "" : "<small>Our first Friend</small>"}</div>`;
+    const [name, url, logo] = l.split("|").map(x => x.trim()), n = esc(name);
+    return `<div class="friend">${safeUrl(logo) ? `<img src="${esc(logo)}" alt="">` : `<span class="avatar" aria-hidden="true">${esc(initials(name))}</span>`}${/^https?:\/\//i.test(url || "") ? `<a href="${esc(url)}" target="_blank" rel="noopener">${n}</a>` : n}${i ? "" : (s.friends_first ? `<small>${esc(s.friends_first)}</small>` : "")}</div>`;
   }).join("");
 });
 </script>

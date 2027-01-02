@@ -37,6 +37,7 @@ body{font-size:15px;background:#FBF5F2}
 .kpi small{color:var(--cocoa-soft);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
 .kpi b{display:block;font-family:"Cormorant Garamond",serif;font-size:2.3rem;font-weight:600;line-height:1.1;margin-top:.3rem}
 .kpi span{font-size:.8rem;color:var(--sage)}
+.panel{overflow-x:auto}
 table.t{width:100%;border-collapse:collapse;font-size:.9rem}
 table.t th{text-align:left;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cocoa-soft);padding:.6rem .5rem;border-bottom:1px solid var(--blush-2)}
 table.t td{padding:.7rem .5rem;border-bottom:1px solid #F6EDE9;vertical-align:top}
@@ -89,7 +90,7 @@ const { sb, esc, fmtDate, ago, toast, md, safeUrl } = CEF;
 const app = document.getElementById("app");
 const NAV = [
   ["overview", "Overview"], ["content", "Website content"], ["journal", "Journal & blog"], ["comments", "Comments"],
-  ["community", "Community threads"], ["wishes", "Wish list"], ["receipts", "Receipts"], ["members", "Members"],
+  ["community", "Community threads"], ["wishes", "Wish list"], ["receipts", "Gift updates"], ["members", "Members"],
   ["inbox", "Inbox & subscribers"], ["team", "Admins & help"]];
 let view = (location.hash.slice(1) || "overview").split("/")[0], counts = {};
 
@@ -211,7 +212,7 @@ const VIEWS = {
       <div class="kpi"><small>Wishes saved</small><b>${wl.count ?? 0}</b><span>across all members</span></div>
       <div class="kpi"><small>Comments</small><b>${com.count ?? 0}</b><span>${counts.comments || 0} this week</span></div>
       <div class="kpi"><small>Threads</small><b>${thr.count ?? 0}</b><span>community conversations</span></div>
-      <div class="kpi"><small>Journal posts</small><b>${pos.count ?? 0}</b><span>${rec.count ?? 0} receipts posted</span></div>
+      <div class="kpi"><small>Journal posts</small><b>${pos.count ?? 0}</b><span>${rec.count ?? 0} gift updates</span></div>
       <div class="kpi"><small>Messages</small><b>${msg.count ?? 0}</b><span>${counts.inbox || 0} unread</span></div></div>
       <div class="fgrid">
       <div class="panel"><h3>Latest comments</h3><div class="feed">${(rc || []).map(x => `<div><b>${esc(x.profiles?.full_name || "Friend")}</b> on <a href="journal.html?p=${encodeURIComponent(x.posts?.slug || "")}" target="_blank">${esc(x.posts?.title || "")}</a> <span class="meta">&middot; ${ago(x.created_at)}</span><br>${esc(x.body.slice(0, 120))}</div>`).join("") || '<p class="meta">No comments yet.</p>'}</div></div>
@@ -226,7 +227,7 @@ const VIEWS = {
   },
 
   async content() {
-    head("Website content", "Edit every word, image, link and amount on the website. Changes go live as soon as you save.",
+    head("Website content", "Edit every word, image, link and amount on the website. Changes go live as soon as you save. Empty a box to hide that line or photo.",
       `<a class="btn btn-soft btn-sm" href="index.html" target="_blank">Open website &#8599;</a>`);
     const s = await CEF.loadSettings();
     pane(`<div class="f" style="margin-bottom:1rem"><label for="find">Find something to edit</label><input type="search" id="find" placeholder="For example: mug, donate, privacy"></div><form id="cf">${CEF.SETTINGS.map((g, i) => `<details class="acc" ${i === 0 ? "open" : ""}><summary>${esc(g.group)}</summary><div class="in"><div class="fgrid">
@@ -259,7 +260,7 @@ const VIEWS = {
   },
 
   async journal() {
-    head("Journal & blog", "Write stories, updates and receipts posts. Use Draft to save privately, Published to show on the website.",
+    head("Journal & blog", "Write stories, letters and updates. Use Draft to save privately, Published to show on the website.",
       `<button class="btn btn-primary btn-sm" id="np" type="button">+ New post</button>`);
     document.getElementById("np").onclick = () => editPost(null);
     const { data } = await sb.from("posts").select("id,slug,title,category,status,published_at,views,updated_at,comments(count)").order("created_at", { ascending: false });
@@ -341,21 +342,21 @@ const VIEWS = {
   },
 
   async receipts() {
-    head("Receipts", "“I will post every receipt.” Add what was bought, the amount, and a photo of the receipt.",
-      `<button class="btn btn-primary btn-sm" id="nr" type="button">+ Add receipt</button>`);
+    head("Gift updates", "Share how gifts are used. The section appears on the home page once you add your first update.",
+      `<button class="btn btn-primary btn-sm" id="nr" type="button">+ Add update</button>`);
     document.getElementById("nr").onclick = () => editReceipt(null);
     const { data } = await sb.from("receipts").select("*").order("spent_on", { ascending: false });
     window.__receipts = data || [];
     const total = (data || []).reduce((a, r) => a + (+r.amount || 0), 0);
-    pane(`<div class="kpis"><div class="kpi"><small>Receipts posted</small><b>${(data || []).length}</b></div><div class="kpi"><small>Total spent on children</small><b>${money(total)}</b></div></div>
+    pane(`<div class="kpis"><div class="kpi"><small>Updates shared</small><b>${(data || []).length}</b></div><div class="kpi"><small>Total of the amounts added</small><b>${money(total)}</b></div></div>
       <div class="panel"><table class="t"><thead><tr><th>What</th><th>Amount</th><th>Date</th><th class="hide-m">Photo</th><th></th></tr></thead><tbody>
       ${(data || []).map(r => `<tr><td><b>${esc(r.title)}</b><div class="meta" style="font-size:.8rem">${esc(r.note || "")}</div></td><td>${money(r.amount)}</td><td>${fmtDate(r.spent_on)}</td>
       <td class="hide-m">${safeUrl(r.image_url) ? `<a href="${esc(r.image_url)}" target="_blank">View</a>` : ""}</td>
       <td><div class="acts"><button data-e="${r.id}" type="button">Edit</button><button class="danger" data-d="${r.id}" type="button">Delete</button></div></td></tr>`).join("")
-      || '<tr><td colspan="5" class="meta">No receipts yet. When you spend donations, add each receipt here and it appears on the website.</td></tr>'}</tbody></table></div>`);
+      || '<tr><td colspan="5" class="meta">No updates yet. Add one whenever you would like to share how gifts are helping.</td></tr>'}</tbody></table></div>`);
     const P = document.getElementById("pane");
     P.querySelectorAll("[data-e]").forEach(b => b.onclick = () => editReceipt(b.dataset.e));
-    P.querySelectorAll("[data-d]").forEach(b => b.onclick = async () => { if (!confirm("Delete this receipt?")) return; await sb.from("receipts").delete().eq("id", b.dataset.d); VIEWS.receipts(); });
+    P.querySelectorAll("[data-d]").forEach(b => b.onclick = async () => { if (!confirm("Delete this update?")) return; await sb.from("receipts").delete().eq("id", b.dataset.d); VIEWS.receipts(); });
   },
 
   async members() {
@@ -395,10 +396,10 @@ const VIEWS = {
       <table class="t"><tbody>${(data || []).map(a => `<tr><td>${esc(a.email)}</td><td style="width:1%"><div class="acts"><button class="danger" data-d="${esc(a.email)}" type="button">Remove</button></div></td></tr>`).join("")}</tbody></table>
       <form id="ai" style="display:flex;gap:.6rem;margin-top:1rem" class="f"><input type="email" name="email" placeholder="name@example.com" required><button class="btn btn-primary btn-sm">Add admin</button></form></div>
       <div class="panel"><h3>How to use this dashboard</h3><div class="prose" style="font-size:.93rem">
-      <p><b>Website content</b>: change any text, image, amount or link on the home page. Press <i>Save all changes</i> and refresh the website.</p>
+      <p><b>Website content</b>: change any text, photo, amount or link on any page. Empty a box to hide it. Press <i>Save all changes</i> and refresh the website.</p>
       <p><b>Journal & blog</b>: write stories with headings, bold, links and images. Save as Draft to keep it private, Publish to show it.</p>
       <p><b>Comments & Community</b>: reply to Friends (your replies show a Children Eat First badge), hide or delete anything unkind, pin or lock threads.</p>
-      <p><b>Wish list & Receipts</b>: add what children need and post every receipt with a photo.</p>
+      <p><b>Wish list & Gift updates</b>: add what children need, and share how gifts are used whenever you are ready.</p>
       <p><b>Members & Inbox</b>: see everyone who joined, read messages and export lists to CSV.</p></div></div></div>`);
     document.getElementById("ai").onsubmit = async e => { e.preventDefault(); const email = e.target.email.value.trim().toLowerCase();
       const { error } = await sb.from("admin_invites").insert({ email }); if (error) { toast(error.message, "err"); return; } toast("Admin added"); VIEWS.team(); };
@@ -422,7 +423,7 @@ async function editPost(id) {
   let p = { title: "", slug: "", excerpt: "", body: "", cover_url: "", category: "Journal", status: "draft" };
   if (id) { const { data } = await sb.from("posts").select("*").eq("id", id).single(); p = data; }
   const m = modal(id ? "Edit post" : "New post", `<div class="fgrid">${f("title", "Title", p.title, "text", "full")}${f("slug", "Web address (slug)", p.slug)}
-    <div class="f"><label>Category</label><input name="category" list="cats" value="${esc(p.category || "")}"><datalist id="cats"><option>Journal</option><option>Receipts</option><option>Letters</option><option>News</option></datalist></div>
+    <div class="f"><label>Category</label><input name="category" list="cats" value="${esc(p.category || "")}"><datalist id="cats"><option>Journal</option><option>Updates</option><option>Letters</option><option>News</option></datalist></div>
     ${f("excerpt", "Short summary (shown on cards)", p.excerpt, "textarea", "full")}<div class="full">${imgField("cover_url", p.cover_url, "Cover image")}</div>
     <div class="full editor"><div class="f"><label>Story (Markdown supported)</label><div class="mdtools">
       <button type="button" data-md="## ">H2</button><button type="button" data-md="**" data-w>B</button><button type="button" data-md="*" data-w><i>I</i></button><button type="button" data-md="> ">Quote</button><button type="button" data-md="- ">List</button><button type="button" data-link>Link</button><label class="mdtools" style="margin:0"><button type="button" onclick="this.nextElementSibling.click()">Image</button><input type="file" accept="image/*" hidden id="bimg"></label></div>
@@ -458,12 +459,12 @@ function editWish(id) {
 }
 function editReceipt(id) {
   const r = id ? window.__receipts.find(x => x.id === id) : { title: "", amount: "", spent_on: new Date().toISOString().slice(0, 10), note: "", image_url: "" };
-  modal(id ? "Edit receipt" : "Add receipt", `<div class="fgrid">${f("title", "What was bought", r.title, "text", "full")}${f("amount", "Amount (£)", r.amount, "number")}${f("spent_on", "Date", r.spent_on, "date")}
-    ${f("note", "Note (where it went, who it helped, with permission)", r.note, "textarea", "full")}<div class="full">${imgField("image_url", r.image_url, "Receipt photo")}</div></div>`,
+  modal(id ? "Edit update" : "Add update", `<div class="fgrid">${f("title", "What gifts helped with", r.title, "text", "full")}${f("amount", "Amount (£, optional)", r.amount, "number")}${f("spent_on", "Date", r.spent_on, "date")}
+    ${f("note", "Note (where it went, who it helped, with permission)", r.note, "textarea", "full")}<div class="full">${imgField("image_url", r.image_url, "Photo (optional, no photos of children)")}</div></div>`,
     async fd => {
       const o = Object.fromEntries(fd); o.amount = o.amount === "" ? null : +o.amount; if (!o.spent_on) o.spent_on = null;
       const { error } = id ? await sb.from("receipts").update(o).eq("id", id) : await sb.from("receipts").insert(o);
-      if (error) { toast(error.message, "err"); return false; } toast("Receipt saved"); VIEWS.receipts();
+      if (error) { toast(error.message, "err"); return false; } toast("Update saved"); VIEWS.receipts();
     });
 }
 

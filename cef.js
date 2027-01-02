@@ -43,9 +43,10 @@
       ["tier3_amount", "Gift 3 amount", "text", "£80"],
       ["tier3_short", "Gift 3 short label", "text", "a therapy session"],
       ["tier3_text", "Gift 3 description", "text", "buys a therapy session for a child who needs gentle care and healing"],
-      ["tier3_image", "Gift 3 photo", "image", "https://images.unsplash.com/photo-1777458480883-506383822bb2?auto=format&fit=crop&w=800&q=70"],
+      ["tier3_image", "Gift 3 photo", "image", "https://images.unsplash.com/photo-1765913186506-a4f1ca060ced?auto=format&fit=crop&w=800&q=70"],
       ["donate_heading", "Giving section heading", "text", "Every pound, a plate of love"],
-      ["promise_text", "Receipt promise", "textarea", "“I will post every receipt. Real care. Real dignity. Real change.”"]
+      ["promise_text", "Note about updates", "textarea", "I will share regular updates on how gifts are used. Real care. Real dignity. Real change."],
+      ["stripe_note", "Small line under the progress bar", "text", "Donations are paid securely through Stripe."]
     ]},
     { group: "My story", items: [
       ["story_heading", "Heading", "text", "Who I am, and why I began"],
@@ -81,7 +82,7 @@
     { group: "Vision", items: [
       ["vision_heading", "Heading", "text", "We start locally, then grow"],
       ["step1_title", "Step 1 title", "text", "Begin at home"],
-      ["step1_text", "Step 1 text", "textarea", "“Local families first, then wherever the orchard calls.” One table, one family, one receipt at a time."],
+      ["step1_text", "Step 1 text", "textarea", "“Local families first, then wherever the orchard calls.” One table, one family at a time."],
       ["step2_title", "Step 2 title", "text", "Grow together"],
       ["step2_text", "Step 2 text", "textarea", "Alone I can’t change the world, but with collaboration, with Friends of Children Eat First, we can."],
       ["step3_title", "Step 3 title", "text", "Go face to face"],
@@ -92,21 +93,24 @@
       ["friends_heading", "Heading", "text", "Become a Friend of Children Eat First"],
       ["faq1_q", "Question 1", "text", "Where does my money go?"],
       ["faq1_a", "Answer 1", "textarea", "£5 buys the essentials, milk and bread. £20 buys the essentials for a nutritious meal. £80 buys a therapy session for a child who needs gentle care and healing."],
-      ["faq2_q", "Question 2", "text", "How will I know my gift was used?"],
-      ["faq2_a", "Answer 2", "textarea", "“I will post every receipt. Real care. Real dignity. Real change.” Every receipt appears in the Receipts section of this site."],
       ["faq3_q", "Question 3", "text", "Is it only about food?"],
       ["faq3_a", "Answer 3", "textarea", "No. Children Eat First is about everything else children lack too: nourishing them emotionally and helping them grow strong in mind and heart, face to face."],
       ["faq4_q", "Question 4", "text", "Where does Children Eat First work?"],
-      ["faq4_a", "Answer 4", "textarea", "We start locally, then grow. The bigger dream is to one day go face to face to children in places like Africa, Afghanistan, Gaza, or wherever the place is calling."]
+      ["faq4_a", "Answer 4", "textarea", "We start locally, then grow. The bigger dream is to one day go face to face to children in places like Africa, Afghanistan, Gaza, or wherever the place is calling."],
+      ["faq2_q", "Extra question (empty = hidden)", "text", ""],
+      ["faq2_a", "Extra answer", "textarea", ""],
+      ["faq5_q", "Another extra question (empty = hidden)", "text", ""],
+      ["faq5_a", "Another extra answer", "textarea", ""]
     ]},
-    { group: "Receipts & shop", items: [
-      ["receipts_intro", "Receipts introduction", "textarea", "Every gift is spent on children, and every receipt is shared here. You will see what was bought and how it helped, always with care for each family’s privacy and dignity."],
+    { group: "Gift updates & shop", items: [
+      ["receipts_intro", "Gift updates introduction (shows once you add an update)", "textarea", "What your gifts have made possible, shared with care for each family’s privacy and dignity."],
       ["shop_heading", "Shop heading", "text", "The shop"],
       ["shop_text", "Shop text", "textarea", "Soft sage t-shirts with the golden Children Eat First script. And gifts too: bags, bottles, mugs, blankets and scarves."],
       ["footer_tagline", "Footer tagline", "text", "Feeding children with love · Nourishing body and heart"]
     ]},
     { group: "Friends of Children Eat First", items: [
-      ["friends_list", "Friends, one per line. To add a link: Name | https://their-website", "textarea", "Elevate Media"]
+      ["friends_list", "Friends, one per line: Name | https://their-website | logo picture link (website and logo are optional)", "textarea", "Elevate Media"],
+      ["friends_first", "Small words under the first Friend", "text", "Our first Friend"]
     ]},
     { group: "Shop products: prices, photos, payment links", items: [
       ["shop_tee_price", "T-shirt price", "text", "£14.44"],
@@ -143,7 +147,20 @@
       ["order_button", "Order form button", "text", "Send my request", "#order-form button"],
       ["shop_home_button", "Home page shop button", "text", "Visit the shop", "#shop .js-shop"]
     ]},
+    { group: "Home: more photos", items: [
+      ["step1_image", "Vision step 1", "image", "https://images.pexels.com/photos/4198049/pexels-photo-4198049.jpeg?auto=compress&cs=tinysrgb&w=800"],
+      ["step2_image", "Vision step 2", "image", "https://images.pexels.com/photos/9630204/pexels-photo-9630204.jpeg?auto=compress&cs=tinysrgb&w=800"],
+      ["step3_image", "Vision step 3", "image", "https://images.pexels.com/photos/33770621/pexels-photo-33770621.jpeg?auto=compress&cs=tinysrgb&w=800"],
+      ["way1_image", "Way 1, Give", "image", "https://images.pexels.com/photos/4964485/pexels-photo-4964485.jpeg?auto=compress&cs=tinysrgb&w=800"],
+      ["way2_image", "Way 2, Join", "image", "https://images.pexels.com/photos/6633452/pexels-photo-6633452.jpeg?auto=compress&cs=tinysrgb&w=800"],
+      ["way3_image", "Way 3, Share", "image", "https://images.pexels.com/photos/7784602/pexels-photo-7784602.jpeg?auto=compress&cs=tinysrgb&w=800"],
+      ["way4_image", "Way 4, Talk with us", "image", "https://images.pexels.com/photos/8790886/pexels-photo-8790886.jpeg?auto=compress&cs=tinysrgb&w=800"],
+      ["contact_image", "Above the contact form", "image", "https://images.pexels.com/photos/9700837/pexels-photo-9700837.jpeg?auto=compress&cs=tinysrgb&w=800"],
+      ["vision_image", "Vision background", "image", "https://images.unsplash.com/photo-1659787704391-d98510483feb?auto=format&fit=crop&w=1200&q=45"]
+    ]},
     { group: "Page header photos", items: [
+      ["page_account_image", "My account", "image", "https://images.pexels.com/photos/6633452/pexels-photo-6633452.jpeg?auto=compress&cs=tinysrgb&w=1400"],
+      ["page_privacy_image", "Privacy", "image", "https://images.pexels.com/photos/9700837/pexels-photo-9700837.jpeg?auto=compress&cs=tinysrgb&w=1400"],
       ["page_shop_image", "Shop", "image", "https://images.unsplash.com/photo-1491245257527-395e9c480145?auto=format&fit=crop&w=1400&q=60"],
       ["page_friends_image", "Friends", "image", "https://images.unsplash.com/photo-1547573854-74d2a71d0826?auto=format&fit=crop&w=1400&q=60"],
       ["page_journal_image", "Journal", "image", "https://images.unsplash.com/photo-1568051417544-7be7671f4c2a?auto=format&fit=crop&w=1400&q=60"],
@@ -155,8 +172,6 @@
     { group: "Home: small headings and buttons", items: [
       ["btn_donate", "Donate buttons", "text", "Donate", ".hero .js-donate, .links .js-donate, footer nav .js-donate, .way .js-donate, [data-page=friends] main .js-donate, .promise .btn"],
       ["btn_shop", "Shop button at the top", "text", "Shop", ".hero .js-shop"],
-      ["impact4_title", "Fourth promise, big word", "text", "Every", ".impact .wrap > div:nth-child(4) b"],
-      ["impact4_text", "Fourth promise, small words", "text", "receipt posted", ".impact .wrap > div:nth-child(4) span"],
       ["story_eyebrow", "My story", "text", "My story", "#story .eyebrow"],
       ["simple1", "My story, tag 1", "text", "No brand", ".simple span:nth-child(1)"],
       ["simple2", "My story, tag 2", "text", "No courses", ".simple span:nth-child(2)"],
@@ -171,7 +186,7 @@
       ["friends_eyebrow", "Get involved, small heading", "text", "Alone I can’t, together we can", "#friends .eyebrow"],
       ["friends_intro", "Get involved, sentence before the Friends link", "text", "Elevate Media is our first Friend. ", "#friends .intro"],
       ["way1_title", "Way 1 title", "text", "Give", ".way:nth-child(1) h3"],
-      ["way1_text", "Way 1 text", "textarea", "Every gift goes to children, and every receipt is shared.", ".way:nth-child(1) p"],
+      ["way1_text", "Way 1 text", "textarea", "Every gift goes to children.", ".way:nth-child(1) p"],
       ["way2_title", "Way 2 title", "text", "Join", ".way:nth-child(2) h3"],
       ["way2_text", "Way 2 text", "textarea", "Create a free account to comment, start threads and keep a wish list.", ".way:nth-child(2) p"],
       ["way2_button", "Way 2 button", "text", "Become a Friend", "#join-btn"],
@@ -179,13 +194,18 @@
       ["way3_text", "Way 3 text", "textarea", "Tell one person about Children Eat First. That is how every orchard begins.", ".way:nth-child(3) p"],
       ["way4_title", "Way 4 title", "text", "Talk with us", ".way:nth-child(4) h3"],
       ["way4_text", "Way 4 text", "textarea", "Ask questions, share ideas and meet other Friends in the community.", ".way:nth-child(4) p"],
-      ["receipts_eyebrow", "Receipts, small heading", "text", "Open hands, open books", "#receipts .eyebrow"],
-      ["receipts_heading", "Receipts heading", "text", "Receipts", "#receipts h2"]
+      ["way3_button", "Way 3 button", "text", "Share", "#share"],
+      ["way4_button", "Way 4 button", "text", "Community", ".way:nth-child(4) .btn"],
+      ["friends_link", "Get involved, Friends link", "text", "Meet the Friends", "#friends .intro a"],
+      ["shop_donate_button", "Shop section, second button", "text", "Donate instead", "#shop .js-donate"],
+      ["film_credit", "Film credit", "text", "Film: Nicky Pe, Pexels", ".film .credit"],
+      ["receipts_eyebrow", "Gift updates, small heading", "text", "With open hands", "#updates .eyebrow"],
+      ["receipts_heading", "Gift updates heading", "text", "How gifts are used", "#updates h2"]
     ]},
     { group: "Newsletter and contact", items: [
       ["news_eyebrow", "Small heading", "text", "Stay close", "#contact .eyebrow"],
       ["news_heading", "Newsletter heading", "text", "Letters from the orchard", "#contact h2"],
-      ["news_intro", "Newsletter introduction", "textarea", "Receive news, receipts and stories by email. No noise.", "#contact .intro"],
+      ["news_intro", "Newsletter introduction", "textarea", "Receive news and stories by email. No noise.", "#contact .intro"],
       ["news_button", "Newsletter button", "text", "Join", "#newsletter button"],
       ["contact_heading", "Contact form heading", "text", "Write to Liliana", "#contact .compose h3, [data-page=friends] .cta .btn-primary"],
       ["contact_button", "Contact form button", "text", "Send message", "#contact-form button"]
@@ -199,7 +219,7 @@
       ["community_eyebrow", "Community: small heading", "text", "Friends of Children Eat First", "[data-page=community] .page-hero .eyebrow"],
       ["community_title", "Community: heading", "text", "Community", "[data-page=community] .page-hero h1"],
       ["community_intro", "Community: introduction", "textarea", "A gentle place to ask, share ideas and meet the people helping children eat first.", "[data-page=community] .page-hero .lead2"],
-      ["journal_intro", "Journal: introduction", "textarea", "Letters, stories and receipts from Children Eat First. Real care. Real dignity. Real change.", "[data-page=journal] .page-hero .lead2"],
+      ["journal_intro", "Journal: introduction", "textarea", "Letters and stories from Children Eat First. Real care. Real dignity. Real change.", "[data-page=journal] .page-hero .lead2"],
       ["journal_give_text", "Journal: line above the Donate button in each story", "text", "If this calls you, give what feels true.", "[data-page=journal] .promise p"],
       ["wishlist_eyebrow", "Wish list: small heading", "text", "The children's wish list", "[data-page=wishlist] .page-hero .eyebrow"],
       ["wishlist_title", "Wish list: heading", "text", "Carry a wish", "[data-page=wishlist] .page-hero h1"],
@@ -211,14 +231,35 @@
       ["nav_cause", "Menu: The cause", "text", "The cause", '.links a[href$="#cause"]'],
       ["nav_shop", "Menu: Shop", "text", "Shop", '.links a[href="shop.html"], footer nav a[href="shop.html"]'],
       ["nav_friends", "Menu: Friends", "text", "Friends", '.links a[href="friends.html"], footer nav a[href="friends.html"]'],
-      ["nav_contact", "Menu: Contact", "text", "Contact", '.links a[href$="#contact"], footer nav a[href$="#contact"]']
+      ["nav_contact", "Menu: Contact", "text", "Contact", '.links a[href$="#contact"], footer nav a[href$="#contact"]'],
+      ["nav_journal", "Footer: Journal", "text", "Journal", 'footer nav a[href="journal.html"]'],
+      ["nav_community", "Footer: Community", "text", "Community", 'footer nav a[href="community.html"]'],
+      ["nav_wishlist", "Footer: Wish list", "text", "Wish list", 'footer nav a[href="wishlist.html"]'],
+      ["nav_account", "Footer: My account", "text", "My account", 'footer nav a[href="account.html"]'],
+      ["nav_privacy", "Footer: Privacy", "text", "Privacy", 'footer nav a[href="privacy.html"]']
+    ]},
+    { group: "Account and privacy pages", items: [
+      ["account_title", "Account: heading", "text", "Your account", "[data-page=account] .page-hero h1"],
+      ["account_intro", "Account: introduction", "textarea", "Sign in to comment, start conversations in the community and keep your own wish list.", "[data-page=account] h1 + .lead2"],
+      ["privacy_title", "Privacy: heading", "text", "Privacy notice", "[data-page=privacy] .page-hero h1"],
+      ["privacy_intro", "Privacy: introduction", "textarea", "What we collect, why, and the choices you have.", "[data-page=privacy] .lead2"]
     ]},
     { group: "Privacy notice", items: [
       ["privacy_text", "Your own privacy notice. Leave empty to keep the current one. Start a line with ## for a heading or - for a list", "textarea", ""]
     ]},
     { group: "Search engines", items: [
-      ["seo_title", "Page title", "text", "Children Eat First | Feeding children with love"],
-      ["seo_description", "Description", "textarea", "Children Eat First, founded by Liliana DaCruz, feeds children with love and nourishes body and heart."]
+      ["seo_title", "Home: page title", "text", "Children Eat First | Feeding children with love"],
+      ["seo_description", "Home: description", "textarea", "Children Eat First, founded by Liliana DaCruz, feeds children with love and nourishes body and heart."],
+      ["seo_shop_title", "Shop: page title", "text", "Shop | Children Eat First"],
+      ["seo_shop_description", "Shop: description", "textarea", "Children Eat First t-shirts at £14.44, or £16.44 for bigger sizes, and gifts: bags, bottles, mugs, blankets and scarves."],
+      ["seo_friends_title", "Friends: page title", "text", "Friends | Children Eat First"],
+      ["seo_friends_description", "Friends: description", "textarea", "The people and businesses who support Children Eat First. Elevate Media is our first Friend."],
+      ["seo_journal_title", "Journal: page title", "text", "Journal | Children Eat First"],
+      ["seo_journal_description", "Journal: description", "textarea", "Stories and letters from Children Eat First."],
+      ["seo_community_title", "Community: page title", "text", "Community | Children Eat First"],
+      ["seo_community_description", "Community: description", "textarea", "Meet the Friends of Children Eat First. Ask, share and talk together."],
+      ["seo_wishlist_title", "Wish list: page title", "text", "Wish list | Children Eat First"],
+      ["seo_wishlist_description", "Wish list: description", "textarea", "The children’s wish list. Save a wish, share it, and give when it feels true."]
     ]}
   ];
   const DEFAULTS = {};
@@ -268,7 +309,7 @@
     if (t) { if (t.textContent.trim() !== v.trim()) t.textContent = v.trim() + " "; } else if (!el.children.length && el.textContent !== v) el.textContent = v;
   }
   function applyWords(s) {
-    BOUND.forEach(([k, , , , sel]) => { if (s[k]) document.querySelectorAll(sel).forEach(el => setWords(el, s[k])); });
+    BOUND.forEach(([k, , , , sel]) => document.querySelectorAll(sel).forEach(el => { if (s[k]) setWords(el, s[k]); else el.hidden = true; }));
     const hero = document.querySelector(".page-hero"), img = safeUrl(s["page_" + document.body.dataset.page + "_image"]);
     if (hero && img) { hero.classList.add("photo"); hero.style.backgroundImage = `linear-gradient(180deg,rgba(248,239,234,.8),rgba(248,239,234,.94)),url("${img.replace(/"/g, "%22")}")`; }
   }
@@ -277,10 +318,11 @@
     const tee = safeUrl(s.shop_tee_image), sc = document.querySelector(".shop-card");
     if (tee && sc) { sc.style.background = `url("${tee.replace(/"/g, "%22")}") center/cover no-repeat`; }
     const fv = document.querySelector("[data-cms-video]"); if (fv && safeUrl(s.film_poster)) fv.poster = s.film_poster;
-    document.querySelectorAll("[data-cms]").forEach(el => { const v = s[el.dataset.cms]; if (v !== undefined && v !== "") el.textContent = v; });
-    document.querySelectorAll("[data-cms-br]").forEach(el => { const v = s[el.dataset.cmsBr]; if (v) el.innerHTML = nl2br(v); });
-    document.querySelectorAll("[data-cms-src]").forEach(el => { const v = safeUrl(s[el.dataset.cmsSrc]); if (v) el.src = v; });
-    document.querySelectorAll("[data-cms-bg]").forEach(el => { const v = safeUrl(s[el.dataset.cmsBg]); if (v) el.style.backgroundImage = `url("${v.replace(/"/g, "%22")}")`; });
+    document.querySelectorAll("[data-cms]").forEach(el => { const v = s[el.dataset.cms]; if (v) el.textContent = v; else if (v === "") el.hidden = true; });
+    document.querySelectorAll(".faq details").forEach(d => { d.hidden = !s[d.querySelector("summary").dataset.cms]; });
+    document.querySelectorAll("[data-cms-br]").forEach(el => { const v = s[el.dataset.cmsBr]; if (v) el.innerHTML = nl2br(v); else el.hidden = true; });
+    document.querySelectorAll("[data-cms-src]").forEach(el => { const v = safeUrl(s[el.dataset.cmsSrc]); if (v) el.src = v; else el.hidden = true; });
+    document.querySelectorAll("[data-cms-bg]").forEach(el => { const v = safeUrl(s[el.dataset.cmsBg]); if (v) el.style.backgroundImage = `url("${v.replace(/"/g, "%22")}")`; else el.hidden = true; });
     document.querySelectorAll("[data-cms-hero]").forEach(el => { const v = safeUrl(s[el.dataset.cmsHero]); if (v) el.style.backgroundImage = `linear-gradient(180deg,rgba(248,239,234,.78),rgba(248,239,234,.93) 70%,var(--blush)),url("${v.replace(/"/g, "%22")}")`; });
     const raised = parseFloat(s.raised_amount) || 0, goal = parseFloat(s.goal_amount) || 0;
     const pct = goal ? Math.min(100, Math.round(raised / goal * 100)) : 0;
@@ -310,10 +352,9 @@
         bar.innerHTML = link ? `<a href="${esc(link)}">${esc(s.announcement_text)} &rarr;</a>` : esc(s.announcement_text);
       } else bar.hidden = true;
     }
-    if (document.body.dataset.page === "home") {
-      if (s.seo_title) document.title = s.seo_title;
-      const m = document.querySelector('meta[name="description"]'); if (m && s.seo_description) m.content = s.seo_description;
-    }
+    const pg = document.body.dataset.page, seo = pg === "home" ? "seo_" : "seo_" + pg + "_";
+    if (s[seo + "title"]) document.title = s[seo + "title"];
+    const m = document.querySelector('meta[name="description"]'); if (m && s[seo + "description"]) m.content = s[seo + "description"];
     // socials
     const soc = document.getElementById("socials");
     if (soc) {
@@ -375,6 +416,7 @@
         </form>
         <p class="modal-links"></p><p class="meta center">See our <a href="privacy.html">privacy notice</a>.</p></div>`;
       document.body.appendChild(m);
+      document.addEventListener("keydown", e => { if (e.key === "Escape") m.classList.remove("open"); });
       m.addEventListener("click", e => { if (e.target === m || e.target.classList.contains("modal-x")) m.classList.remove("open"); });
     }
     const set = (md) => {
@@ -462,10 +504,10 @@
       f.innerHTML = `<footer><div class="wrap">
         <div class="script">Children Eat First</div>
         <p class="serif" style="font-style:italic;font-size:1.15rem" data-cms="footer_tagline">Feeding children with love · Nourishing body and heart</p>
-        <nav><a href="index.html#story">My story</a><a href="shop.html">Shop</a><a href="friends.html">Friends</a><a href="index.html#contact">Contact</a><a href="journal.html">Journal</a><a href="community.html">Community</a><a href="wishlist.html">Wish list</a><a href="index.html#receipts">Receipts</a><a class="js-donate" href="index.html#donate">Donate</a><a href="account.html">My account</a><a href="privacy.html">Privacy</a></nav>
+        <nav><a href="index.html#story">My story</a><a href="shop.html">Shop</a><a href="friends.html">Friends</a><a href="index.html#contact">Contact</a><a href="journal.html">Journal</a><a href="community.html">Community</a><a href="wishlist.html">Wish list</a><a class="js-donate" href="index.html#donate">Donate</a><a href="account.html">My account</a><a href="privacy.html">Privacy</a></nav>
         <nav id="socials" class="socials"></nav>
         <small>&copy; ${new Date().getFullYear()} Children Eat First &middot; childreneatfirst.co.uk</small>
-        <small class="credits">Photos on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> &middot; Film on <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> by Nicky Pe &middot; Payments and donations by Stripe</small>
+        <small class="credits">Photos on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> and <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> &middot; Film on <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> by Nicky Pe &middot; Payments and donations by Stripe</small>
       </div></footer>`;
     }
   }

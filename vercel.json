@@ -27,6 +27,15 @@
       ]
     },
     {
+      "source": "/(.*)\\.(webp|png|jpg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
       "source": "/(admin|account)",
       "headers": [
         {

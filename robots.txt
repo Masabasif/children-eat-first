@@ -4,3 +4,4 @@ Disallow: /admin
 Disallow: /account
 
 Sitemap: https://www.childreneatfirst.co.uk/sitemap.xml
+Sitemap: https://www.childreneatfirst.co.uk/sitemap-journal.xml

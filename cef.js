@@ -254,6 +254,7 @@
       ["nav_friends", "Menu: Friends", "text", "Friends", '.links a[href="/friends"], footer nav a[href="/friends"]'],
       ["nav_contact", "Menu: Contact", "text", "Contact", '.links a[href$="#contact"], footer nav a[href$="#contact"]'],
       ["nav_journal", "Footer: Journal", "text", "Journal", 'footer nav a[href="/journal"]'],
+      ["nav_help", "Footer: Help with food (empty = hidden)", "text", "Help with food", 'footer nav a[href="/journal/help-with-food-cornwall"]'],
       ["nav_community", "Footer: Community", "text", "Community", 'footer nav a[href="/community"]'],
       ["nav_wishlist", "Footer: Wish list", "text", "Wish list", 'footer nav a[href="/wishlist"]'],
       ["nav_account", "Footer: My account", "text", "My account", 'footer nav a[href="/account"]'],
@@ -393,8 +394,9 @@
       } else bar.hidden = true;
     }
     const pg = document.body.dataset.page, seo = pg === "home" ? "seo_" : "seo_" + pg + "_";
-    if (s[seo + "title"]) document.title = s[seo + "title"];
-    const m = document.querySelector('meta[name="description"]'); if (m && s[seo + "description"]) m.content = s[seo + "description"];
+    const ready = document.querySelector("[data-ssr]"); /* a story keeps its own title */
+    if (s[seo + "title"] && !ready) document.title = s[seo + "title"];
+    const m = document.querySelector('meta[name="description"]'); if (m && s[seo + "description"] && !ready) m.content = s[seo + "description"];
     // socials
     const soc = document.getElementById("socials");
     if (soc) {
@@ -552,7 +554,7 @@
       f.innerHTML = `<footer><div class="wrap">
         <div class="script">Children Eat First</div>
         <p class="serif" style="font-style:italic;font-size:1.15rem" data-cms="footer_tagline">Feeding children with love · Nourishing body and heart</p>
-        <nav><a href="/#story">My story</a><a href="/shop">Shop</a><a href="/friends">Friends</a><a href="/#contact">Contact</a><a href="/journal">Journal</a><a href="/community">Community</a><a href="/wishlist">Wish list</a><a class="js-donate" href="/#donate">Donate</a><a href="/account">My account</a><a href="/privacy">Privacy</a></nav>
+        <nav><a href="/#story">My story</a><a href="/shop">Shop</a><a href="/friends">Friends</a><a href="/#contact">Contact</a><a href="/journal">Journal</a><a href="/journal/help-with-food-cornwall">Help with food</a><a href="/community">Community</a><a href="/wishlist">Wish list</a><a class="js-donate" href="/#donate">Donate</a><a href="/account">My account</a><a href="/privacy">Privacy</a></nav>
         <nav id="socials" class="socials"></nav>
         <a class="made" data-cms-href="footer_credit_link" href="https://www.aiwalay.com/" target="_blank" rel="noopener"><span data-cms="footer_credit">Website care by AI Walay</span></a>
         <small>&copy; ${new Date().getFullYear()} Children Eat First &middot; childreneatfirst.co.uk</small>

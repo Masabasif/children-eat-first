@@ -342,6 +342,8 @@
   #priced:not(:empty){margin-top:1.6rem}.gifts-h{text-align:center;margin:4rem 0 1.8rem;font-size:clamp(2.3rem,4.6vw,3.2rem)}
   .gifts{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1rem}.gifts .body{padding:1rem 1rem 1.2rem;align-items:center;text-align:center}.gifts .pill{align-self:center}.gifts .cover{aspect-ratio:1/1}.gifts .btn{padding:.4rem .9rem;font-size:1rem}.gifts .p{display:block}
   .notes>div{background:var(--cream);border:1px solid rgba(221,189,179,.55);border-radius:22px;padding:1.4rem 1.3rem}
+  .prose h2:not(:first-child){margin-top:2.6rem}.prose h3:not(:first-child){margin-top:1.8rem}.prose li{margin-bottom:.45rem}.prose a,.more a,.article nav a{color:var(--rose-ink)}
+  .article>.promise{grid-template-columns:1fr;margin-top:2.5rem}.article>.promise .btn{margin-top:.9rem}.prose{overflow-wrap:anywhere}.share-box{margin-top:2.5rem;padding:2rem 1.5rem;text-align:center;background:var(--cream);border:1px dashed var(--rose-deep);border-radius:30px}.share-box .btn{margin:.9rem .2rem 0}.share-box strong{font-size:1.45rem;font-weight:600;line-height:1.35}.more{margin-top:3rem}.more h2{font-size:1.8rem;font-weight:600;font-family:"Cormorant Garamond",serif;margin-bottom:.6rem}.more ul{padding-left:1.2rem}.more li{margin-bottom:.5rem}
   @media (max-width:900px){.gifts{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:700px){
     section{padding:4rem 0}.pillars,.tiers{margin-top:2.2rem;gap:1rem}

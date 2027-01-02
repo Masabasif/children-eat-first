@@ -203,6 +203,10 @@
   .notes h3,.friend{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.4rem}
   .friends-list{display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:center}
   .friend{background:var(--cream);border:1px solid var(--rose);border-radius:26px;padding:2rem 2.4rem;text-align:center;min-width:240px}
+  .friend-names{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;max-width:860px;margin:1.8rem auto 0}
+  .friend-names li{background:var(--blush);border:1px solid var(--rose);border-radius:999px;padding:.35rem 1.2rem;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.2rem}
+  .thanks{text-align:center;margin-top:2.6rem;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.45rem}
+  @media (max-width:700px){.friends-list{gap:.8rem}.friends-list .friend{min-width:0;flex:0 0 calc(50% - .4rem);padding:1.4rem .7rem;font-size:1.2rem}}
   .friend small{display:block;font-family:"Nunito Sans",sans-serif;font-weight:400;font-size:.9rem;color:var(--cocoa-soft)}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
   @media (max-width:700px){.notes{grid-template-columns:1fr}.two{grid-template-columns:1fr}}

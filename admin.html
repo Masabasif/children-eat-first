@@ -206,7 +206,7 @@ const VIEWS = {
       sb.from("posts").select("title,slug,views").eq("status", "published").order("views", { ascending: false }).limit(5)]);
     const pct = Math.round((+s.raised_amount || 0) / (+s.goal_amount || 1) * 100);
     pane(`<div class="kpis">
-      <div class="kpi"><small>Raised</small><b>${money(s.raised_amount)}</b><span>${pct}% of ${money(s.goal_amount)}</span></div>
+      <div class="kpi"><small>Raised</small><b>${s.raised_amount ? money(s.raised_amount) : "Hidden"}</b><span>${s.raised_amount ? `${pct}% of ${money(s.goal_amount)}` : "total not shown on the website"}</span></div>
       <div class="kpi"><small>Friends (members)</small><b>${mem.count ?? 0}</b><span>accounts created</span></div>
       <div class="kpi"><small>Subscribers</small><b>${sub.count ?? 0}</b><span>newsletter list</span></div>
       <div class="kpi"><small>Wishes saved</small><b>${wl.count ?? 0}</b><span>across all members</span></div>
@@ -220,7 +220,7 @@ const VIEWS = {
       <div class="panel"><h3>New in the community</h3><div class="feed">${(rt || []).map(x => `<div><a href="community.html?t=${x.id}" target="_blank">${esc(x.title)}</a> <span class="meta">by ${esc(x.profiles?.full_name || "Friend")} &middot; ${ago(x.created_at)}</span></div>`).join("") || '<p class="meta">No threads yet.</p>'}</div></div>
       <div class="panel"><h3>Most read stories</h3><div class="feed">${(top || []).map(x => `<div><a href="journal.html?p=${encodeURIComponent(x.slug)}" target="_blank">${esc(x.title)}</a> <span class="meta">&middot; ${x.views} reads</span></div>`).join("") || '<p class="meta">No stories yet.</p>'}</div></div>
       </div>
-      <div class="panel"><h3>Quick update: fundraising figures</h3><form id="qf" class="fgrid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="panel"><h3>Quick update: fundraising figures</h3><p class="meta">Leave "Raised" empty to keep the total off the website.</p><form id="qf" class="fgrid" style="grid-template-columns:repeat(4,1fr)">
       ${f("raised_amount", "Raised (£)", s.raised_amount)}${f("goal_amount", "Goal (£)", s.goal_amount)}${f("donation_count", "Donations", s.donation_count)}${f("figures_date", "As of date", s.figures_date)}
       <div class="full"><button class="btn btn-primary btn-sm">Update figures on the website</button></div></form></div>`);
     document.getElementById("qf").onsubmit = async e => { e.preventDefault(); await saveSettings(Object.fromEntries(new FormData(e.target))); VIEWS.overview(); };

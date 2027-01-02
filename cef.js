@@ -14,10 +14,10 @@
       ["donate_url_2", "Gift 2 donate link (Stripe)", "url", "https://donate.stripe.com/14A3cu8aA9Xh1Ovchd0co04"],
       ["donate_url_3", "Gift 3 donate link (Stripe)", "url", "https://donate.stripe.com/8x2bJ0eyY8Td0Krdlh0co05"],
       ["shop_url", "Outside shop link (leave empty to use the shop page on this website)", "url", ""],
-      ["raised_amount", "Amount raised (£, numbers only)", "text", "430"],
-      ["goal_amount", "Goal (£, numbers only)", "text", "1600"],
-      ["donation_count", "Number of donations", "text", "22"],
-      ["figures_date", "Figures last checked (date shown)", "text", "28 December 2026"],
+      ["raised_amount", "Amount raised (£, numbers only; empty = total hidden)", "text", ""],
+      ["goal_amount", "Goal (£, numbers only)", "text", ""],
+      ["donation_count", "Number of donations", "text", ""],
+      ["figures_date", "Figures last checked (date shown)", "text", ""],
       ["announcement_text", "Announcement bar text (empty = hidden)", "text", ""],
       ["announcement_link", "Announcement bar link", "url", ""],
       ["contact_email", "Public contact email (footer)", "text", ""],
@@ -46,7 +46,7 @@
       ["tier3_image", "Gift 3 photo", "image", "https://images.unsplash.com/photo-1765913186506-a4f1ca060ced?auto=format&fit=crop&w=800&q=70"],
       ["donate_heading", "Giving section heading", "text", "Every pound, a plate of love"],
       ["promise_text", "Note about updates", "textarea", "I will share regular updates on how gifts are used. Real care. Real dignity. Real change."],
-      ["stripe_note", "Small line under the progress bar", "text", "Donations are paid securely through Stripe."]
+      ["stripe_note", "Small line above the donate button", "text", "Donations are paid securely through Stripe."]
     ]},
     { group: "My story", items: [
       ["story_heading", "Heading", "text", "Who I am, and why I began"],
@@ -327,6 +327,10 @@
     document.querySelectorAll("[data-cms-hero]").forEach(el => { const v = safeUrl(s[el.dataset.cmsHero]); if (v) el.style.backgroundImage = `linear-gradient(180deg,rgba(248,239,234,.78),rgba(248,239,234,.93) 70%,var(--blush)),url("${v.replace(/"/g, "%22")}")`; });
     const raised = parseFloat(s.raised_amount) || 0, goal = parseFloat(s.goal_amount) || 0;
     const pct = goal ? Math.min(100, Math.round(raised / goal * 100)) : 0;
+    document.querySelectorAll("[data-total]").forEach(el => el.hidden = !raised);
+    document.querySelectorAll("[data-goalpart]").forEach(el => el.hidden = !goal);
+    document.querySelectorAll("[data-countpart]").forEach(el => el.hidden = !s.donation_count);
+    document.querySelectorAll("[data-datepart]").forEach(el => el.hidden = !s.figures_date);
     document.querySelectorAll("[data-raised]").forEach(el => el.textContent = "£" + raised.toLocaleString("en-GB"));
     document.querySelectorAll("[data-goal]").forEach(el => el.textContent = "£" + goal.toLocaleString("en-GB"));
     document.querySelectorAll("[data-count]").forEach(el => el.textContent = s.donation_count);
